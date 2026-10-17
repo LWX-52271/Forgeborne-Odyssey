@@ -1,0 +1,6 @@
+{
+  "type": "forgeborneodyssey:skarn_deposit",
+  "biomes": "#minecraft:is_mountain",
+  "spawn_overrides": {},
+  "step": "underground_structures"
+}

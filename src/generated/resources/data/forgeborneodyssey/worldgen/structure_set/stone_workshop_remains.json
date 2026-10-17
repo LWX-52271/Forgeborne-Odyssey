@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 18493027,
+    "separation": 8,
+    "spacing": 22
+  },
+  "structures": [
+    {
+      "structure": "forgeborneodyssey:stone_workshop_remains",
+      "weight": 1
+    }
+  ]
+}

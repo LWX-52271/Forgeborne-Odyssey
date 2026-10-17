@@ -1,0 +1,6 @@
+{
+  "type": "forgeborneodyssey:stone_workshop_remains",
+  "biomes": "#forgeborneodyssey:has_stone_workshop",
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_jungle",
+  "features": "forgeborneodyssey:tall_jungle_fern_placed",
+  "step": "vegetal_decoration"
+}

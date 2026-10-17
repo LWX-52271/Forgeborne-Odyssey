@@ -1,0 +1,6 @@
+{
+  "type": "forgeborneodyssey:open_pit_mine_ruin",
+  "biomes": "#minecraft:is_overworld",
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}

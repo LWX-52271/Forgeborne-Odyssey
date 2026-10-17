@@ -9,12 +9,17 @@ import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.WorldgenRandom;
+import net.minecraft.world.level.levelgen.XoroshiroRandomSource;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraftforge.event.RegisterCommandsEvent;
@@ -155,6 +160,14 @@ public class ModCommands {
                     .then(literal("wake").executes(BisonCommands.bisonWake()))
                     .then(literal("attack").executes(BisonCommands.bisonAttack()))
                     .then(literal("fight").executes(BisonCommands.bisonFight()))
+                )
+                .then(literal("samplenoise")
+                    .executes(ModCommands::sampleNoiseAtPlayer)
+                    .then(argument("x", IntegerArgumentType.integer())
+                        .then(argument("z", IntegerArgumentType.integer())
+                            .executes(ModCommands::sampleNoiseAtCoord)
+                        )
+                    )
                 )
         );
     }
@@ -407,6 +420,83 @@ public class ModCommands {
         source.sendSuccess(() -> Component.literal(
                 "§a已生成 §e" + morph.name() + " §a矽卡岩矿体于 §b["
                         + pos.getX() + ", " + pos.getY() + ", " + pos.getZ() + "]"), true);
+        return 1;
+    }
+
+    private static int sampleNoiseAtPlayer(CommandContext<CommandSourceStack> context) {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("command.forgeborneodyssey.player_only"));
+            return 0;
+        }
+        BlockPos pos = player.blockPosition();
+        return sampleNoise(source, player.serverLevel(), pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    private static int sampleNoiseAtCoord(CommandContext<CommandSourceStack> context) {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("command.forgeborneodyssey.player_only"));
+            return 0;
+        }
+        int x = IntegerArgumentType.getInteger(context, "x");
+        int z = IntegerArgumentType.getInteger(context, "z");
+        return sampleNoise(source, player.serverLevel(), x, 64, z);
+    }
+
+    private static int sampleNoise(CommandSourceStack source, ServerLevel level, int x, int y, int z) {
+        var noiseRegistry = level.registryAccess().registryOrThrow(Registries.NOISE);
+        long worldSeed = level.getSeed();
+
+        java.util.function.Function<String, NormalNoise> getNoise = noiseName -> {
+            NormalNoise.NoiseParameters params = noiseRegistry.get(
+                    new ResourceLocation("forgeborneodyssey", noiseName));
+            if (params == null) return null;
+            WorldgenRandom rand = new WorldgenRandom(
+                    new XoroshiroRandomSource(worldSeed + noiseName.hashCode()));
+            return NormalNoise.create(rand, params);
+        };
+
+        NormalNoise plateANoise = getNoise.apply("tectonic_plate_a");
+        NormalNoise plateBNoise = getNoise.apply("tectonic_plate_b");
+        NormalNoise continentCoreNoise = getNoise.apply("continent_core");
+        NormalNoise interiorNoise = getNoise.apply("interior_relief");
+        NormalNoise oceanFloorNoise = getNoise.apply("ocean_floor");
+        NormalNoise shelfNoise = getNoise.apply("shelf_transition");
+        NormalNoise ridgesNoise = getNoise.apply("mountain_ridges");
+
+        double plateA = plateANoise == null ? 0 : plateANoise.getValue(x * 0.1, y * 0.0, z * 0.1);
+        double plateB = plateBNoise == null ? 0 : plateBNoise.getValue(x * 0.1, y * 0.0, z * 0.1);
+        double continentality = continentCoreNoise == null ? 0 :
+                continentCoreNoise.getValue(x * 0.15, y * 0.0, z * 0.15);
+        double interior = interiorNoise == null ? 0 :
+                interiorNoise.getValue(x * 0.3, y * 0.0, z * 0.3);
+        double oceanFloor = oceanFloorNoise == null ? 0 :
+                oceanFloorNoise.getValue(x * 0.25, y * 0.0, z * 0.25);
+        double shelf = shelfNoise == null ? 0 :
+                shelfNoise.getValue(x * 0.1, y * 0.0, z * 0.1);
+        double ridges = ridgesNoise == null ? 0 :
+                ridgesNoise.getValue(x * 0.15, y * 0.0, z * 0.15);
+
+        double plateBoundary = Math.abs(plateA - plateB);
+        double finalContinents = continentality + 0.5 * plateBoundary + 0.15 * interior;
+        double finalErosion = 0.6 * plateBoundary;
+
+        StringBuilder sb = new StringBuilder("§6=== Noise Sample @ [" + x + ", " + y + ", " + z + "] ===\n");
+        sb.append(String.format("§etectonic_plate_a      §f: %+.4f\n", plateA));
+        sb.append(String.format("§etectonic_plate_b      §f: %+.4f\n", plateB));
+        sb.append(String.format("§eplate_boundary        §f: %+.4f\n", plateBoundary));
+        sb.append(String.format("§econtinentality        §f: %+.4f\n", continentality));
+        sb.append(String.format("§einterior_relief       §f: %+.4f\n", interior));
+        sb.append(String.format("§eocean_floor           §f: %+.4f\n", oceanFloor));
+        sb.append(String.format("§econtinental_shelf     §f: %+.4f\n", shelf));
+        sb.append(String.format("§emountain_ridges       §f: %+.4f\n", ridges));
+        sb.append(String.format("§6--- Composite ---\n"));
+        sb.append(String.format("§efinal_continents      §f: %+.4f\n", finalContinents));
+        sb.append(String.format("§efinal_erosion         §f: %+.4f", finalErosion));
+        source.sendSuccess(() -> Component.literal(sb.toString().trim()), false);
         return 1;
     }
 }

@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 76219843,
+    "separation": 10,
+    "spacing": 24
+  },
+  "structures": [
+    {
+      "structure": "forgeborneodyssey:skarn_deposit",
+      "weight": 1
+    }
+  ]
+}

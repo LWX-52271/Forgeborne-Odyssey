@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 79041235,
+    "separation": 8,
+    "spacing": 32
+  },
+  "structures": [
+    {
+      "structure": "forgeborneodyssey:shaft_mine_ruin",
+      "weight": 1
+    }
+  ]
+}

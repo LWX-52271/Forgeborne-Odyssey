@@ -26,8 +26,7 @@ import com.lwx.forgeborneodyssey.world.ModPlacedFeatures;
 import com.lwx.forgeborneodyssey.world.NaturalMetalsGeneration;
 import com.lwx.forgeborneodyssey.world.SimpleWorldGen;
 import com.lwx.forgeborneodyssey.world.SurfaceCobblestoneFeature;
-import com.lwx.forgeborneodyssey.world.SurfaceRockFeature;
-import com.lwx.forgeborneodyssey.world.SurfaceStrataFeature;
+
 import com.lwx.forgeborneodyssey.world.TestOreGeneration;
 import com.mojang.serialization.Codec;
 import net.minecraft.client.renderer.BiomeColors;
@@ -109,14 +108,6 @@ public class ForgeborneOdyssey {
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> SURFACE_COBBLESTONE_FEATURE = 
         FEATURES.register("surface_cobblestone_feature", () -> new SurfaceCobblestoneFeature(NoneFeatureConfiguration.CODEC));
     
-    // 注册地表岩石特征
-    public static final RegistryObject<Feature<NoneFeatureConfiguration>> SURFACE_ROCK_FEATURE = 
-        FEATURES.register("surface_rock_feature", () -> new SurfaceRockFeature(NoneFeatureConfiguration.CODEC));
-
-    // 注册地表带特征（替换地表下柱状岩层）
-    public static final RegistryObject<Feature<NoneFeatureConfiguration>> SURFACE_STRATA_FEATURE = 
-        FEATURES.register("surface_strata_feature", () -> new SurfaceStrataFeature(NoneFeatureConfiguration.CODEC));
-
     // 注册砾石特征
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> BOULDER_FEATURE = 
         FEATURES.register("boulder_feature", () -> new BoulderFeature(NoneFeatureConfiguration.CODEC));
@@ -281,13 +272,11 @@ public class ForgeborneOdyssey {
 
     @SubscribeEvent
     public void gatherData(GatherDataEvent event) {
-        // 数据生成 - 修复重复提供者问题
         if (event.includeServer()) {
             var generator = event.getGenerator();
             var packOutput = generator.getPackOutput();
             var lookupProvider = event.getLookupProvider();
 
-            // 创建单一的注册构建器，现在包含 SimpleWorldGen 的 bootstrap 方法
             RegistrySetBuilder registryBuilder = new RegistrySetBuilder()
                     .add(Registries.CONFIGURED_FEATURE, context -> {
                         com.lwx.forgeborneodyssey.world.ModConfiguredFeatures.bootstrap(context);
@@ -328,7 +317,6 @@ public class ForgeborneOdyssey {
                         com.lwx.forgeborneodyssey.world.StoneWorkshopRemainsGeneration.bootstrapStructureSet(context);
                     });
 
-            // 添加单一的数据包提供者
             generator.addProvider(event.includeServer(),
                     new DatapackBuiltinEntriesProvider(packOutput, lookupProvider, registryBuilder, Set.of(MOD_ID)));
         }

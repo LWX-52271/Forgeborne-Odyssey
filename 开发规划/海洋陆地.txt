@@ -1,0 +1,290 @@
+The user wants a complete summary including all the details, code architecture, and the full development roadmap. Let me create a comprehensive document they can copy to start a new conversation.
+## 项目：Forgeborne Odyssey — 板块构造地形生成
+
+**Minecraft 1.20.1 · Forge 47.2.0 · 开发环境运行成功 · 当前状态：第二步完成**
+
+---
+
+## 一、已实现功能
+
+用板块构造信号驱动 Overworld 地形生成。通过反射替换原版 `NoiseGeneratorSettings`，**不需要自定义世界类型**，直接用默认世界类型即可。
+
+### 地形特点
+- 陆地占比极高（约 80%+），海洋仅以窄条状沟槽出现在板块边界处
+- 板块边界附近形成造山带（连绵山脉），大陆内部为高原/山地
+- 板块构造逻辑正确，但大陆/海洋比例与地球相反（地球海洋 71%）
+
+---
+
+## 二、核心架构（三层噪声管线）
+
+### 文件结构
+```
+src/main/java/com/lwx/forgeborneodyssey/
+├── core/
+│   └── ForgeborneOdyssey.java          # 主类，RegistrySetBuilder 注册
+├── world/
+│   ├── ModNoiseParameters.java         # L0：7 组自定义噪声参数
+│   ├── ModDensityFunctions.java        # L1：密度函数组合管线
+│   ├── ModNoiseSettings.java           # L2：NoiseGeneratorSettings
+│   ├── ModWorldGenEvents.java          # 运行时反射替换 Overworld 噪声设置
+│   └── ModWorldPresets.java            # 已废弃，保留备用
+src/generated/resources/data/forgeborneodyssey/worldgen/
+├── noise/                              # runData 生成：噪声参数 JSON
+├── density_function/                   # runData 生成：密度函数 JSON
+├── noise_settings/
+│   └── realistic_overworld.json        # runData 生成：自定义噪声设置
+└── world_preset/
+    └── realistic_earth.json            # runData 生成（已不再使用）
+```
+
+### L0 — ModNoiseParameters.java
+7 组 `NormalNoise.NoiseParameters`：
+
+| 名称 | firstOctave | 振幅列表 | 周期(blocks) | 用途 |
+|------|-------------|----------|-------------|------|
+| `tectonic_plate_a` | -12 | `[1.0, 0.5]` | 4096 | 第一组板块基底 |
+| `tectonic_plate_b` | -12 | `[1.0, 0.5]` | 4096 | 第二组板块基底 |
+| `mountain_ridges` | -9 | `[1.0, 0.6, 0.3]` | 512 | 山脉脊线 |
+| `continent_core` | -10 | `[1.0, 0.8, 0.6, 0.4, 0.2]` | 1024 | 大陆核心 |
+| `shelf_transition` | -8 | `[1.0, 0.7]` | 256 | 大陆架过渡 |
+| `interior_relief` | -7 | `[1.0, 1.0, 0.5, 0.5, 0.25, 0.25]` | 128 | 大陆内部细节 |
+| `ocean_floor` | -6 | `[1.0, 0.5, 0.25, 0.125]` | 64 | 海底起伏 |
+
+### L1 — ModDensityFunctions.java
+用 `DensityFunctions.noise/add/mul` 组合噪声，外加一个反射调用的 `abs()` 方法（因 1.20.1 的 `DensityFunctions.abs()` 是 `@VisibleForTesting` 私有方法）。
+
+关键公式：
+```
+plate_boundary = abs(plateA − plateB)                         // 板块边界指示
+final_continents = continent_core(0.15) + 0.5×plate_boundary + 0.15×interior(0.3)
+final_erosion    = 0.6 × plate_boundary
+```
+
+**`createFinalContinents()` 和 `createFinalErosion()` 是公开静态工厂方法**，接受 `HolderGetter<NoiseParameters>` 并直接返回 `DensityFunction` 对象。这样 `ModNoiseSettings` 可以直接调用，绕过 RegistrySetBuilder 的跨注册表未绑定值问题。
+
+### L2 — ModNoiseSettings.java
+```java
+NoiseGeneratorSettings vanilla = NoiseGeneratorSettings.overworld(context, false, false);
+NoiseRouter vanillaRouter = vanilla.noiseRouter();
+// 仅替换 continents 和 erosion 两个槽位，其余 13 个槽位保持原版
+new NoiseRouter(
+    vanillaRouter.barrierNoise(),          // 原版
+    vanillaRouter.fluidLevelFloodednessNoise(),  // 原版
+    vanillaRouter.fluidLevelSpreadNoise(),      // 原版
+    vanillaRouter.lavaNoise(),                  // 原版
+    vanillaRouter.temperature(),                // 原版
+    vanillaRouter.vegetation(),                 // 原版
+    continentsFunc,                             // ★ 替换
+    erosionFunc,                                // ★ 替换
+    vanillaRouter.depth(),                      // 原版
+    vanillaRouter.ridges(),                     // 原版
+    vanillaRouter.initialDensityWithoutJaggedness(), // 原版
+    vanillaRouter.finalDensity(),               // 原版
+    vanillaRouter.veinToggle(),                 // 原版
+    vanillaRouter.veinRidged(),                 // 原版
+    vanillaRouter.veinGap()                     // 原版
+);
+```
+
+### 运行时替换 — ModWorldGenEvents.java
+```java
+@Mod.EventBusSubscriber(modid = "forgeborneodyssey", bus = Mod.EventBusSubscriber.Bus.FORGE)
+public class ModWorldGenEvents {
+    private static final ResourceKey<NoiseGeneratorSettings> OUR_SETTINGS =
+        ResourceKey.create(Registries.NOISE_SETTINGS,
+            new ResourceLocation("forgeborneodyssey", "realistic_overworld"));
+
+    @SubscribeEvent
+    public static void onWorldLoad(LevelEvent.Load event) {
+        // ServerLevel + Overworld → 反射替换 NoiseBasedChunkGenerator.settings
+    }
+}
+```
+只有当当前设置不是我们的时才替换（避免重复替换）。
+
+### 注册 — ForgeborneOdyssey.java 的 gatherData()
+```java
+RegistrySetBuilder registryBuilder = new RegistrySetBuilder()
+    // ... 原有的 CONFIGURED_FEATURE, PLACED_FEATURE, BIOME_MODIFIERS, STRUCTURE, STRUCTURE_SET ...
+    .add(Registries.NOISE, ModNoiseParameters::bootstrap)
+    .add(Registries.DENSITY_FUNCTION, ModDensityFunctions::bootstrap)
+    .add(Registries.NOISE_SETTINGS, ModNoiseSettings::bootstrap);
+// 注意：没有 WORLD_PRESET
+```
+
+---
+
+## 三、关键数值核算
+
+### 为什么陆地多？
+`final_continents` 中的 `0.5 × abs(plateA − plateB)` 项：
+- `|差值|` 范围 [0, 2]，乘 0.5 后 [0, 1.0]
+- 此项**永远 ≥ 0**，是 continents 信号的主导项
+- 仅当 `plateA ≈ plateB`（即板块边界线）时趋近 0
+- 加上 continent_core [-0.15, 0.15] 后，总值极少落入负值区域 → 陆地占绝大多数
+
+### 为什么海洋是窄条状？
+`plateA` 和 `plateB` 是两个独立的大尺度（周期 4096）Perlin 噪声。它们的差值在连续空间中形成零交叉线（zero-crossing isolines），这些线就是板块边界。两条独立噪声场的零交叉线是 **1D 流形**（即曲线），所以海洋呈现为窄条状。
+
+---
+
+## 四、测试与调试
+
+### 测试方法
+1. 创建新世界 → 选择「默认」世界类型
+2. 进入世界，飞起来（创造模式 + 旁观/飞行）观察地形
+3. 特征判断：陆地连片、海洋呈线性沟槽 = 板块构造生效
+4. 验证日志：`run/logs/latest.log` 搜索 `Swapped overworld NoiseGeneratorSettings`，有此条 = 反射替换成功
+
+### 调试命令
+`/forgeodyssey samplenoise <噪声名>` 在玩家位置采样指定噪声值（如果该命令仍存在）。
+
+### 运行流程
+```powershell
+# 代码修改后：
+.\gradlew compileJava          # 编译
+.\gradlew runData              # 重新生成内置数据包 JSON（噪声参数、密度函数、噪声设置）
+.\gradlew runClient            # 启动游戏
+```
+
+---
+
+## 五、已知问题与踩坑记录
+
+1. **`DensityFunctions.abs()` 无法直接调用**（1.20.1 是 `@VisibleForTesting` 私有）→ 用反射调用 `DensityFunctions$Mapped$Type.ABS`
+2. **RegistrySetBuilder 跨注册表查找失败**：bootstrap 阶段 `context.lookup(Registries.DENSITY_FUNCTION)` 返回未绑定的 Holder → 提取为静态工厂方法，绕过跨注册表引用
+3. **WorldPreset 不显示在世界类型列表** → 放弃自定义世界预设，改用运行时反射替换原版设置
+4. **`NoiseRouter` 必须包含全部 15 个字段**：漏掉 `fluid_level_floodedness` 等字段会导致 JSON 解析失败
+5. **`getHolder()` 需要 `ResourceKey` 而非 `ResourceLocation`**
+
+---
+
+## 六、后续开发路线
+
+### 第一步：调整大陆/海洋比例（优先级最高）
+**目标**：让海洋面积占多数（≈70%），大陆为有限几块分离的大陆。
+
+**修改位置**：`ModDensityFunctions.createFinalContinents()`
+
+**方案 A**（推拉反转）：
+```java
+// 把 +0.5×|差值| 改为 −0.5×|差值|
+// 效果：板块边界 = 陆地（扩张脊），板块内部 = 海洋盆地
+// 大陆呈线性沿边界分布，海洋在板块内部
+```
+
+**方案 B**（加偏置）：
+```java
+// 0.5 × (|差值| − 0.8)  → 更多区域落入负值（海洋）
+// 调整 0.8 这个偏置值控制陆地/海洋比例：
+//   偏置越大 → 陆地越少
+//   偏置越小 → 陆地越多
+```
+
+**方案 C**（提高 continent_core 权重 + 反转边界项）：
+```java
+// continent_core 改 scale 为 0.3（从 0.15）+ 改边界项符号
+// 让 continent_core 的 blob 形状成为大陆主体
+// plate_boundary 项变成大陆边缘的细化修饰
+```
+
+调参流程：
+1. 修改 `createFinalContinents()` 的公式
+2. `.\gradlew compileJava && .\gradlew runClient`
+3. 创建世界 → 飞起来看 → 不满意继续调
+
+### 第二步：大陆内部地势分化
+**目标**：近板块边界 = 高山，远离边界（克拉通）= 平原/盆地。
+
+**修改位置**：`ModNoiseSettings.bootstrap()` 中的 `NoiseRouter` 构造，或 `ModDensityFunctions` 新增一个密度函数。
+
+**思路**：
+- 根据 `|差值|`（板块边界距离）调制 `depth` 或 `initialDensityWithoutJaggedness`
+- `|差值|` 大 → 内部 → depth 偏正（低地）
+- `|差值|` 小 → 近边界 → depth 偏负（造山）
+- 也可用 `sqrt(|差值|)` 或 `|差值|²` 非线性映射
+
+### 第三步：生物群系响应板块构造
+**目标**：让生物群系分布感知板块位置（沿海 vs 内陆）。
+
+**当前状态**：使用原版 `MultiNoiseBiomeSource`（temperature/humidity/continentalness/erosion/depth/weirdness 6 参数）。
+
+**可选方案**：
+- **方案 A**：修改 `NoiseRouter` 的 `temperature` 和 `vegetation` 槽位，注入板块信号影响
+- **方案 B**：自定义群系列表 + 自定义 `MultiNoiseBiomeSourceParameterList`，调 continentalness 和 erosion 轴上的群系分布
+- **方案 C**：完全自定义 `BiomeSource`（工作量大，不推荐早期做）
+
+### 第四步：地表规则（Surface Rule）
+**目标**：板块边界处暴露深层岩石（模拟构造剥蚀），大陆内部正常地表。
+
+通过自定义 `SurfaceRules`，可根据 `|差值|` 信号切换地表方块：
+- 板块边界（`|差值|` ≈ 0，同时也是海洋）→ 基岩/安山岩露头
+- 近边界（`|差值|` 较小）→ 石质地表、碎石
+- 大陆内部 → 正常土壤草皮
+
+### 第五步：多板块系统（进阶）
+**目标**：从 2 板块扩展到 7+ 板块系统，形成真实的多板块边界网络。
+
+**思路**：
+- 用 Voronoi 噪声或域扭曲（domain warp）生成 N 个板块的基底
+- 每对相邻板块之间的边界都是独立的造山带
+- 可参考 TerraFirmaCraft 或 CubicChunks 的板块实现
+
+### 第六步：侵蚀/沉积模拟（高级）
+**目标**：添加基于水流方向的侵蚀-沉积模拟，使地形更自然。
+
+**思路**：
+- 在 NoiseRouter 的 `finalDensity` 中掺入高度相关的侵蚀信号
+- 或后处理阶段用 compute shader / 独立线程做水力侵蚀模拟
+- 也可简化为："高处削平、低处填积"的数学近似
+
+---
+
+## 七、关键 API / 技术参考
+
+| 概念 | 说明 |
+|------|------|
+| `NoiseGeneratorSettings` | 由 `NoiseSettings`（尺寸参数）+ `NoiseRouter`（15 个密度函数槽位）+ 地表规则等组成 |
+| `NoiseRouter` | 15 个 `DensityFunction` 槽位：barrier, fluid_level_floodedness, fluid_level_spread, lava, temperature, vegetation, **continents**, **erosion**, depth, ridges, initial_density_without_jaggedness, final_density, vein_toggle, vein_ridged, vein_gap |
+| `continents` 槽位 | 正值 = 陆地，负值 = 海洋（决定基岩面高度） |
+| `erosion` 槽位 | 低值 = 平坦（沉积区），高值 = 崎岖（侵蚀区/造山带） |
+| `firstOctave` | 噪声的最低频率分量。−12 = 周期 4096 blocks |
+| `RegistrySetBuilder` | Forge 数据生成流程的注册构建器，隔离运行，无法访问 vanilla 注册表 |
+| `DatapackBuiltinEntriesProvider` | 将 RegistrySetBuilder 的输出写入 `src/generated/resources/` |
+| `ObfuscationReflectionHelper` | Forge 提供的反射工具类（本项目未使用，用的是原生反射） |
+
+### NoiseRouter 15 字段完整签名（1.20.1）
+```java
+new NoiseRouter(
+    DensityFunction barrierNoise,
+    DensityFunction fluidLevelFloodednessNoise,
+    DensityFunction fluidLevelSpreadNoise,
+    DensityFunction lavaNoise,
+    DensityFunction temperature,
+    DensityFunction vegetation,
+    DensityFunction continents,        // ★
+    DensityFunction erosion,           // ★
+    DensityFunction depth,
+    DensityFunction ridges,
+    DensityFunction initialDensityWithoutJaggedness,
+    DensityFunction finalDensity,
+    DensityFunction veinToggle,
+    DensityFunction veinRidged,
+    DensityFunction veinGap
+);
+```
+
+---
+
+## 八、开发工作流
+
+```
+修改代码 → .\gradlew compileJava → 确认编译通过
+    ↓ 如果改了 RegistrySetBuilder 相关内容
+.\gradlew runData → 重新生成 JSON
+    ↓
+.\gradlew runClient → 启动游戏测试
+    ↓
+验证：看日志 (Swapped... 消息) + 进世界飞看地形
+```

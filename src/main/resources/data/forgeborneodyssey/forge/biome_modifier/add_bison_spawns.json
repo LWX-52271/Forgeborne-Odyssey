@@ -7,12 +7,10 @@
     "minecraft:savanna_plateau",
     "minecraft:windswept_savanna"
   ],
-  "spawners": [
-    {
-      "type": "forgeborneodyssey:bison",
-      "weight": 8,
-      "minCount": 2,
-      "maxCount": 6
-    }
-  ]
+  "spawners": {
+    "type": "forgeborneodyssey:bison",
+    "maxCount": 6,
+    "minCount": 2,
+    "weight": 8
+  }
 }
