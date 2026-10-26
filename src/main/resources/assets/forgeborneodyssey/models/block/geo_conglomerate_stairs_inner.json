@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "forgeborneodyssey:block/geology/conglomerate",
+    "side": "forgeborneodyssey:block/geology/conglomerate",
+    "top": "forgeborneodyssey:block/geology/conglomerate"
+  }
+}

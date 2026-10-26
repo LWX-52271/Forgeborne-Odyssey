@@ -1,14 +1,10 @@
 package com.lwx.forgeborneodyssey.core.registration;
 
 import com.lwx.forgeborneodyssey.core.ForgeborneOdyssey;
-import com.lwx.forgeborneodyssey.world.CassiteritePlacerPiece;
-import com.lwx.forgeborneodyssey.world.CassiteritePlacerStructure;
 import com.lwx.forgeborneodyssey.world.OpenPitMineRuinPiece;
 import com.lwx.forgeborneodyssey.world.OpenPitMineRuinStructure;
 import com.lwx.forgeborneodyssey.world.ShaftMineRuinPiece;
 import com.lwx.forgeborneodyssey.world.ShaftMineRuinStructure;
-import com.lwx.forgeborneodyssey.world.SkarnDepositPiece;
-import com.lwx.forgeborneodyssey.world.SkarnDepositStructure;
 import com.lwx.forgeborneodyssey.world.StoneWorkshopRemainsPiece;
 import com.lwx.forgeborneodyssey.world.StoneWorkshopRemainsStructure;
 import net.minecraft.core.registries.Registries;
@@ -40,22 +36,6 @@ public class ModStructures {
     public static final RegistryObject<StructurePieceType> SHAFT_MINE_RUIN_PIECE =
             STRUCTURE_PIECE_TYPES.register("shaft_mine_ruin_piece",
                     () -> ShaftMineRuinPiece::new);
-
-    public static final RegistryObject<StructureType<SkarnDepositStructure>> SKARN_DEPOSIT =
-            STRUCTURE_TYPES.register("skarn_deposit",
-                    () -> () -> SkarnDepositStructure.CODEC);
-
-    public static final RegistryObject<StructurePieceType> SKARN_DEPOSIT_PIECE =
-            STRUCTURE_PIECE_TYPES.register("skarn_deposit_piece",
-                    () -> SkarnDepositPiece::new);
-
-    public static final RegistryObject<StructureType<CassiteritePlacerStructure>> CASSITERITE_PLACER =
-            STRUCTURE_TYPES.register("cassiterite_placer",
-                    () -> () -> CassiteritePlacerStructure.CODEC);
-
-    public static final RegistryObject<StructurePieceType> CASSITERITE_PLACER_PIECE =
-            STRUCTURE_PIECE_TYPES.register("cassiterite_placer_piece",
-                    () -> (context, tag) -> new CassiteritePlacerPiece(tag));
 
     public static final RegistryObject<StructureType<StoneWorkshopRemainsStructure>> STONE_WORKSHOP_REMAINS =
             STRUCTURE_TYPES.register("stone_workshop_remains",

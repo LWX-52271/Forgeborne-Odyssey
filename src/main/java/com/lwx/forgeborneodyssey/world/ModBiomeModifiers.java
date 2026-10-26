@@ -48,55 +48,8 @@ public class ModBiomeModifiers {
         HolderSet<Biome> mountainBiomes = biomesRegistry.getOrThrow(BiomeTags.IS_MOUNTAIN);
         HolderSet<Biome> hillsBiomes = biomesRegistry.getOrThrow(BiomeTags.IS_HILL);
 
-        context.register(ADD_SHALE_ORE, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
-                allBiomes,
-                HolderSet.direct(placedFeaturesRegistry.getOrThrow(ModPlacedFeatures.SHALE_ORE_PLACED_KEY)),
-                GenerationStep.Decoration.UNDERGROUND_ORES));
-
-        context.register(ADD_SANDSTONE_ORE, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
-                allBiomes,
-                HolderSet.direct(placedFeaturesRegistry.getOrThrow(ModPlacedFeatures.SANDSTONE_ORE_PLACED_KEY)),
-                GenerationStep.Decoration.UNDERGROUND_ORES));
-
-        context.register(ADD_LIMESTONE_ORE, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
-                allBiomes,
-                HolderSet.direct(placedFeaturesRegistry.getOrThrow(ModPlacedFeatures.LIMESTONE_ORE_PLACED_KEY)),
-                GenerationStep.Decoration.UNDERGROUND_ORES));
-
-        context.register(ADD_GRANITE_ORE, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
-                mountainBiomes,
-                HolderSet.direct(placedFeaturesRegistry.getOrThrow(ModPlacedFeatures.GRANITE_ORE_PLACED_KEY)),
-                GenerationStep.Decoration.UNDERGROUND_ORES));
-
-        context.register(ADD_MARBLE_ORE, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
-                mountainBiomes,
-                HolderSet.direct(placedFeaturesRegistry.getOrThrow(ModPlacedFeatures.MARBLE_ORE_PLACED_KEY)),
-                GenerationStep.Decoration.UNDERGROUND_ORES));
-
-        context.register(ADD_QUARTZITE_ORE, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
-                mountainBiomes,
-                HolderSet.direct(placedFeaturesRegistry.getOrThrow(ModPlacedFeatures.QUARTZITE_ORE_PLACED_KEY)),
-                GenerationStep.Decoration.UNDERGROUND_ORES));
-
-        context.register(ADD_GABBRO_ORE, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
-                oceanBiomes,
-                HolderSet.direct(placedFeaturesRegistry.getOrThrow(ModPlacedFeatures.GABBRO_ORE_PLACED_KEY)),
-                GenerationStep.Decoration.UNDERGROUND_ORES));
-
-        context.register(ADD_QUARTZ_VEIN_ORE, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
-                mountainBiomes,
-                HolderSet.direct(placedFeaturesRegistry.getOrThrow(ModPlacedFeatures.QUARTZ_VEIN_ORE_PLACED_KEY)),
-                GenerationStep.Decoration.UNDERGROUND_ORES));
-
-        context.register(ADD_SERICITIZED_ROCK_ORE, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
-                allBiomes,
-                HolderSet.direct(placedFeaturesRegistry.getOrThrow(ModPlacedFeatures.SERICITIZED_ROCK_ORE_PLACED_KEY)),
-                GenerationStep.Decoration.UNDERGROUND_ORES));
-
-        context.register(ADD_CHLORITE_ROCK_ORE, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
-                mountainBiomes,
-                HolderSet.direct(placedFeaturesRegistry.getOrThrow(ModPlacedFeatures.CHLORITE_ROCK_ORE_PLACED_KEY)),
-                GenerationStep.Decoration.UNDERGROUND_ORES));
+        // Phase 4：随机岩石/矿脉特征已下线，改由 OreDeposits 按地质条件生成。
+        // 这里只保留野牛生成。
 
         // 野牛自然生成 — 对应美洲野牛原生栖息地：北美大平原和热带草原
         var plainsBiome = biomesRegistry.get(ResourceKey.create(Registries.BIOME, new ResourceLocation("plains"))).orElseThrow();

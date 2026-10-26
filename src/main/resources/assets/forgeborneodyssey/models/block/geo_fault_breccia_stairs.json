@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "forgeborneodyssey:block/geology/fault_breccia",
+    "side": "forgeborneodyssey:block/geology/fault_breccia",
+    "top": "forgeborneodyssey:block/geology/fault_breccia"
+  }
+}

@@ -261,6 +261,10 @@ public class ModEventHandlers {
             burnTime = 300;
         } else if (stack.is(ModItems.COPPER_FISHING_ROD.get())) {
             burnTime = 300;
+        } else if (stack.is(ModItems.COAL_SEAM_ITEM.get())) {
+            burnTime = 8000; // 与煤炭块相当，煤层是一整块煤
+        } else if (stack.is(ModItems.SHALE_OIL.get())) {
+            burnTime = 2400;
         }
 
         if (burnTime > 0) {

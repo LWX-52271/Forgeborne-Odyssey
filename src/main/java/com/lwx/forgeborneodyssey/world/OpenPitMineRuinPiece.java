@@ -1,6 +1,7 @@
 package com.lwx.forgeborneodyssey.world;
 
 import com.lwx.forgeborneodyssey.blocks.SurfaceCobblestoneBlock;
+import com.lwx.forgeborneodyssey.geology.GeoStrataReplacer;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
 import com.lwx.forgeborneodyssey.core.registration.ModStructures;
@@ -41,6 +42,16 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 
 public class OpenPitMineRuinPiece extends StructurePiece {
+
+    /** 当前 postProcess 只应写本区块；越界写入会被 WorldGenRegion 拒收并刷
+     *  "Detected setBlock in a far chunk"。 */
+    private BoundingBox writeBox;
+
+    private void putBlock(WorldGenLevel level, BlockPos pos, BlockState state) {
+        if (this.writeBox == null || this.writeBox.isInside(pos)) {
+            level.setBlock(pos, state, 3);
+        }
+    }
 
     private static final int MIN_PIT_RADIUS = 10;
     private static final int MAX_PIT_RADIUS = 18;
@@ -117,14 +128,11 @@ public class OpenPitMineRuinPiece extends StructurePiece {
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structureManager, ChunkGenerator generator,
                             RandomSource random, BoundingBox box, ChunkPos chunkPos, BlockPos pivot) {
+        this.writeBox = box;
 
         int centerX = this.boundingBox.getCenter().getX();
         int centerZ = this.boundingBox.getCenter().getZ();
 
-        ChunkPos centerChunk = new ChunkPos(centerX >> 4, centerZ >> 4);
-        if (!chunkPos.equals(centerChunk)) {
-            return;
-        }
 
         BlockPos center = new BlockPos(centerX, pitCenterY, centerZ);
 
@@ -188,7 +196,7 @@ public class OpenPitMineRuinPiece extends StructurePiece {
                             if (isTreeOrMushroomBlock(state) && !treeCleared.contains(pos)) {
                                 clearFullTree(level, pos, treeCleared);
                             } else if (!treeCleared.contains(pos)) {
-                                level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+                                putBlock(level, pos, Blocks.AIR.defaultBlockState());
                             }
                         }
                     }
@@ -216,7 +224,7 @@ public class OpenPitMineRuinPiece extends StructurePiece {
             if (!isTreeOrMushroomBlock(state)) continue;
 
             cleared.add(pos);
-            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+            putBlock(level, pos, Blocks.AIR.defaultBlockState());
 
             for (Direction dir : Direction.values()) {
                 BlockPos neighbor = pos.relative(dir);
@@ -247,7 +255,7 @@ public class OpenPitMineRuinPiece extends StructurePiece {
                 for (int y = 1; y <= 25; y++) {
                     BlockPos pos = new BlockPos(center.getX() + dx, topY + y, center.getZ() + dz);
                     if (level.getBlockState(pos).is(Blocks.SNOW)) {
-                        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+                        putBlock(level, pos, Blocks.AIR.defaultBlockState());
                         hasSnow = true;
                     }
                 }
@@ -267,8 +275,8 @@ public class OpenPitMineRuinPiece extends StructurePiece {
                 BlockState currentState = level.getBlockState(pos);
                 if (currentState.isAir() || currentState.canBeReplaced()) {
                     int layers = 1 + random.nextInt(4);
-                    level.setBlock(pos, Blocks.SNOW.defaultBlockState()
-                            .setValue(SnowLayerBlock.LAYERS, layers), 3);
+                    putBlock(level, pos, Blocks.SNOW.defaultBlockState()
+                            .setValue(SnowLayerBlock.LAYERS, layers));
                 }
             }
         }
@@ -300,7 +308,7 @@ public class OpenPitMineRuinPiece extends StructurePiece {
                             if (currentState.isAir() || currentState.canBeReplaced()) {
                                 continue;
                             }
-                            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+                            putBlock(level, pos, Blocks.AIR.defaultBlockState());
                             continue;
                         }
 
@@ -309,11 +317,11 @@ public class OpenPitMineRuinPiece extends StructurePiece {
                         if (isEdge) {
                             if (!currentState.isAir() && currentState.isSolid()
                                     && isBlockBelowSolid(level, pos)) {
-                                level.setBlock(pos, wallRock.defaultBlockState(), 3);
+                                putBlock(level, pos, wallRock.defaultBlockState());
                             }
                         } else {
                             if (!currentState.isAir() && currentState.isSolid()) {
-                                level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+                                putBlock(level, pos, Blocks.AIR.defaultBlockState());
                             }
                         }
                     }
@@ -365,7 +373,7 @@ public class OpenPitMineRuinPiece extends StructurePiece {
                         if (currentState.isSolid() && !currentState.isAir()
                                     && isBlockBelowSolid(level, pos)) {
                             Block ore = orePool[random.nextInt(orePool.length)];
-                            level.setBlock(pos, ore.defaultBlockState(), 3);
+                            putBlock(level, pos, ore.defaultBlockState());
                         }
                     }
                 }
@@ -393,13 +401,13 @@ public class OpenPitMineRuinPiece extends StructurePiece {
                 if (currentState.isAir() || currentState.canBeReplaced()) {
                     if (random.nextFloat() < 0.3f && isBlockBelowSolid(level, pos)) {
                         Block ore = DEEP_COPPER_ORES[random.nextInt(DEEP_COPPER_ORES.length)];
-                        level.setBlock(pos, ore.defaultBlockState(), 3);
+                        putBlock(level, pos, ore.defaultBlockState());
                     }
                 } else if (currentState.isSolid() && dist < 1.5
                             && currentState.getBlock() != Blocks.CHEST) {
                     if (random.nextFloat() < 0.5f && isBlockBelowSolid(level, pos)) {
                         Block ore = DEEP_COPPER_ORES[random.nextInt(DEEP_COPPER_ORES.length)];
-                        level.setBlock(pos, ore.defaultBlockState(), 3);
+                        putBlock(level, pos, ore.defaultBlockState());
                     }
                 }
             }
@@ -440,7 +448,7 @@ public class OpenPitMineRuinPiece extends StructurePiece {
                 BlockState chestState = Blocks.CHEST.defaultBlockState()
                     .setValue(ChestBlock.FACING, facing);
 
-                level.setBlock(chestPos, chestState, 3);
+                putBlock(level, chestPos, chestState);
 
                 BlockEntity blockEntity = level.getBlockEntity(chestPos);
                 if (blockEntity instanceof ChestBlockEntity chest) {
@@ -625,9 +633,9 @@ public class OpenPitMineRuinPiece extends StructurePiece {
             BlockState currentState = level.getBlockState(ashPos);
             if ((currentState.isAir() || currentState.canBeReplaced())
                     && isBlockBelowSolid(level, ashPos)) {
-                level.setBlock(ashPos, ModBlocks.KILN_ASH_PILE.get().defaultBlockState()
+                putBlock(level, ashPos, ModBlocks.KILN_ASH_PILE.get().defaultBlockState()
                     .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING,
-                        Direction.Plane.HORIZONTAL.getRandomDirection(random)), 3);
+                        Direction.Plane.HORIZONTAL.getRandomDirection(random)));
             }
         }
     }
@@ -652,7 +660,7 @@ public class OpenPitMineRuinPiece extends StructurePiece {
 
                 if (currentState.isSolid() && !currentState.isAir()
                                 && isBlockBelowSolid(level, pos)) {
-                            level.setBlock(pos, Blocks.OAK_LOG.defaultBlockState(), 3);
+                            putBlock(level, pos, Blocks.OAK_LOG.defaultBlockState());
                         }
             }
         }
@@ -683,10 +691,9 @@ public class OpenPitMineRuinPiece extends StructurePiece {
                     BlockPos ladderPos = wallPos.relative(facing);
                     BlockState ladderState = level.getBlockState(ladderPos);
                     if (ladderState.isAir() || ladderState.canBeReplaced()) {
-                        level.setBlock(ladderPos,
+                        putBlock(level, ladderPos,
                             Blocks.LADDER.defaultBlockState()
-                                .setValue(net.minecraft.world.level.block.LadderBlock.FACING, facing),
-                            3);
+                                .setValue(net.minecraft.world.level.block.LadderBlock.FACING, facing));
                     }
                 }
             }
@@ -716,7 +723,7 @@ public class OpenPitMineRuinPiece extends StructurePiece {
                             center.getZ() + dz + bz);
                         BlockState currentState = level.getBlockState(pos);
                         if (currentState.isAir() || currentState.canBeReplaced()) {
-                            level.setBlock(pos, Blocks.OAK_PLANKS.defaultBlockState(), 3);
+                            putBlock(level, pos, Blocks.OAK_PLANKS.defaultBlockState());
                         }
                     }
                 }
@@ -727,10 +734,9 @@ public class OpenPitMineRuinPiece extends StructurePiece {
                     BlockPos barrelPos = new BlockPos(center.getX() + barrelDx, currentY + 1,
                         center.getZ() + barrelDz);
                     if (level.getBlockState(barrelPos).isAir()) {
-                        level.setBlock(barrelPos,
+                        putBlock(level, barrelPos,
                             Blocks.BARREL.defaultBlockState()
-                                .setValue(net.minecraft.world.level.block.BarrelBlock.FACING, Direction.UP),
-                            3);
+                                .setValue(net.minecraft.world.level.block.BarrelBlock.FACING, Direction.UP));
                         BlockEntity be = level.getBlockEntity(barrelPos);
                         if (be instanceof BarrelBlockEntity barrel) {
                             fillBarrelWithLoot(barrel, random);
@@ -757,7 +763,7 @@ public class OpenPitMineRuinPiece extends StructurePiece {
 
             if (currentState.isSolid() && !currentState.isAir()
                     && isBlockBelowSolid(level, pos)) {
-                level.setBlock(pos, Blocks.COBBLESTONE.defaultBlockState(), 3);
+                putBlock(level, pos, Blocks.COBBLESTONE.defaultBlockState());
             }
         }
     }
@@ -785,15 +791,15 @@ public class OpenPitMineRuinPiece extends StructurePiece {
             }
 
             if (random.nextFloat() < 0.5f) {
-                level.setBlock(surfacePos, Blocks.OAK_FENCE.defaultBlockState(), 3);
+                putBlock(level, surfacePos, Blocks.OAK_FENCE.defaultBlockState());
                 if (random.nextFloat() < 0.5f) {
                     BlockPos torchPos = surfacePos.above();
                     if (level.getBlockState(torchPos).isAir()) {
-                        level.setBlock(torchPos, Blocks.TORCH.defaultBlockState(), 3);
+                        putBlock(level, torchPos, Blocks.TORCH.defaultBlockState());
                     }
                 }
             } else {
-                level.setBlock(surfacePos, Blocks.COBBLESTONE_WALL.defaultBlockState(), 3);
+                putBlock(level, surfacePos, Blocks.COBBLESTONE_WALL.defaultBlockState());
             }
         }
 
@@ -805,11 +811,10 @@ public class OpenPitMineRuinPiece extends StructurePiece {
                 new BlockPos(center.getX() + dx, topY, center.getZ() + dz));
             BlockState below = level.getBlockState(grindPos.below());
             if (below.isSolid()) {
-                level.setBlock(grindPos,
+                putBlock(level, grindPos,
                     Blocks.GRINDSTONE.defaultBlockState()
                         .setValue(net.minecraft.world.level.block.GrindstoneBlock.FACING,
-                            Direction.Plane.HORIZONTAL.getRandomDirection(random)),
-                    3);
+                            Direction.Plane.HORIZONTAL.getRandomDirection(random)));
             }
         }
     }
@@ -842,14 +847,13 @@ public class OpenPitMineRuinPiece extends StructurePiece {
 
             float r = random.nextFloat();
             if (r < 0.4f) {
-                BlockState cobblestone = ModBlocks.SURFACE_COBBLESTONE_BLOCK.get().defaultBlockState()
-                    .setValue(SurfaceCobblestoneBlock.FACING,
-                        Direction.Plane.HORIZONTAL.getRandomDirection(random));
-                level.setBlock(surfacePos, cobblestone, 3);
+                BlockState rock = GeoStrataReplacer.getSurfaceRock(surfacePos.getX(), surfacePos.getZ(),
+                    ((net.minecraft.server.level.ServerLevel) level.getLevel()).getSeed());
+                putBlock(level, surfacePos, rock);
             } else if (r < 0.6f) {
-                level.setBlock(surfacePos, Blocks.GRAVEL.defaultBlockState(), 3);
+                putBlock(level, surfacePos, Blocks.GRAVEL.defaultBlockState());
             } else if (r < 0.75f) {
-                level.setBlock(surfacePos, ModBlocks.LIMESTONE_BLOCK.get().defaultBlockState(), 3);
+                putBlock(level, surfacePos, ModBlocks.LIMESTONE_BLOCK.get().defaultBlockState());
             }
         }
 
@@ -877,7 +881,7 @@ public class OpenPitMineRuinPiece extends StructurePiece {
             if (belowState.is(Blocks.GRASS_BLOCK) || belowState.is(Blocks.DIRT)) {
                 BlockState flowerState = ModBlocks.COPPER_GRASS_FLOWER.get().defaultBlockState();
                 if (flowerState.canSurvive(level, surfacePos)) {
-                    level.setBlock(surfacePos, flowerState, 3);
+                    putBlock(level, surfacePos, flowerState);
                 }
             }
         }

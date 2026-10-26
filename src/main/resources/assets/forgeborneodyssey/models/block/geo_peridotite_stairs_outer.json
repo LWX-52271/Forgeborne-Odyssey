@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "forgeborneodyssey:block/geology/peridotite",
+    "side": "forgeborneodyssey:block/geology/peridotite",
+    "top": "forgeborneodyssey:block/geology/peridotite"
+  }
+}

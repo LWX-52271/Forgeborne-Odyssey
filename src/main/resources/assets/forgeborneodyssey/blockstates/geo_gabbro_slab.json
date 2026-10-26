@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "forgeborneodyssey:block/geo_gabbro_slab"
+    },
+    "type=double": {
+      "model": "forgeborneodyssey:block/geo_gabbro"
+    },
+    "type=top": {
+      "model": "forgeborneodyssey:block/geo_gabbro_slab_top"
+    }
+  }
+}

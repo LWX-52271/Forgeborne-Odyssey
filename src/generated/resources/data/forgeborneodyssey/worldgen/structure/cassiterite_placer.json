@@ -1,6 +1,0 @@
-{
-  "type": "forgeborneodyssey:cassiterite_placer",
-  "biomes": "#forgeborneodyssey:has_cassiterite_placer",
-  "spawn_overrides": {},
-  "step": "underground_structures"
-}

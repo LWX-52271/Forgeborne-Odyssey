@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "forgeborneodyssey:block/geo_boulder_conglomerate_slab"
+    },
+    "type=double": {
+      "model": "forgeborneodyssey:block/geo_boulder_conglomerate"
+    },
+    "type=top": {
+      "model": "forgeborneodyssey:block/geo_boulder_conglomerate_slab_top"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "forgeborneodyssey:block/geology/rhyolite",
+    "side": "forgeborneodyssey:block/geology/rhyolite",
+    "top": "forgeborneodyssey:block/geology/rhyolite"
+  }
+}

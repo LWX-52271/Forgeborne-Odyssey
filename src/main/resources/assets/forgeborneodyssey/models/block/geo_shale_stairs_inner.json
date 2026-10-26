@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "forgeborneodyssey:block/geology/shale",
+    "side": "forgeborneodyssey:block/geology/shale",
+    "top": "forgeborneodyssey:block/geology/shale"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=bottom": { "model": "forgeborneodyssey:block/geo_mylonite_slab" },
+    "type=double": { "model": "forgeborneodyssey:block/geo_mylonite" },
+    "type=top":    { "model": "forgeborneodyssey:block/geo_mylonite_slab_top" }
+  }
+}

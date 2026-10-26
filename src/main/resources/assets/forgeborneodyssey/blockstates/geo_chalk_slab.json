@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "forgeborneodyssey:block/geo_chalk_slab"
+    },
+    "type=double": {
+      "model": "forgeborneodyssey:block/geo_chalk"
+    },
+    "type=top": {
+      "model": "forgeborneodyssey:block/geo_chalk_slab_top"
+    }
+  }
+}

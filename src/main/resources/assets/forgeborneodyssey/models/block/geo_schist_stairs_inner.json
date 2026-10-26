@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "forgeborneodyssey:block/geology/schist",
+    "side": "forgeborneodyssey:block/geology/schist",
+    "top": "forgeborneodyssey:block/geology/schist"
+  }
+}

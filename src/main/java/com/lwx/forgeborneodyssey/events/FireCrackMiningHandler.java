@@ -428,12 +428,29 @@ public class FireCrackMiningHandler {
         if (maxPerPass <= 0) return;
 
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        BlockPos.MutableBlockPos fireCursor = new BlockPos.MutableBlockPos();
         List<BlockPos> candidates = new ArrayList<>();
 
         for (Player player : level.players()) {
             BlockPos playerPos = player.blockPosition();
+            int firePad = AMBIENT_HEAT_RADIUS;
 
+            // 先一遍收集扫描范围内的火源，避免"每块石头再扫 5x5x5"的平方级开销
+            List<BlockPos> fires = new ArrayList<>();
+            for (int dx = -SCAN_RADIUS_HORIZONTAL - firePad; dx <= SCAN_RADIUS_HORIZONTAL + firePad; dx++) {
+                for (int dy = -SCAN_RADIUS_VERTICAL - firePad; dy <= SCAN_RADIUS_VERTICAL + firePad; dy++) {
+                    for (int dz = -SCAN_RADIUS_HORIZONTAL - firePad; dz <= SCAN_RADIUS_HORIZONTAL + firePad; dz++) {
+                        cursor.set(playerPos.getX() + dx, playerPos.getY() + dy, playerPos.getZ() + dz);
+                        if (!level.isLoaded(cursor)) continue;
+                        BlockState state = level.getBlockState(cursor);
+                        if (isFireSource(level, cursor, state)) {
+                            fires.add(cursor.immutable());
+                        }
+                    }
+                }
+            }
+            if (fires.isEmpty()) continue;
+
+            candidateScan:
             for (int dx = -SCAN_RADIUS_HORIZONTAL; dx <= SCAN_RADIUS_HORIZONTAL; dx++) {
                 for (int dy = -SCAN_RADIUS_VERTICAL; dy <= SCAN_RADIUS_VERTICAL; dy++) {
                     for (int dz = -SCAN_RADIUS_HORIZONTAL; dz <= SCAN_RADIUS_HORIZONTAL; dz++) {
@@ -445,24 +462,23 @@ public class FireCrackMiningHandler {
                         BlockState state = level.getBlockState(cursor);
                         if (!isStressTracked(state.getBlock())) continue;
 
-                        int r = AMBIENT_HEAT_RADIUS;
                         boolean hasFireNearby = false;
-                        for (int fx = -r; fx <= r && !hasFireNearby; fx++) {
-                            for (int fy = -r; fy <= r && !hasFireNearby; fy++) {
-                                for (int fz = -r; fz <= r && !hasFireNearby; fz++) {
-                                    if (fx == 0 && fy == 0 && fz == 0) continue;
-                                    fireCursor.set(cursor.getX() + fx, cursor.getY() + fy, cursor.getZ() + fz);
-                                    if (!level.isLoaded(fireCursor)) continue;
-                                    BlockState fireState = level.getBlockState(fireCursor);
-                                    if (isFireSource(level, fireCursor, fireState)) {
-                                        hasFireNearby = true;
-                                    }
-                                }
+                        for (BlockPos fire : fires) {
+                            int fdx = Math.abs(fire.getX() - cursor.getX());
+                            int fdy = Math.abs(fire.getY() - cursor.getY());
+                            int fdz = Math.abs(fire.getZ() - cursor.getZ());
+                            if (fdx <= AMBIENT_HEAT_RADIUS && fdy <= AMBIENT_HEAT_RADIUS && fdz <= AMBIENT_HEAT_RADIUS) {
+                                hasFireNearby = true;
+                                break;
                             }
                         }
 
                         if (hasFireNearby) {
                             candidates.add(cursor.immutable());
+                            if (candidates.size() >= maxPerPass * 8) {
+                                // 候选够多了，先交差，剩余留到下一次扫描
+                                break candidateScan;
+                            }
                         }
                     }
                 }

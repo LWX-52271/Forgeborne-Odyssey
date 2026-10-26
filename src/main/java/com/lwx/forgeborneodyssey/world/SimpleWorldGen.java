@@ -86,6 +86,16 @@ public class SimpleWorldGen {
             NoneFeatureConfiguration.INSTANCE
         ));
 
+        ResourceKey<ConfiguredFeature<?, ?>> talusKey =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE,
+                new ResourceLocation(ForgeborneOdyssey.MOD_ID, "talus"));
+
+        context.register(talusKey, new ConfiguredFeature<>(
+            ForgeborneOdyssey.TALUS_FEATURE.get(),
+            NoneFeatureConfiguration.INSTANCE
+        ));
+
+
         context.register(OCHRE_DEPOSIT_KEY, new ConfiguredFeature<>(
             Feature.ORE,
             new OreConfiguration(
@@ -131,7 +141,7 @@ public class SimpleWorldGen {
         context.register(surfaceCobblestonePlacedKey, new PlacedFeature(
             surfaceCobblestoneFeature,
             List.of(
-                CountPlacement.of(4), // 减少生成密度
+                CountPlacement.of(1), // 每区块最多一次露头，由特征内部再降低概率
                 InSquarePlacement.spread(),
                 HeightRangePlacement.uniform(
                     VerticalAnchor.absolute(60),
@@ -163,16 +173,39 @@ public class SimpleWorldGen {
             )
         ));
 
+        // Phase 5（P5-3）：坡积岩屑
+        var talusFeature = context.lookup(Registries.CONFIGURED_FEATURE)
+            .getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE,
+                new ResourceLocation(ForgeborneOdyssey.MOD_ID, "talus")));
+
+        ResourceKey<PlacedFeature> talusPlacedKey =
+            ResourceKey.create(Registries.PLACED_FEATURE,
+                new ResourceLocation(ForgeborneOdyssey.MOD_ID, "talus_placed"));
+
+        context.register(talusPlacedKey, new PlacedFeature(
+            talusFeature,
+            List.of(
+                CountPlacement.of(4),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.uniform(
+                    VerticalAnchor.absolute(60),
+                    VerticalAnchor.absolute(200)
+                ),
+                BiomeFilter.biome()
+            )
+        ));
+
         var ochreFeature = context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(OCHRE_DEPOSIT_KEY);
         
         context.register(OCHRE_DEPOSIT_PLACED_KEY, new PlacedFeature(
             ochreFeature,
             List.of(
-                CountPlacement.of(8),
+                RarityFilter.onAverageOnceEvery(3),
+                CountPlacement.of(1),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.triangle(
                     VerticalAnchor.absolute(55),
-                    VerticalAnchor.absolute(90)
+                    VerticalAnchor.absolute(85)
                 ),
                 BiomeFilter.biome()
             )
@@ -184,13 +217,9 @@ public class SimpleWorldGen {
         var biomes = context.lookup(Registries.BIOME);
         
         HolderSet<Biome> overworldBiomes = biomes.getOrThrow(BiomeTags.IS_OVERWORLD);
-        
-        context.register(ADD_SIMPLE_ORE, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
-            overworldBiomes,
-            HolderSet.direct(placedFeatures.getOrThrow(SIMPLE_ORE_PLACED_KEY)),
-            GenerationStep.Decoration.UNDERGROUND_ORES
-        ));
-        
+
+        // Phase 4：SIMPLE_ORE（页岩随机矿脉）已下线，改由 OreDeposits 生成。
+
         // 注册地表圆石生物群系修饰符
         ResourceKey<BiomeModifier> addSurfaceCobblestone = 
             ResourceKey.create(net.minecraftforge.registries.ForgeRegistries.Keys.BIOME_MODIFIERS, 
@@ -214,6 +243,18 @@ public class SimpleWorldGen {
             HolderSet.direct(placedFeatures.getOrThrow(
                 ResourceKey.create(Registries.PLACED_FEATURE, 
                     new ResourceLocation(ForgeborneOdyssey.MOD_ID, "boulder_placed")))),
+            GenerationStep.Decoration.UNDERGROUND_ORES
+        ));
+
+        ResourceKey<BiomeModifier> addTalus =
+            ResourceKey.create(net.minecraftforge.registries.ForgeRegistries.Keys.BIOME_MODIFIERS,
+                new ResourceLocation(ForgeborneOdyssey.MOD_ID, "add_talus"));
+
+        context.register(addTalus, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
+            overworldBiomes,
+            HolderSet.direct(placedFeatures.getOrThrow(
+                ResourceKey.create(Registries.PLACED_FEATURE,
+                    new ResourceLocation(ForgeborneOdyssey.MOD_ID, "talus_placed")))),
             GenerationStep.Decoration.UNDERGROUND_ORES
         ));
 

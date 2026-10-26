@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "forgeborneodyssey:block/geology/siltstone",
+    "side": "forgeborneodyssey:block/geology/siltstone",
+    "top": "forgeborneodyssey:block/geology/siltstone"
+  }
+}

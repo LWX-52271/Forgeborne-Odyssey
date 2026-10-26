@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "forgeborneodyssey:block/geology/boulder_conglomerate",
+    "side": "forgeborneodyssey:block/geology/boulder_conglomerate",
+    "top": "forgeborneodyssey:block/geology/boulder_conglomerate"
+  }
+}

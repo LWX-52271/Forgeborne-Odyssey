@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "forgeborneodyssey:oil_shale_block"
+  },
+  "result": "forgeborneodyssey:shale_oil",
+  "experience": 0.35,
+  "cookingtime": 200
+}

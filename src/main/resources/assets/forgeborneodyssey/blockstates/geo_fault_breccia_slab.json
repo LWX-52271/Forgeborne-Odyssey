@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=bottom": { "model": "forgeborneodyssey:block/geo_fault_breccia_slab" },
+    "type=double": { "model": "forgeborneodyssey:block/geo_fault_breccia" },
+    "type=top":    { "model": "forgeborneodyssey:block/geo_fault_breccia_slab_top" }
+  }
+}

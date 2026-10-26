@@ -71,6 +71,9 @@ public class CopperOreBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_CHRYSOCOLLA_ORE = createKey("add_chrysocolla_ore");
 
     public static void bootstrap(BootstapContext<BiomeModifier> context) {
+        // Phase 4：随机撒矿已下线，矿石改由 OreDeposits 按地质条件生成。
+        // 保留本方法仅为兼容既有数据生成流程，不再注册任何矿床特征。
+        if (true) return;
         var placedFeaturesRegistry = context.lookup(Registries.PLACED_FEATURE);
         var biomesRegistry = context.lookup(Registries.BIOME);
 

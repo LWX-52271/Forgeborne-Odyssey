@@ -708,7 +708,7 @@ class CachedGeologicalColumn {
 | P1-4 | ChunkGenerator Mixin 注入岩石替换 | Mixin |
 | P1-5 | 垂直偏移（初步倾角 + 简单褶皱） | 新包 `geology.structure` |
 | P1-6 | 岩石纹理（至少 Sandstone/Shale/Limestone/Granite/Basalt 五种） | assets |
-| P1-7 | 移除旧的 StrataComputer 和 rockvariants | 清理 |
+| P1-7 | 移除旧的 StrataComputer 和 rockvariants | ✅ StrataComputer 已移除；旧 `blocks/rockvariants` 的 51 个岩石楼梯/台阶/墙仍注册，属现行建筑方块（保留兼容旧存档，不再作为遗物）；随机矿脉 configured/placed 定义已清理，仅留 boulder/surface_cobblestone/ochre/talus/copper_grass_flower |
 
 **验收：** 不同生物群系下挖，看到不同的多层岩石序列。造山带有倾斜岩层。
 
@@ -736,21 +736,64 @@ class CachedGeologicalColumn {
 
 | 任务 | 说明 |
 |------|------|
-| P4-1 | 矿床判定框架（Condition-based 生成） | |
-| P4-2 | 斑岩铜矿 | |
-| P4-3 | 矽卡岩矿床（已有基础可迁移） | |
-| P4-4 | 热液脉型金矿 | |
-| P4-5 | 沉积铁矿（BIF）/ 煤矿 | |
-| P4-6 | 砂矿（锡/金） | |
+| P4-1 | 矿床判定框架（Condition-based 生成） | ✅ 已实现（`OreDeposits`） |
+| P4-2 | 斑岩铜矿 | ✅ 已实现（中心富铜钼、边部浸染） |
+| P4-3 | 矽卡岩矿床（已有基础可迁移） | ✅ 已迁入条件化框架（`DepositType.SKARN`，岩基外缘×碳酸盐岩接触带；原结构已下线） |
+| P4-4 | 热液脉型金矿 | ✅ |
+| P4-5 | 沉积铁矿（BIF）/ 煤矿 | ✅ BIF；煤矿未做 |
+| P4-6 | 砂矿（锡/金） | ✅ 已迁入条件化框架（`DepositType.PLACER`，河床/滨海砂砾层；原结构已下线） |
+
+**品位分带（2026-10-23 补全）：** 所有矿床按椭球体归一化距离分带雕刻（`OreDeposits.Stratum`）：
+中心带高填充率+高品位矿物组合，向外过渡到中带/边部低品位浸染或氧化相。
+- 斑岩铜：中心黄铜矿/斑铜矿/辉钼矿（fill 0.80），外带石英+少量铜（fill 0.15），大体积低品位；
+- 矽卡岩：中心磁铁矿/白钨矿/黄铜矿（fill 0.90），中带铜铅锌，外带石榴石/绿帘石矽卡岩，小体积高品位；
+- 沉积铜：中心辉铜矿/斑铜矿（还原相），边部孔雀石/蓝铜矿（氧化相）；
+- VMS/SEDEX/石英脉/砂矿同样按中心—边部分带。
 
 ### Phase 5：地表与风化 —— v0.6.0-geo
 
 | 任务 | 说明 |
 |------|------|
-| P5-1 | 气候驱动的风化剖面 | |
-| P5-2 | 土壤生成（已有基础可迁移） | |
-| P5-3 | 基岩露头 + 地表岩屑 | |
-| P5-4 | 指示植物关联 | |
+| P5-1 | 气候驱动的风化剖面 | ✅ 已实现（`WeatheringProfile`，见 `TECH_SPEC_GEO_PHASE5.md`） |
+| P5-2 | 土壤生成（已有基础可迁移） | ✅ 已实现（mollisol/alfisol/spodosol/oxisol/entisol/gelisol 接入世界生成） |
+| P5-3 | 基岩露头 + 地表岩屑 | ✅ |
+| P5-4 | 指示植物关联 | ✅ |
+
+### Phase 6：现代地表沉积 —— v0.7.0-geo
+
+**目标：** 在地层/风化之上叠加第四纪沉积作用，让沙漠、河谷、海滩的地表看起来由沉积过程塑造，而不是单纯换贴图。
+
+| 任务 | 说明 |
+|------|------|
+| P6-1 | 风成沉积：干旱区片状沙席 + 风成砂岩底积 | ✅ 已实现（`SurfaceSediments`，见 `TECH_SPEC_GEO_PHASE6.md`） |
+| P6-2 | 钙结层：干旱平坦区沙层之下的方解石胶结层 | ✅ |
+| P6-3 | 河流冲积：河道砾石/砂坝/河漫滩黏土按距河心分选 | ✅ |
+| P6-4 | 海滩/滨岸沉积：分选良好的石英砂 | ✅ |
+| P6-5 | 沉积物热成岩（成岩作用：砂→砂岩、砾→砾岩随埋深） | ✅ 已实现（`DiageneticState`，见 `TECH_SPEC_GEO_PHASE6.md` §九） |
+
+### Phase 7：沉积矿产 —— v0.8.0-geo
+
+**目标：** 把煤、盐、油页岩三类只由沉积过程形成的矿产接进 Phase 4 的 `OreDeposits` 条件化框架，让"哪里有矿"由沉积相决定，而不是随机矿脉。
+
+| 任务 | 说明 |
+|------|------|
+| P7-1 | 煤系：滨海平原/前陆盆地沼泽相薄煤层（`coal_seam`） | ✅ 已实现（`DepositType.COAL_SEAM`，见 `TECH_SPEC_GEO_PHASE7.md`） |
+| P7-2 | 蒸发岩：干旱气候局限盆地的岩盐/石膏层（`rock_salt_block`/`gypsum_block`） | ✅ 依赖生物群系温度/降水判定干旱 |
+| P7-3 | 油页岩：深水还原页岩中的富有机质层（`oil_shale_block`） | ✅ |
+| P7-4 | 煤/盐/油页岩的利用链（燃料、炼盐、页岩油） | ✅ 已实现（盐→硝皮、页岩油→火把/燃料，见 `TECH_SPEC_GEO_PHASE7.md` §七） |
+
+### Phase 8-0：地质收尾 —— 真倾角与断层位移
+
+**目标：** 把"水平层 + 垂直断移"的近似换成真实几何：层界按构造域倾角倾斜、断层面随深度倾斜。不新增方块。
+
+| 任务 | 说明 |
+|------|------|
+| P8-0-1 | 真倾角：`StructuralStyle.dipDegrees/dipAzimuth`，`GeoStructure.computeDipOffset` 按倾向锯齿面板抬降层界 | ✅ 各域 0.8–42° |
+| P8-0-2 | 断层面倾斜：`computeFaultEffect(x,y,z)` 用 `(64-y)*cot(dip)` 校正水平距离 | ✅ |
+| P8-0-3 | 断层按 section 采样：每 16 格采一次断层，`faultBands` 按 y 取带；fastPath 要求全列无断层 | ✅ |
+| P8-0-4 | `/forgeodyssey geo info` 输出 `structure= dip/az/fold/dipOff/fault` | ✅ |
+
+详见 `TECH_SPEC_GEO_PHASE8_STRUCTURE.md`。
 
 ---
 

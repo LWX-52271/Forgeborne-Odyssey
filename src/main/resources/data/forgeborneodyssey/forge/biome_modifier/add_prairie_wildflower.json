@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#minecraft:has_structure/village_plains",
-  "features": "forgeborneodyssey:prairie_wildflower_placed",
-  "step": "vegetal_decoration"
-}

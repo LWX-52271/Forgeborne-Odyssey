@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=bottom": { "model": "forgeborneodyssey:block/geo_spotted_slate_slab" },
+    "type=double": { "model": "forgeborneodyssey:block/geo_spotted_slate" },
+    "type=top":    { "model": "forgeborneodyssey:block/geo_spotted_slate_slab_top" }
+  }
+}

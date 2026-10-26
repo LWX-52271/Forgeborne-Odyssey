@@ -74,6 +74,8 @@ public class TestOreGeneration {
     }
     
     public static void bootstrapBiomeModifier(BootstapContext<BiomeModifier> context) {
+        // Phase 4：测试矿脉已下线
+        if (true) return;
         var placedFeatures = context.lookup(Registries.PLACED_FEATURE);
         var biomes = context.lookup(Registries.BIOME);
         

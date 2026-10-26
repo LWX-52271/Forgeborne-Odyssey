@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "forgeborneodyssey:block/geology/cataclasite",
+    "side": "forgeborneodyssey:block/geology/cataclasite",
+    "top": "forgeborneodyssey:block/geology/cataclasite"
+  }
+}

@@ -31,8 +31,7 @@ import com.lwx.forgeborneodyssey.blocks.CharcoalRingBlock;
 
 import com.lwx.forgeborneodyssey.blocks.GreaseTorchBlock;
 import com.lwx.forgeborneodyssey.blocks.CopperGrassFlowerBlock;
-import com.lwx.forgeborneodyssey.blocks.GroundCoverBlock;
-import com.lwx.forgeborneodyssey.blocks.GroundCoverType;
+import com.lwx.forgeborneodyssey.blocks.IndicatorFlowerBlock;
 import com.lwx.forgeborneodyssey.blocks.DryingRackBlock;
 import com.lwx.forgeborneodyssey.blocks.DryingRackBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.FirePitBlockEntity;
@@ -151,6 +150,11 @@ public class ModBlocks {
     public static final RegistryObject<Block> QUARTZITE_BLOCK = rock("quartzite_block", MapColor.QUARTZ, 3.0f);
     public static final RegistryObject<Block> GABBRO_BLOCK = rock("gabbro_block", MapColor.COLOR_BLACK, 3.0f);
     public static final RegistryObject<Block> QUARTZ_VEIN_BLOCK = rock("quartz_vein_block", MapColor.QUARTZ, 2.5f);
+    // Phase 7 沉积矿产
+    public static final RegistryObject<Block> COAL_SEAM = rock("coal_seam", MapColor.COLOR_BLACK, 2.0f);
+    public static final RegistryObject<Block> ROCK_SALT_BLOCK = rock("rock_salt_block", MapColor.QUARTZ, 1.5f);
+    public static final RegistryObject<Block> GYPSUM_BLOCK = rock("gypsum_block", MapColor.SAND, 1.8f);
+    public static final RegistryObject<Block> OIL_SHALE_BLOCK = rock("oil_shale_block", MapColor.DEEPSLATE, 2.2f);
     public static final RegistryObject<Block> SERICITIZED_ROCK_BLOCK = rock("sericitized_rock_block", MapColor.TERRACOTTA_LIGHT_GRAY, 2.0f);
     public static final RegistryObject<Block> CHLORITE_ROCK_BLOCK = rock("chlorite_rock_block", MapColor.COLOR_GREEN, 2.0f);
 
@@ -323,39 +327,8 @@ public class ModBlocks {
     // 铜草花
     public static final RegistryObject<Block> COPPER_GRASS_FLOWER = BLOCKS.register("copper_grass_flower", CopperGrassFlowerBlock::new);
 
-    // 地被植物（土壤限定）
-    public static final RegistryObject<Block> STEPPE_GRASS = BLOCKS.register("steppe_grass",
-            () -> new GroundCoverBlock(GroundCoverType.STEPPE_GRASS));
-    public static final RegistryObject<Block> TAIGA_MOSS = BLOCKS.register("taiga_moss",
-            () -> new GroundCoverBlock(GroundCoverType.TAIGA_MOSS));
-    public static final RegistryObject<Block> PEAT_FERN = BLOCKS.register("peat_fern",
-            () -> new GroundCoverBlock(GroundCoverType.PEAT_FERN));
-    public static final RegistryObject<Block> DESERT_SCRUB = BLOCKS.register("desert_scrub",
-            () -> new GroundCoverBlock(GroundCoverType.DESERT_SCRUB));
-    public static final RegistryObject<Block> JUNGLE_FERN = BLOCKS.register("jungle_fern",
-            () -> new GroundCoverBlock(GroundCoverType.JUNGLE_FERN));
-    public static final RegistryObject<Block> FOREST_CLOVER = BLOCKS.register("forest_clover",
-            () -> new GroundCoverBlock(GroundCoverType.FOREST_CLOVER));
-    public static final RegistryObject<Block> SAVANNA_GRASS = BLOCKS.register("savanna_grass",
-            () -> new GroundCoverBlock(GroundCoverType.SAVANNA_GRASS));
-    public static final RegistryObject<Block> TUNDRA_LICHEN = BLOCKS.register("tundra_lichen",
-            () -> new GroundCoverBlock(GroundCoverType.TUNDRA_LICHEN));
-    public static final RegistryObject<Block> ALPINE_BLOOM = BLOCKS.register("alpine_bloom",
-            () -> new GroundCoverBlock(GroundCoverType.ALPINE_BLOOM));
-    public static final RegistryObject<Block> PRAIRIE_WILDFLOWER = BLOCKS.register("prairie_wildflower",
-            () -> new GroundCoverBlock(GroundCoverType.PRAIRIE_WILDFLOWER));
-    public static final RegistryObject<Block> TROPICAL_BROMELIAD = BLOCKS.register("tropical_bromeliad",
-            () -> new GroundCoverBlock(GroundCoverType.TROPICAL_BROMELIAD));
-    public static final RegistryObject<Block> CATTAIL_REED = BLOCKS.register("cattail_reed",
-            () -> new GroundCoverBlock(GroundCoverType.CATTAIL_REED));
-    public static final RegistryObject<Block> TUMBLEWEED = BLOCKS.register("tumbleweed",
-            () -> new GroundCoverBlock(GroundCoverType.TUMBLEWEED));
-    public static final RegistryObject<Block> TALL_JUNGLE_FERN = BLOCKS.register("tall_jungle_fern",
-            () -> new GroundCoverBlock(GroundCoverType.TALL_JUNGLE_FERN));
-    public static final RegistryObject<Block> TALL_SAVANNA_GRASS = BLOCKS.register("tall_savanna_grass",
-            () -> new GroundCoverBlock(GroundCoverType.TALL_SAVANNA_GRASS));
-    public static final RegistryObject<Block> TALL_CATTAIL_REED = BLOCKS.register("tall_cattail_reed",
-            () -> new GroundCoverBlock(GroundCoverType.TALL_CATTAIL_REED));
+    // Phase 5（P5-4）：矿床指示植物
+    public static final RegistryObject<Block> INDICATOR_FLOWER = BLOCKS.register("indicator_flower", IndicatorFlowerBlock::new);
 
     // 竖穴窑方块实体类型
     public static final RegistryObject<BlockEntityType<PitKilnBlockEntity>> PIT_KILN_BLOCK_ENTITY = BLOCK_ENTITIES.register("pit_kiln_block_entity",

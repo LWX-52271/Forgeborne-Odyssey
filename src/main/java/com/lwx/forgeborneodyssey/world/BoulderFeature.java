@@ -1,9 +1,14 @@
 package com.lwx.forgeborneodyssey.world;
 
+import com.lwx.forgeborneodyssey.geology.WorldFeatureProfiler;
+
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
+import com.lwx.forgeborneodyssey.geology.GeoStrataReplacer;
+import com.lwx.forgeborneodyssey.geology.RockClass;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
@@ -35,6 +40,16 @@ public class BoulderFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        long __t0 = WorldFeatureProfiler.start();
+        try {
+            return place0(context);
+        } finally {
+            WorldFeatureProfiler.record("boulder", __t0);
+        }
+    }
+
+    private boolean place0(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        if (com.lwx.forgeborneodyssey.geology.GeoDebugSwitches.DISABLE_SURFACE_FEATURES) return false;
         WorldGenLevel level = context.level();
         BlockPos origin = context.origin();
         RandomSource random = context.random();
@@ -73,7 +88,12 @@ public class BoulderFeature extends Feature<NoneFeatureConfiguration> {
             BlockState aboveState = level.getBlockState(abovePos);
             BlockState groundState = level.getBlockState(surfacePos);
 
-            if (surfacePos.getY() >= 60 &&
+            // Phase 5（P5-3）：地表漂砾只出现在风化剖面较厚（>=5 格）的地方，
+            // 风化薄的裸岩区由露头/坡积表现，不再撒漂砾。
+            boolean thickWeathering = GeoStrataReplacer.weatheringAt(level,
+                surfacePos.getX(), surfacePos.getZ()).totalDepth() >= 5;
+
+            if (surfacePos.getY() >= 60 && thickWeathering &&
                 (aboveState.isAir() || aboveState.canBeReplaced()) &&
                 groundState.isSolid() &&
                 !groundState.is(Blocks.WATER) && !groundState.is(Blocks.LAVA)) {
@@ -123,44 +143,20 @@ public class BoulderFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     private BlockState getBoulderState(WorldGenLevel level, BlockPos origin, RandomSource random) {
-        boolean isMountain = level.getBiome(origin).is(BiomeTags.IS_MOUNTAIN);
-        boolean isDesert = level.getBiome(origin).is(BiomeTags.HAS_DESERT_PYRAMID);
-        boolean isBeach = level.getBiome(origin).is(BiomeTags.IS_BEACH);
-        boolean isBadlands = level.getBiome(origin).is(BiomeTags.IS_BADLANDS);
+        long worldSeed = ((ServerLevel) level.getLevel()).getSeed();
+        int floorY = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, origin.getX(), origin.getZ());
+        RockClass surfaceRock = GeoStrataReplacer.getSurfaceRockClass(
+            origin.getX(), origin.getZ(), floorY, worldSeed);
 
-        float basaltWeight = 0.15f;
-        float quartziteWeight = 0.20f;
-        float quartzSandstoneWeight = 0.15f;
-        float coarseSandstoneWeight = 0.50f;
-
-        if (isMountain) {
-            basaltWeight = 0.30f;
-            quartziteWeight = 0.40f;
-            quartzSandstoneWeight = 0.10f;
-            coarseSandstoneWeight = 0.20f;
-        } else if (isDesert || isBadlands) {
-            basaltWeight = 0.05f;
-            quartziteWeight = 0.10f;
-            quartzSandstoneWeight = 0.55f;
-            coarseSandstoneWeight = 0.30f;
-        } else if (isBeach) {
-            basaltWeight = 0.10f;
-            quartziteWeight = 0.10f;
-            quartzSandstoneWeight = 0.30f;
-            coarseSandstoneWeight = 0.50f;
-        }
-
-        float total = basaltWeight + quartziteWeight + quartzSandstoneWeight + coarseSandstoneWeight;
-        float roll = random.nextFloat() * total;
-
-        if (roll < basaltWeight) {
-            return ModBlocks.BASALT_BOULDER.get().defaultBlockState();
-        } else if (roll < basaltWeight + quartziteWeight) {
-            return ModBlocks.QUARTZITE_BOULDER.get().defaultBlockState();
-        } else if (roll < basaltWeight + quartziteWeight + quartzSandstoneWeight) {
-            return ModBlocks.QUARTZ_SANDSTONE_BOULDER.get().defaultBlockState();
-        } else {
-            return ModBlocks.COARSE_SANDSTONE_BOULDER.get().defaultBlockState();
-        }
+        return switch (surfaceRock.category) {
+            case PLUTONIC, VOLCANIC ->
+                ModBlocks.BASALT_BOULDER.get().defaultBlockState();
+            case METAMORPHIC ->
+                ModBlocks.QUARTZITE_BOULDER.get().defaultBlockState();
+            case CHEMICAL ->
+                ModBlocks.QUARTZ_SANDSTONE_BOULDER.get().defaultBlockState();
+            default ->
+                ModBlocks.COARSE_SANDSTONE_BOULDER.get().defaultBlockState();
+        };
     }
 }

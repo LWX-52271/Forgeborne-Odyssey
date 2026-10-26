@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "forgeborneodyssey:block/geo_dolomite_slab"
+    },
+    "type=double": {
+      "model": "forgeborneodyssey:block/geo_dolomite"
+    },
+    "type=top": {
+      "model": "forgeborneodyssey:block/geo_dolomite_slab_top"
+    }
+  }
+}

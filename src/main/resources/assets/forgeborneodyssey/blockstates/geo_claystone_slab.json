@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "forgeborneodyssey:block/geo_claystone_slab"
+    },
+    "type=double": {
+      "model": "forgeborneodyssey:block/geo_claystone"
+    },
+    "type=top": {
+      "model": "forgeborneodyssey:block/geo_claystone_slab_top"
+    }
+  }
+}

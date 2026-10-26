@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#minecraft:has_structure/swamp_hut",
-  "features": "forgeborneodyssey:cattail_reed_placed",
-  "step": "vegetal_decoration"
-}

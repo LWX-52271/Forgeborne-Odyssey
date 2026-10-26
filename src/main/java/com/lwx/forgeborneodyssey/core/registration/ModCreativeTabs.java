@@ -1,6 +1,7 @@
 package com.lwx.forgeborneodyssey.core.registration;
 
 import com.lwx.forgeborneodyssey.core.ForgeborneOdyssey;
+import com.lwx.forgeborneodyssey.geology.ModGeoBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -24,6 +25,15 @@ public class ModCreativeTabs {
                         output.accept(block);
                     } catch (Exception e) {
                         ForgeborneOdyssey.LOGGER.error("Failed to add block to creative tab: {}",
+                            net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(block), e);
+                    }
+                });
+                ModGeoBlocks.BLOCKS.getEntries().forEach(blockRegistryObject -> {
+                    var block = blockRegistryObject.get();
+                    try {
+                        output.accept(block);
+                    } catch (Exception e) {
+                        ForgeborneOdyssey.LOGGER.error("Failed to add geo block to creative tab: {}",
                             net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(block), e);
                     }
                 });

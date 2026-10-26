@@ -3,6 +3,7 @@ package com.lwx.forgeborneodyssey.world;
 import com.lwx.forgeborneodyssey.blocks.ShaftFrameBlock;
 import com.lwx.forgeborneodyssey.blocks.SurfaceCobblestoneBlock;
 import com.lwx.forgeborneodyssey.blocks.TunnelSupportBlock;
+import com.lwx.forgeborneodyssey.geology.GeoStrataReplacer;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
 import com.lwx.forgeborneodyssey.core.registration.ModStructures;
@@ -37,6 +38,16 @@ import java.util.Collections;
 import java.util.List;
 
 public class ShaftMineRuinPiece extends StructurePiece {
+
+    /** 当前 postProcess 只应写本区块；越界写入会被 WorldGenRegion 拒收并刷
+     *  "Detected setBlock in a far chunk"。 */
+    private BoundingBox writeBox;
+
+    private void putBlock(WorldGenLevel level, BlockPos pos, BlockState state) {
+        if (this.writeBox == null || this.writeBox.isInside(pos)) {
+            level.setBlock(pos, state, 3);
+        }
+    }
 
     private static final Block[] SHALLOW_COPPER_ORES = {
         ModBlocks.MALACHITE_ORE.get(),
@@ -104,6 +115,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structureManager, ChunkGenerator generator,
                             RandomSource random, BoundingBox box, ChunkPos chunkPos, BlockPos pivot) {
+        this.writeBox = box;
 
         int centerX = this.boundingBox.getCenter().getX();
         int centerZ = this.boundingBox.getCenter().getZ();
@@ -247,7 +259,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                         BlockPos pos = new BlockPos(center.getX() + dx, topY + y, center.getZ() + dz);
                         BlockState state = level.getBlockState(pos);
                         if (!state.isAir() && !state.canBeReplaced()) {
-                            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+                            putBlock(level, pos, Blocks.AIR.defaultBlockState());
                         }
                     }
                 }
@@ -278,9 +290,9 @@ public class ShaftMineRuinPiece extends StructurePiece {
                 waterFlowing = true;
             }
             if (waterFlowing) {
-                level.setBlock(shaftPos, Blocks.WATER.defaultBlockState(), 3);
+                putBlock(level, shaftPos, Blocks.WATER.defaultBlockState());
             } else {
-                level.setBlock(shaftPos, Blocks.AIR.defaultBlockState(), 3);
+                putBlock(level, shaftPos, Blocks.AIR.defaultBlockState());
             }
 
             for (Direction dir : Direction.Plane.HORIZONTAL) {
@@ -290,7 +302,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                     if (wallState.getBlock() != Blocks.OAK_LOG && wallState.getBlock() != Blocks.LADDER
                         && !(wallState.getBlock() instanceof ShaftFrameBlock)
                         && !(wallState.getBlock() instanceof TunnelSupportBlock)) {
-                        level.setBlock(wallPos, wallRock.defaultBlockState(), 3);
+                        putBlock(level, wallPos, wallRock.defaultBlockState());
                     }
                 }
             }
@@ -314,8 +326,8 @@ public class ShaftMineRuinPiece extends StructurePiece {
             }
 
             boolean waterlogged = !currentState.getFluidState().isEmpty();
-            level.setBlock(pos, ModBlocks.SHAFT_FRAME.get().defaultBlockState()
-                .setValue(ShaftFrameBlock.WATERLOGGED, waterlogged), 3);
+            putBlock(level, pos, ModBlocks.SHAFT_FRAME.get().defaultBlockState()
+                .setValue(ShaftFrameBlock.WATERLOGGED, waterlogged));
         }
 
         for (int y = 2; y < shaftDepth - 2; y++) {
@@ -333,7 +345,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
             state = state.setValue(ShaftFrameBlock.BOTTOM, calcFrameBottom(belowIsShaft, aboveIsShaft, currentY))
                          .setValue(ShaftFrameBlock.TOP, calcFrameTop(belowIsShaft, aboveIsShaft, currentY))
                          .setValue(ShaftFrameBlock.WATERLOGGED, waterlogged);
-            level.setBlock(pos, state, 3);
+            putBlock(level, pos, state);
         }
     }
 
@@ -375,10 +387,9 @@ public class ShaftMineRuinPiece extends StructurePiece {
 
             BlockState currentState = level.getBlockState(ladderPos);
             if (currentState.isAir() || currentState.canBeReplaced()) {
-                level.setBlock(ladderPos,
+                putBlock(level, ladderPos,
                     Blocks.LADDER.defaultBlockState()
-                        .setValue(net.minecraft.world.level.block.LadderBlock.FACING, ladderDir),
-                    3);
+                        .setValue(net.minecraft.world.level.block.LadderBlock.FACING, ladderDir));
             }
         }
     }
@@ -428,12 +439,12 @@ public class ShaftMineRuinPiece extends StructurePiece {
 
                     if (i == 1 && h == 0) {
                         BlockPos shaftPos = new BlockPos(center.getX(), currentY + h, center.getZ());
-                        level.setBlock(shaftPos, Blocks.AIR.defaultBlockState(), 3);
+                        putBlock(level, shaftPos, Blocks.AIR.defaultBlockState());
                     }
 
                     BlockState currentState = level.getBlockState(tunnelPos);
                     if (!currentState.isAir() && currentState.isSolid()) {
-                        level.setBlock(tunnelPos, Blocks.AIR.defaultBlockState(), 3);
+                        putBlock(level, tunnelPos, Blocks.AIR.defaultBlockState());
                     }
                 }
 
@@ -450,7 +461,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                         BlockState wallState = level.getBlockState(wallPos);
                         if (wallState.isSolid() && !wallState.isAir()
                                 && isBlockBelowSolid(level, wallPos)) {
-                            level.setBlock(wallPos, wallRock.defaultBlockState(), 3);
+                            putBlock(level, wallPos, wallRock.defaultBlockState());
                         }
                     }
                 }
@@ -465,7 +476,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                         BlockState endState = level.getBlockState(endPos);
                         if (endState.isSolid() && !endState.isAir()
                                 && isBlockBelowSolid(level, endPos)) {
-                            level.setBlock(endPos, wallRock.defaultBlockState(), 3);
+                            putBlock(level, endPos, wallRock.defaultBlockState());
                         }
                     }
                 }
@@ -484,7 +495,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                     BlockState matouState = level.getBlockState(matouPos);
                     if (matouState.isSolid() && !matouState.isAir()
                             && isBlockBelowSolid(level, matouPos)) {
-                        level.setBlock(matouPos, Blocks.OAK_LOG.defaultBlockState(), 3);
+                        putBlock(level, matouPos, Blocks.OAK_LOG.defaultBlockState());
                     }
                 }
             }
@@ -497,13 +508,12 @@ public class ShaftMineRuinPiece extends StructurePiece {
                 );
                 BlockState entranceState = level.getBlockState(entrancePos);
                 if (entranceState.getBlock() instanceof ShaftFrameBlock) {
-                    level.setBlock(entrancePos, Blocks.AIR.defaultBlockState(), 3);
+                    putBlock(level, entrancePos, Blocks.AIR.defaultBlockState());
                 }
                 if (level.getBlockState(entrancePos).isAir() || level.getBlockState(entrancePos).canBeReplaced()) {
-                    level.setBlock(entrancePos,
+                    putBlock(level, entrancePos,
                         ModBlocks.TUNNEL_SUPPORT.get().defaultBlockState()
-                            .setValue(TunnelSupportBlock.FACING, tunnelDir),
-                        3);
+                            .setValue(TunnelSupportBlock.FACING, tunnelDir));
                 }
             }
 
@@ -514,7 +524,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
             );
             BlockState belowState = level.getBlockState(belowEntrance);
             if (belowState.isAir() || belowState.canBeReplaced()) {
-                level.setBlock(belowEntrance, wallRock.defaultBlockState(), 3);
+                putBlock(level, belowEntrance, wallRock.defaultBlockState());
             }
 
             if (random.nextFloat() < 0.35f) {
@@ -546,7 +556,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
             BlockPos shaftPos = new BlockPos(shaftX, currentY, shaftZ);
             BlockState currentState = level.getBlockState(shaftPos);
             if (currentState.isSolid() && !currentState.isAir()) {
-                level.setBlock(shaftPos, Blocks.AIR.defaultBlockState(), 3);
+                putBlock(level, shaftPos, Blocks.AIR.defaultBlockState());
             }
         }
 
@@ -564,7 +574,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                         if (oreWallState.isSolid() && !oreWallState.isAir()
                                 && isBlockBelowSolid(level, orePos)
                                 && !(oreWallState.getBlock() instanceof ShaftFrameBlock)) {
-                            level.setBlock(orePos, ore.defaultBlockState(), 3);
+                            putBlock(level, orePos, ore.defaultBlockState());
                         }
                     }
                 }
@@ -576,7 +586,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
             BlockPos framePos = new BlockPos(shaftX, currentY, shaftZ);
             BlockState currentState = level.getBlockState(framePos);
             if (currentState.isAir() || currentState.canBeReplaced()) {
-                level.setBlock(framePos, ModBlocks.SHAFT_FRAME.get().defaultBlockState(), 3);
+                putBlock(level, framePos, ModBlocks.SHAFT_FRAME.get().defaultBlockState());
             }
         }
 
@@ -595,7 +605,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                             calcFrameBottom(belowIsShaft, aboveIsShaft, framePos.getY()))
                          .setValue(ShaftFrameBlock.TOP,
                             calcFrameTop(belowIsShaft, aboveIsShaft, framePos.getY()));
-            level.setBlock(framePos, state, 3);
+            putBlock(level, framePos, state);
         }
 
         int chamberTopY = startY - blindDepth + 1;
@@ -611,7 +621,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                     BlockPos pos = new BlockPos(cx, carveY, cz);
                     BlockState currentState = level.getBlockState(pos);
                     if (currentState.isSolid() && !currentState.isAir()) {
-                        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+                        putBlock(level, pos, Blocks.AIR.defaultBlockState());
                     }
                 }
             }
@@ -637,7 +647,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                             if (random.nextFloat() < 0.55f) {
                                 Block ore = DEEP_COPPER_ORES[random.nextInt(
                                         DEEP_COPPER_ORES.length)];
-                                level.setBlock(wallPos, ore.defaultBlockState(), 3);
+                                putBlock(level, wallPos, ore.defaultBlockState());
                             }
                         }
                     }
@@ -649,7 +659,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
         BlockPos waterPos = new BlockPos(shaftX, waterY, shaftZ);
         if (level.getBlockState(waterPos).isAir()
                 || level.getBlockState(waterPos).canBeReplaced()) {
-            level.setBlock(waterPos, Blocks.WATER.defaultBlockState(), 3);
+            putBlock(level, waterPos, Blocks.WATER.defaultBlockState());
             level.scheduleTick(waterPos, Blocks.WATER, 1);
         }
     }
@@ -736,7 +746,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                 BlockPos pos = new BlockPos(bx, curY + h, bz);
                 BlockState currentState = level.getBlockState(pos);
                 if (currentState.isSolid() && !currentState.isAir()) {
-                    level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+                    putBlock(level, pos, Blocks.AIR.defaultBlockState());
                 }
             }
 
@@ -752,7 +762,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                             && isBlockBelowSolid(level, wallPos)
                             && !(wallState.getBlock() instanceof ShaftFrameBlock)
                             && !(wallState.getBlock() instanceof TunnelSupportBlock)) {
-                        level.setBlock(wallPos, wallRock.defaultBlockState(), 3);
+                        putBlock(level, wallPos, wallRock.defaultBlockState());
                     }
                 }
             }
@@ -791,7 +801,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                             float oreChance = 0.28f + depthRatio * 0.27f;
                             if (random.nextFloat() < oreChance) {
                                 Block ore = orePool[random.nextInt(orePool.length)];
-                                level.setBlock(wallPos, ore.defaultBlockState(), 3);
+                                putBlock(level, wallPos, ore.defaultBlockState());
                             }
                         }
                     }
@@ -814,10 +824,9 @@ public class ShaftMineRuinPiece extends StructurePiece {
         );
             if (level.getBlockState(platPos).isAir() || level.getBlockState(platPos).canBeReplaced()) {
                 if (level.getBlockState(platPos.below()).isSolid()) {
-                    level.setBlock(platPos,
+                    putBlock(level, platPos,
                         Blocks.BARREL.defaultBlockState()
-                            .setValue(net.minecraft.world.level.block.BarrelBlock.FACING, Direction.UP),
-                        3);
+                            .setValue(net.minecraft.world.level.block.BarrelBlock.FACING, Direction.UP));
                     BlockEntity be = level.getBlockEntity(platPos);
                     if (be instanceof BarrelBlockEntity barrel) {
                         fillBarrelWithLoot(barrel, random);
@@ -840,7 +849,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                     BlockState currentState = level.getBlockState(pos);
                     if (currentState.isSolid() && !currentState.isAir()
                             && !(currentState.getBlock() instanceof ShaftFrameBlock)) {
-                        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+                        putBlock(level, pos, Blocks.AIR.defaultBlockState());
                     }
                 }
             }
@@ -851,7 +860,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                 BlockPos floorPos = new BlockPos(center.getX() + dx, floorY, center.getZ() + dz);
                 BlockState floorState = level.getBlockState(floorPos);
                 if (!floorState.isSolid() || floorState.isAir() || floorState.canBeReplaced()) {
-                    level.setBlock(floorPos, Blocks.STONE.defaultBlockState(), 3);
+                    putBlock(level, floorPos, Blocks.STONE.defaultBlockState());
                 }
             }
         }
@@ -859,20 +868,20 @@ public class ShaftMineRuinPiece extends StructurePiece {
         BlockPos pitPos = new BlockPos(center.getX(), floorY, center.getZ());
         BlockState pitState = level.getBlockState(pitPos);
         if (pitState.isSolid() && !pitState.isAir()) {
-            level.setBlock(pitPos, Blocks.AIR.defaultBlockState(), 3);
+            putBlock(level, pitPos, Blocks.AIR.defaultBlockState());
         }
 
         BlockPos pitFloorPos = new BlockPos(center.getX(), pitY, center.getZ());
         BlockState pitFloorState = level.getBlockState(pitFloorPos);
         if (!pitFloorState.isSolid() || pitFloorState.isAir() || pitFloorState.canBeReplaced()) {
-            level.setBlock(pitFloorPos, Blocks.STONE.defaultBlockState(), 3);
+            putBlock(level, pitFloorPos, Blocks.STONE.defaultBlockState());
         }
 
         for (int h = 0; h < 2; h++) {
             BlockPos framePos = new BlockPos(center.getX(), bottomY + h, center.getZ());
             BlockState currentState = level.getBlockState(framePos);
             if (currentState.isAir() || currentState.canBeReplaced()) {
-                level.setBlock(framePos, ModBlocks.SHAFT_FRAME.get().defaultBlockState(), 3);
+                putBlock(level, framePos, ModBlocks.SHAFT_FRAME.get().defaultBlockState());
             }
         }
 
@@ -886,7 +895,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
             boolean aboveIsShaft = level.getBlockState(framePos.above()).getBlock() instanceof ShaftFrameBlock;
             state = state.setValue(ShaftFrameBlock.BOTTOM, calcFrameBottom(belowIsShaft, aboveIsShaft, framePos.getY()))
                          .setValue(ShaftFrameBlock.TOP, calcFrameTop(belowIsShaft, aboveIsShaft, framePos.getY()));
-            level.setBlock(framePos, state, 3);
+            putBlock(level, framePos, state);
         }
     }
 
@@ -912,7 +921,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                 BlockState chestState = Blocks.CHEST.defaultBlockState()
                     .setValue(ChestBlock.FACING, facing);
 
-                level.setBlock(chestPos, chestState, 3);
+                putBlock(level, chestPos, chestState);
 
                 BlockEntity blockEntity = level.getBlockEntity(chestPos);
                 if (blockEntity instanceof ChestBlockEntity chest) {
@@ -937,9 +946,9 @@ public class ShaftMineRuinPiece extends StructurePiece {
 
             BlockState currentState = level.getBlockState(ashPos);
             if ((currentState.isAir() || currentState.canBeReplaced())) {
-                level.setBlock(ashPos, ModBlocks.KILN_ASH_PILE.get().defaultBlockState()
+                putBlock(level, ashPos, ModBlocks.KILN_ASH_PILE.get().defaultBlockState()
                     .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING,
-                        Direction.Plane.HORIZONTAL.getRandomDirection(random)), 3);
+                        Direction.Plane.HORIZONTAL.getRandomDirection(random)));
             }
         }
     }
@@ -949,7 +958,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
         int pitY = bottomY - 1;
         BlockPos waterPos = new BlockPos(center.getX(), pitY, center.getZ());
         if (level.getBlockState(waterPos).isAir() || level.getBlockState(waterPos).canBeReplaced()) {
-            level.setBlock(waterPos, Blocks.WATER.defaultBlockState(), 3);
+            putBlock(level, waterPos, Blocks.WATER.defaultBlockState());
             level.scheduleTick(waterPos, Blocks.WATER, 1);
         }
     }
@@ -968,7 +977,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                             && isBlockBelowSolid(level, pos)
                             && currentState.getBlock() != Blocks.CHEST) {
                         Block ore = DEEP_COPPER_ORES[random.nextInt(DEEP_COPPER_ORES.length)];
-                        level.setBlock(pos, ore.defaultBlockState(), 3);
+                        putBlock(level, pos, ore.defaultBlockState());
                     }
                 }
             }
@@ -992,12 +1001,12 @@ public class ShaftMineRuinPiece extends StructurePiece {
             if (y == 0) {
                 BlockState surfaceState = level.getBlockState(ventPos);
                 if (!surfaceState.isAir() && !surfaceState.canBeReplaced()) {
-                    level.setBlock(ventPos, Blocks.AIR.defaultBlockState(), 3);
+                    putBlock(level, ventPos, Blocks.AIR.defaultBlockState());
                 }
                 continue;
             }
 
-            level.setBlock(ventPos, Blocks.AIR.defaultBlockState(), 3);
+            putBlock(level, ventPos, Blocks.AIR.defaultBlockState());
         }
 
         for (int y = 1; y < ventDepth - 1; y += 3) {
@@ -1005,7 +1014,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
             BlockPos framePos = new BlockPos(ventX, currentY, ventZ);
             BlockState currentState = level.getBlockState(framePos);
             if (currentState.isAir() && random.nextFloat() < 0.6f) {
-                level.setBlock(framePos, ModBlocks.SHAFT_FRAME.get().defaultBlockState(), 3);
+                putBlock(level, framePos, ModBlocks.SHAFT_FRAME.get().defaultBlockState());
             }
         }
 
@@ -1020,7 +1029,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
             boolean aboveIsShaft = level.getBlockState(framePos.above()).getBlock() instanceof ShaftFrameBlock;
             state = state.setValue(ShaftFrameBlock.BOTTOM, calcFrameBottom(belowIsShaft, aboveIsShaft, framePos.getY()))
                          .setValue(ShaftFrameBlock.TOP, calcFrameTop(belowIsShaft, aboveIsShaft, framePos.getY()));
-            level.setBlock(framePos, state, 3);
+            putBlock(level, framePos, state);
         }
 
         int connectY = topY - ventDepth + 1;
@@ -1034,7 +1043,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                 );
                 BlockState currentState = level.getBlockState(connectPos);
                 if (currentState.isSolid() && !currentState.isAir()) {
-                    level.setBlock(connectPos, Blocks.AIR.defaultBlockState(), 3);
+                    putBlock(level, connectPos, Blocks.AIR.defaultBlockState());
                 }
             }
         }
@@ -1046,7 +1055,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
         BlockPos entrancePos = new BlockPos(center.getX(), topY, center.getZ());
         BlockState entranceState = level.getBlockState(entrancePos);
         if (!entranceState.isAir() && !entranceState.canBeReplaced()) {
-            level.setBlock(entrancePos, Blocks.AIR.defaultBlockState(), 3);
+            putBlock(level, entrancePos, Blocks.AIR.defaultBlockState());
         }
 
         int aboveGroundCount = 1 + random.nextInt(2);
@@ -1054,7 +1063,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
             BlockPos framePos = new BlockPos(center.getX(), topY + 1 + i, center.getZ());
             BlockState currentState = level.getBlockState(framePos);
             if (currentState.isAir() || currentState.canBeReplaced()) {
-                level.setBlock(framePos, ModBlocks.SHAFT_FRAME.get().defaultBlockState(), 3);
+                putBlock(level, framePos, ModBlocks.SHAFT_FRAME.get().defaultBlockState());
             }
         }
 
@@ -1068,7 +1077,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
             boolean aboveIsShaft = level.getBlockState(framePos.above()).getBlock() instanceof ShaftFrameBlock;
             state = state.setValue(ShaftFrameBlock.BOTTOM, calcFrameBottom(belowIsShaft, aboveIsShaft, framePos.getY()))
                          .setValue(ShaftFrameBlock.TOP, calcFrameTop(belowIsShaft, aboveIsShaft, framePos.getY()));
-            level.setBlock(framePos, state, 3);
+            putBlock(level, framePos, state);
         }
 
         int postCount = 4 + random.nextInt(4);
@@ -1089,15 +1098,15 @@ public class ShaftMineRuinPiece extends StructurePiece {
             }
 
             if (random.nextFloat() < 0.5f) {
-                level.setBlock(surfacePos, Blocks.OAK_FENCE.defaultBlockState(), 3);
+                putBlock(level, surfacePos, Blocks.OAK_FENCE.defaultBlockState());
                 if (random.nextFloat() < 0.3f) {
                     BlockPos torchPos = surfacePos.above();
                     if (level.getBlockState(torchPos).isAir()) {
-                        level.setBlock(torchPos, Blocks.TORCH.defaultBlockState(), 3);
+                        putBlock(level, torchPos, Blocks.TORCH.defaultBlockState());
                     }
                 }
             } else {
-                level.setBlock(surfacePos, Blocks.COBBLESTONE_WALL.defaultBlockState(), 3);
+                putBlock(level, surfacePos, Blocks.COBBLESTONE_WALL.defaultBlockState());
             }
         }
     }
@@ -1129,14 +1138,13 @@ public class ShaftMineRuinPiece extends StructurePiece {
 
             float r = random.nextFloat();
             if (r < 0.35f) {
-                BlockState cobblestone = ModBlocks.SURFACE_COBBLESTONE_BLOCK.get().defaultBlockState()
-                    .setValue(SurfaceCobblestoneBlock.FACING,
-                        Direction.Plane.HORIZONTAL.getRandomDirection(random));
-                level.setBlock(surfacePos, cobblestone, 3);
+                BlockState rock = GeoStrataReplacer.getSurfaceRock(surfacePos.getX(), surfacePos.getZ(),
+                    ((net.minecraft.server.level.ServerLevel) level.getLevel()).getSeed());
+                putBlock(level, surfacePos, rock);
             } else if (r < 0.55f) {
-                level.setBlock(surfacePos, Blocks.GRAVEL.defaultBlockState(), 3);
+                putBlock(level, surfacePos, Blocks.GRAVEL.defaultBlockState());
             } else if (r < 0.7f) {
-                level.setBlock(surfacePos, ModBlocks.LIMESTONE_BLOCK.get().defaultBlockState(), 3);
+                putBlock(level, surfacePos, ModBlocks.LIMESTONE_BLOCK.get().defaultBlockState());
             }
         }
 
@@ -1190,11 +1198,10 @@ public class ShaftMineRuinPiece extends StructurePiece {
                     case 2 -> ModBlocks.COARSE_SANDSTONE_ANVIL.get();
                     default -> ModBlocks.BASALT_ANVIL.get();
                 };
-            level.setBlock(anvilSurface,
+            putBlock(level, anvilSurface,
                     anvilBlock.defaultBlockState()
                             .setValue(HorizontalDirectionalBlock.FACING,
-                                    Direction.Plane.HORIZONTAL.getRandomDirection(random)),
-                    3);
+                                    Direction.Plane.HORIZONTAL.getRandomDirection(random)));
 
             if (random.nextFloat() < 0.35f) {
                 ItemStack damagedHammer = createDamagedTool(
@@ -1236,11 +1243,9 @@ public class ShaftMineRuinPiece extends StructurePiece {
             }
 
             if (random.nextFloat() < 0.55f) {
-                level.setBlock(debrisSurface,
-                        ModBlocks.SURFACE_COBBLESTONE_BLOCK.get().defaultBlockState()
-                                .setValue(SurfaceCobblestoneBlock.FACING,
-                                        Direction.Plane.HORIZONTAL.getRandomDirection(random)),
-                        3);
+                BlockState rock = GeoStrataReplacer.getSurfaceRock(debrisSurface.getX(), debrisSurface.getZ(),
+                    ((net.minecraft.server.level.ServerLevel) level.getLevel()).getSeed());
+                putBlock(level, debrisSurface, rock);
             }
         }
 
@@ -1257,7 +1262,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
                     Block shallowOre = random.nextBoolean()
                             ? ModBlocks.MALACHITE_ORE.get()
                             : ModBlocks.AZURITE_ORE.get();
-                    level.setBlock(shallowSurface, shallowOre.defaultBlockState(), 3);
+                    putBlock(level, shallowSurface, shallowOre.defaultBlockState());
                 }
             }
         }
@@ -1270,7 +1275,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
             if (below.isFaceSturdy(level, deepSurface.below(), Direction.UP)) {
                 BlockState surface = level.getBlockState(deepSurface);
                 if (surface.isAir() || surface.canBeReplaced()) {
-                    level.setBlock(deepSurface, ModBlocks.CHALCOPYRITE_ORE.get().defaultBlockState(), 3);
+                    putBlock(level, deepSurface, ModBlocks.CHALCOPYRITE_ORE.get().defaultBlockState());
                 }
             }
         }
@@ -1296,7 +1301,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
             if (belowState.is(Blocks.GRASS_BLOCK) || belowState.is(Blocks.DIRT)) {
                 BlockState flowerState = ModBlocks.COPPER_GRASS_FLOWER.get().defaultBlockState();
                 if (flowerState.canSurvive(level, surfacePos)) {
-                    level.setBlock(surfacePos, flowerState, 3);
+                    putBlock(level, surfacePos, flowerState);
                 }
             }
         }

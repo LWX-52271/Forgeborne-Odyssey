@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=bottom": { "model": "forgeborneodyssey:block/geo_hornfels_slab" },
+    "type=double": { "model": "forgeborneodyssey:block/geo_hornfels" },
+    "type=top":    { "model": "forgeborneodyssey:block/geo_hornfels_slab_top" }
+  }
+}

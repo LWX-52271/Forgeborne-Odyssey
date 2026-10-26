@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "forgeborneodyssey:block/geology/amphibolite",
+    "side": "forgeborneodyssey:block/geology/amphibolite",
+    "top": "forgeborneodyssey:block/geology/amphibolite"
+  }
+}

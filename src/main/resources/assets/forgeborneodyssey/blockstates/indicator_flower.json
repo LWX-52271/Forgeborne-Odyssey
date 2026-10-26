@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "metal=copper": [
+      {
+        "model": "forgeborneodyssey:block/indicator_flower"
+      }
+    ],
+    "metal=gold": [
+      {
+        "model": "forgeborneodyssey:block/indicator_flower"
+      }
+    ],
+    "metal=lead_zinc": [
+      {
+        "model": "forgeborneodyssey:block/indicator_flower"
+      }
+    ],
+    "metal=iron": [
+      {
+        "model": "forgeborneodyssey:block/indicator_flower"
+      }
+    ]
+  }
+}

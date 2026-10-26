@@ -29,6 +29,8 @@ public class NaturalMetalBiomeModifiers {
     }
     
     public static void bootstrap(BootstapContext<BiomeModifier> context) {
+        // Phase 4：自然金属散矿已下线，金/银改由石英脉矿床产出
+        if (true) return;
         var placedFeatures = context.lookup(Registries.PLACED_FEATURE);
         var biomes = context.lookup(Registries.BIOME);
         

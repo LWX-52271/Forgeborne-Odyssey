@@ -134,6 +134,24 @@ public class StoragePotBlockEntity extends BlockEntity {
         this.color = color;
     }
 
+    /**
+     * 世界生成时静默写入初始战利品（不播放放置音效、不逐格同步）。
+     */
+    public void loadGeneratedLoot(List<ItemStack> items) {
+        this.loading = true;
+        try {
+            for (int i = 0; i < SLOTS && i < items.size(); i++) {
+                ItemStack stack = items.get(i);
+                if (stack != null && !stack.isEmpty()) {
+                    container.setItem(i, stack);
+                }
+            }
+        } finally {
+            this.loading = false;
+        }
+        setChanged();
+    }
+
     public void saveToItem(ItemStack stack) {
         CompoundTag tag = new CompoundTag();
         saveAdditional(tag);

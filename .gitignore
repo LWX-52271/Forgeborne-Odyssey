@@ -48,3 +48,8 @@ run
 
 # Files from Forge MDK
 forge*changelog.txt
+# local texture previews / tooling state
+_geo_preview/
+__pycache__/
+.dsh-meow/
+.acl-recovery/

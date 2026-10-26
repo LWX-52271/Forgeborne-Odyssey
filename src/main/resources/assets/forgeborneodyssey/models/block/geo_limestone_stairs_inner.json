@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "forgeborneodyssey:block/geology/limestone",
+    "side": "forgeborneodyssey:block/geology/limestone",
+    "top": "forgeborneodyssey:block/geology/limestone"
+  }
+}

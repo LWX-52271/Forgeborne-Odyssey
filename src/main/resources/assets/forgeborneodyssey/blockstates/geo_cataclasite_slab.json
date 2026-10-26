@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=bottom": { "model": "forgeborneodyssey:block/geo_cataclasite_slab" },
+    "type=double": { "model": "forgeborneodyssey:block/geo_cataclasite" },
+    "type=top":    { "model": "forgeborneodyssey:block/geo_cataclasite_slab_top" }
+  }
+}
