@@ -1,0 +1,10 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    { "item": "minecraft:acacia_planks", "count": 2 },
+    { "item": "forgeborneodyssey:surface_cobblestone_block", "count": 1 }
+  ],
+  "result": { "item": "forgeborneodyssey:pottery_wheel_acacia", "count": 1 },
+  "ticks": 100
+}

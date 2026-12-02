@@ -1,77 +1,68 @@
 package com.lwx.forgeborneodyssey.geology;
 
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.function.BiFunction;
 
+/**
+ * 列级缓存：{@link CachedColumn} 是 {@code (x, z, worldSeed)} 的纯函数（只额外依赖地表/海床高度，
+ * 而那两个高度在世界生成里同样是确定值），所以完全可以跨调用复用。
+ *
+ * <p>为什么是**逐列**而不是逐区域：区域缓存（64×64 一个构造域/地层柱）会让域边界退化成
+ * 64 格网格上的台阶——构造域本来靠 {@code BOUNDARY_WARP} 把等值线推歪来避免笔直界线，
+ * 按区域量化等于把那个努力又抹掉，玩家会看到横平竖直的接触面。逐列缓存值完全相同，
+ * 唯一代价是内存。
+ *
+ * <p>调用点：{@code applyStrata} 每列建好后存进来，同一区块里的
+ * {@code OreDeposits}、{@code getSurfaceRockClass}、{@code weatheringAt} 直接命中，
+ * 不再为同一列重跑一遍 {@code selectColumn}/{@code computeStyle}/{@code Intrusions}。
+ */
 public final class ColumnCache {
 
-    private static final int REGION_SIZE = 64;
-    private static final int MAX_REGIONS = 64;
+    /** 上限：一次探索 512 个区块 ≈ 13 万列，这里只留最近用到的 4096 列（约 16 个区块）。 */
+    private static final int MAX_ENTRIES = 4096;
 
-    private static final Map<Long, RegionCache> cache = new LinkedHashMap<>() {
+    private static final Map<Long, CachedColumn> CACHE = new LinkedHashMap<>(512, 0.75f, true) {
         @Override
-        protected boolean removeEldestEntry(Map.Entry<Long, RegionCache> eldest) {
-            return size() > MAX_REGIONS;
+        protected boolean removeEldestEntry(Map.Entry<Long, CachedColumn> eldest) {
+            return size() > MAX_ENTRIES;
         }
     };
 
     private ColumnCache() {}
 
-    public static CachedColumn get(int x, int z, long worldSeed,
-                                   BiFunction<Integer, Integer, Integer> surfaceYProvider) {
-        long regionKey = regionKey(x, z);
-        RegionCache region = cache.get(regionKey);
-        if (region == null) {
-            region = buildRegion(x, z, worldSeed, surfaceYProvider);
-            cache.put(regionKey, region);
-        }
-        return region.getColumn(x, z);
+    /** 世界生成是多线程的（feature 在 worker 线程上跑），缓存必须同步。 */
+    private static long key(int x, int z, long worldSeed) {
+        return (long)x * 0x9E3779B97F4A7C15L
+             ^ (long)z * 0xC6A4A7935BD1E995L
+             ^ worldSeed * 0xBF58476D1CE4E5B9L;
     }
 
-    private static long regionKey(int x, int z) {
-        int rx = Math.floorDiv(x, REGION_SIZE);
-        int rz = Math.floorDiv(z, REGION_SIZE);
-        return ((long)rx << 32) | (rz & 0xFFFFFFFFL);
+    public static synchronized CachedColumn find(int x, int z, long worldSeed) {
+        return CACHE.get(key(x, z, worldSeed));
     }
 
-    private static RegionCache buildRegion(int x, int z, long worldSeed,
-                                           BiFunction<Integer, Integer, Integer> surfaceYProvider) {
-        int rx = Math.floorDiv(x, REGION_SIZE) * REGION_SIZE;
-        int rz = Math.floorDiv(z, REGION_SIZE) * REGION_SIZE;
-
-        int centerX = rx + REGION_SIZE / 2;
-        int centerZ = rz + REGION_SIZE / 2;
-        TectonicDomain domain = GeoTectonics.computeDomain(centerX, centerZ, worldSeed);
-        List<StratigraphicUnit> column = GeoTectonics.selectColumn(centerX, centerZ, worldSeed, domain);
-        StructuralStyle style = GeoTectonics.computeStyle(centerX, centerZ, worldSeed, domain);
-
-        CachedColumn[] columns = new CachedColumn[REGION_SIZE * REGION_SIZE];
-        for (int dx = 0; dx < REGION_SIZE; dx++) {
-            for (int dz = 0; dz < REGION_SIZE; dz++) {
-                int cx = rx + dx;
-                int cz = rz + dz;
-                int sy = surfaceYProvider.apply(cx, cz);
-                long columnSeed = GeoNoise.seedHashLong(cx, cz, worldSeed + 314159);
-                IntrusionProfile intrusion = Intrusions.compute(cx, cz, sy, domain, worldSeed);
-                float metamorphicCore = (domain == TectonicDomain.OROGENIC_BELT
-                    || domain == TectonicDomain.VOLCANIC_ARC)
-                    ? GeoTectonics.domainBoundaryDecay(cx, cz, worldSeed, domain)
-                    : 0f;
-                columns[dx * REGION_SIZE + dz] = new CachedColumn(cx, cz, sy, column, domain, style,
-                    worldSeed, columnSeed, intrusion, metamorphicCore);
-            }
-        }
-
-        return new RegionCache(columns);
+    public static synchronized void store(int x, int z, long worldSeed, CachedColumn column) {
+        CACHE.put(key(x, z, worldSeed), column);
     }
 
-    record RegionCache(CachedColumn[] columns) {
-        CachedColumn getColumn(int x, int z) {
-            int dx = Math.floorMod(x, REGION_SIZE);
-            int dz = Math.floorMod(z, REGION_SIZE);
-            return columns[dx * REGION_SIZE + dz];
-        }
+    /**
+     * 取列：命中缓存直接返回；未命中才现建（并写回缓存）。
+     * 高度参数只在未命中时使用——同一列的高度由世界生成决定，不会两种值。
+     */
+    public static CachedColumn get(int x, int z, int surfaceY, int oceanFloorY, long worldSeed) {
+        CachedColumn cached = find(x, z, worldSeed);
+        if (cached != null) return cached;
+        CachedColumn built = GeoStrataReplacer.buildColumn(x, z, surfaceY, oceanFloorY, worldSeed);
+        store(x, z, worldSeed, built);
+        return built;
+    }
+
+    /** 停服/换世界时清空：不同世界的地层不能串。 */
+    public static synchronized void clear() {
+        CACHE.clear();
+    }
+
+    public static synchronized int size() {
+        return CACHE.size();
     }
 }

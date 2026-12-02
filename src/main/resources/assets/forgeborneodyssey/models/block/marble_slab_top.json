@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "forgeborneodyssey:block/marble_block",
-    "top": "forgeborneodyssey:block/marble_block",
-    "side": "forgeborneodyssey:block/marble_block"
-  }
-}

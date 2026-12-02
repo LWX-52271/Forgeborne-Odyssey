@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:stone_age",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:indicator_flower"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.indicator_flower.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.indicator_flower.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "find_indicator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:indicator_flower"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "find_indicator"
+    ]
+  ]
+}

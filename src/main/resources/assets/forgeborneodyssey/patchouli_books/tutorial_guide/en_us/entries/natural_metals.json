@@ -5,29 +5,24 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Finding Metal in the Wild",
-      "text": "In this world, you cannot mine ores with a pickaxe. Instead, you must find §4natural metal blocks§r on the surface. These are native metal deposits that can be used directly.$(br2)There are three types of natural metals:$(br)$(li)§cCopper§r - Most common$(br)$(li)§8Silver§r - Quite rare$(br)$(li)§4Gold§r - Very rare"
+      "title": "Metal Hidden in Dirt",
+      "text": "Metal here does not sit in surface deposits; it is scattered through the dirt.$(br2)Break a §6dirt§r block (the one under grass counts too) with any tool or bare hands and there is a roughly §e0.3%§r chance a piece of native metal falls out. Watch for it while you dig soil, level ground or cut a foundation: it is your only metal early on.$(br2)A steady sweep beats random digging; a few hundred blocks of dirt usually give up a nugget."
     },
     {
       "type": "patchouli:text",
-      "title": "§cNatural Copper",
-      "text": "§cNatural Copper Block§r$(br)$(li)Spawn: Mountains, Plains, River banks$(br)$(li)Feature: Rocky ground or near clay pits$(br)$(li)Rarity: Common$(br2)§4Tip:§r Copper is the most basic forging metal - look for it first."
+      "title": "The Three Natural Metals",
+      "text": "Drops, most common first:$(br2)$(li)§6Natural Copper§r - about 70%, the main cold-forging material$(br)$(li)§7Natural Silver§r - about 20%, uncommon$(br)$(li)§6Natural Gold§r - about 10%, hardest to find$(br2)What you dig up is metal you can use as it is. No smelting; treat it as the metal ingredient in a recipe."
     },
     {
       "type": "patchouli:text",
-      "title": "§8Natural Silver",
-      "text": "§8Natural Silver Block§r$(br)$(li)Spawn: High altitude mountains & any surface$(br)$(li)Feature: Andesite, Granite or Stone surface$(br)$(li)Rarity: Quite rare$(br2)§4Tip:§r Silver has excellent forging properties for fine accessories."
+      "title": "§3Copper Grass Flower",
+      "text": "Copper grass is a signpost underground.$(br2)§3Copper Grass Flowers§r only grow where copper ore lies below; a patch of them means a copper vein runs beneath your feet.$(br2)That is deep ore, meant for fire-crack mining. Early on what you want is the natural copper you dig out of the dirt."
     },
     {
       "type": "patchouli:text",
-      "title": "§4Natural Gold",
-      "text": "§4Natural Gold Block§r$(br)$(li)Spawn: River banks, Beaches & any surface$(br)$(li)Feature: Sand, Sandstone or Gravel surface$(br)$(li)Rarity: Very rare$(br2)§4Tip:§r Gold is the most precious metal for high-end decorations."
-    },
-    {
-      "type": "patchouli:text",
-      "title": "§4Copper Grass Flower",
-      "text": "Nature provides a compass!$(br2)§3Copper Grass Flowers§r are natural indicators of copper ore deposits nearby.$(br)$(li)Look for these distinctive blue-green flowers$(br)$(li)They grow in areas where copper ore is underground$(br2)Follow the flowers to find rich copper deposits!"
+      "title": "Ore Chunks Are Different",
+      "text": "Breaking a deep vein gives §6ore chunks§r (malachite chunks, chalcopyrite chunks and so on).$(br2)§6Sulphide§r chunks need no roasting to go into the §3smelting furnace§r: the sulphur itself gathers a matte, though that only takes the metal as far as matte and a second fire is needed. Roast them on a §3roasting pile§r first and the sulphur goes off as smoke, leaving §4copper concentrate§r that gives copper in one fire. Oxide ores such as malachite carry no sulphur and go straight in.$(br2)Need metal? Dig native metal, roast ore, smelt ore. Need gems and minerals? Crack veins open.$(br2)The full smelting chain is in the Smelting chapter."
     }
   ],
-  "sortnum": 1
+  "sortnum": 3
 }

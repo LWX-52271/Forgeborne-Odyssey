@@ -1,0 +1,19 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "binding",
+    "ingredients":  [
+                        {
+                            "item":  "minecraft:stick",
+                            "count":  5
+                        },
+                        {
+                            "tag":  "minecraft:wooden_slabs",
+                            "count":  3
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:drying_rack",
+                   "count":  1
+               },
+    "ticks":  60
+}

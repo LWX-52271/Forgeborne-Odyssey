@@ -340,16 +340,17 @@ public interface IForgeItem
      */
     default void onInventoryTick(ItemStack stack, Level level, Player player, int slotIndex, int selectedIndex)
     {
-    	// For compatibility reasons we have to use non-local index values, I think this is a vanilla bug but lets maintain compatibility
-    	int vanillaIndex = slotIndex;
-    	if (slotIndex >= 36) {
-    		vanillaIndex -= 36;
-    		if (vanillaIndex >= 4)
-    			vanillaIndex -= 4;
-			else
-				onArmorTick(stack, level, player);
-    	}
-		stack.m_41666_(level, player, vanillaIndex, selectedIndex == vanillaIndex);
+        // For compatibility reasons we have to use non-local index values, I think this is a vanilla bug but lets maintain compatibility
+        var inv = player.m_150109_();
+        int vanillaIndex = slotIndex;
+        if (slotIndex >= inv.f_35974_.size()) {
+            vanillaIndex -= inv.f_35974_.size();
+            if (vanillaIndex >= inv.f_35975_.size())
+                vanillaIndex -= inv.f_35975_.size();
+            else
+                onArmorTick(stack, level, player);
+        }
+        stack.m_41666_(level, player, vanillaIndex, selectedIndex == vanillaIndex);
     }
 
     /**
@@ -691,7 +692,7 @@ public interface IForgeItem
      */
     default boolean canDisableShield(ItemStack stack, ItemStack shield, LivingEntity entity, LivingEntity attacker)
     {
-        return this instanceof AxeItem;
+        return attacker.m_213824_();
     }
 
     /**

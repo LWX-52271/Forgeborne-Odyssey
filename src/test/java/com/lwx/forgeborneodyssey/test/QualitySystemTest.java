@@ -1,7 +1,7 @@
 package com.lwx.forgeborneodyssey.test;
 
 import com.lwx.forgeborneodyssey.items.weapons.WroughtMetalSwordItem;
-import com.lwx.forgeborneodyssey.core.ModItems;
+import com.lwx.forgeborneodyssey.core.registration.ModItems;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;

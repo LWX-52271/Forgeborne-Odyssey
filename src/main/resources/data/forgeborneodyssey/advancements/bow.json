@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:fiber_rope",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:simple_bow"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.bow.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.bow.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_bow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:simple_bow"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_bow"
+    ]
+  ]
+}

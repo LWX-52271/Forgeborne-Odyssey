@@ -1,0 +1,33 @@
+{
+  "parent": "forgeborneodyssey:simple_fishing_rod",
+  "display": {
+    "icon": {
+      "item": "minecraft:cod"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.first_fish.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.first_fish.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "catch_fish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "tag": "minecraft:fishes"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "catch_fish"
+    ]
+  ]
+}

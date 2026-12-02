@@ -1,0 +1,15 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "building",
+    "ingredients":  [
+                        {
+                            "item":  "forgeborneodyssey:surface_cobblestone_block",
+                            "count":  8
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:fire_pit_block",
+                   "count":  1
+               },
+    "ticks":  60
+}

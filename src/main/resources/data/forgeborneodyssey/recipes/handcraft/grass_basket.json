@@ -1,0 +1,19 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "weaving",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:straw_bale",
+      "count": 2
+    },
+    {
+      "item": "forgeborneodyssey:fiber_rope",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:grass_basket",
+    "count": 1
+  },
+  "ticks": 60
+}

@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,part=1": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 0
+    },
+    "facing=north,part=2": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 0
+    },
+    "facing=north,part=3": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 0
+    },
+    "facing=north,part=4": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 0
+    },
+    "facing=east,part=1": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 90
+    },
+    "facing=east,part=2": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 90
+    },
+    "facing=east,part=3": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 90
+    },
+    "facing=east,part=4": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 90
+    },
+    "facing=south,part=1": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 180
+    },
+    "facing=south,part=2": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 180
+    },
+    "facing=south,part=3": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 180
+    },
+    "facing=south,part=4": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 180
+    },
+    "facing=west,part=1": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 270
+    },
+    "facing=west,part=2": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 270
+    },
+    "facing=west,part=3": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 270
+    },
+    "facing=west,part=4": {
+      "model": "forgeborneodyssey:block/xia_furnace",
+      "y": 270
+    }
+  }
+}

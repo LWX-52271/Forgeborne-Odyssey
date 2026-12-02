@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "wood=oak": { "model": "forgeborneodyssey:block/carpentry_stump_oak" },
+    "wood=spruce": { "model": "forgeborneodyssey:block/carpentry_stump_spruce" },
+    "wood=birch": { "model": "forgeborneodyssey:block/carpentry_stump_birch" },
+    "wood=jungle": { "model": "forgeborneodyssey:block/carpentry_stump_jungle" },
+    "wood=acacia": { "model": "forgeborneodyssey:block/carpentry_stump_acacia" },
+    "wood=dark_oak": { "model": "forgeborneodyssey:block/carpentry_stump_dark_oak" },
+    "wood=mangrove": { "model": "forgeborneodyssey:block/carpentry_stump_mangrove" },
+    "wood=cherry": { "model": "forgeborneodyssey:block/carpentry_stump_cherry" },
+    "wood=crimson": { "model": "forgeborneodyssey:block/carpentry_stump_crimson" },
+    "wood=warped": { "model": "forgeborneodyssey:block/carpentry_stump_warped" }
+  }
+}

@@ -10,6 +10,7 @@ import net.minecraft.world.level.Level;
 public class ThrownStoneSpear extends ThrownSpear {
 
     private static final float BASE_DAMAGE = 5.0F;
+    /** 默认投掷物。 */
     private static final ItemStack DEFAULT_SPEAR = new ItemStack(ModItems.STONE_SPEAR.get());
 
     public ThrownStoneSpear(EntityType<? extends ThrownStoneSpear> entityType, Level level) {

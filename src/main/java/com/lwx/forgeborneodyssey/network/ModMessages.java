@@ -142,5 +142,47 @@ public class ModMessages {
             .decoder(SyncThirstPacket::new)
             .consumerMainThread(SyncThirstPacket::handle)
             .add();
+
+        // 营造图：请求建造多方块结构（客户端 -> 服务端）
+        CHANNEL.messageBuilder(PlaceStructurePacket.class, messageID++)
+            .encoder(PlaceStructurePacket::toBytes)
+            .decoder(PlaceStructurePacket::new)
+            .consumerMainThread(PlaceStructurePacket::handle)
+            .add();
+
+        // 营造图：面板开了，问一下哪些结构解锁了（客户端 -> 服务端）
+        CHANNEL.messageBuilder(RequestStructureUnlocksPacket.class, messageID++)
+            .encoder(RequestStructureUnlocksPacket::toBytes)
+            .decoder(RequestStructureUnlocksPacket::new)
+            .consumerMainThread(RequestStructureUnlocksPacket::handle)
+            .add();
+
+        // 敲石面板：确认开敲（客户端 -> 服务端）
+        CHANNEL.messageBuilder(KnapRequestPacket.class, messageID++)
+            .encoder(KnapRequestPacket::toBytes)
+            .decoder(KnapRequestPacket::new)
+            .consumerMainThread(KnapRequestPacket::handle)
+            .add();
+
+        // 营造图：回传结构解锁表（服务端 -> 客户端）
+        CHANNEL.messageBuilder(StructureUnlocksPacket.class, messageID++)
+            .encoder(StructureUnlocksPacket::toBytes)
+            .decoder(StructureUnlocksPacket::new)
+            .consumerMainThread(StructureUnlocksPacket::handle)
+            .add();
+
+        // 徒手面板：一样活干完了（客户端 -> 服务端）
+        CHANNEL.messageBuilder(HandcraftRequestPacket.class, messageID++)
+            .encoder(HandcraftRequestPacket::toBytes)
+            .decoder(HandcraftRequestPacket::new)
+            .consumerMainThread(HandcraftRequestPacket::handle)
+            .add();
+
+        // 石作面板：定下这块石头要整成什么（客户端 -> 服务端）
+        CHANNEL.messageBuilder(SelectStoneShapePacket.class, messageID++)
+            .encoder(SelectStoneShapePacket::toBytes)
+            .decoder(SelectStoneShapePacket::new)
+            .consumerMainThread(SelectStoneShapePacket::handle)
+            .add();
     }
 }

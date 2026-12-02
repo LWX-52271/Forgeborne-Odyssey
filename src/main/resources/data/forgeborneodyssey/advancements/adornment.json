@@ -1,0 +1,94 @@
+{
+  "parent": "forgeborneodyssey:metal_bead",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:gold_pin_chestplate"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.adornment.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.adornment.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "j_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:copper_ring"
+            ]
+          }
+        ]
+      }
+    },
+    "j_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:copper_pin"
+            ]
+          }
+        ]
+      }
+    },
+    "j_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:copper_bead"
+            ]
+          }
+        ]
+      }
+    },
+    "j_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:copper_slot"
+            ]
+          }
+        ]
+      }
+    },
+    "j_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:copper_curve"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "j_0",
+      "j_1",
+      "j_2",
+      "j_3",
+      "j_4"
+    ]
+  ]
+}

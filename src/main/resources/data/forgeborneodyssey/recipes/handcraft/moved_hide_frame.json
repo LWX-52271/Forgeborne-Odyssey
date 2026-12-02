@@ -1,0 +1,19 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "binding",
+    "ingredients":  [
+                        {
+                            "item":  "minecraft:stick",
+                            "count":  6
+                        },
+                        {
+                            "item":  "forgeborneodyssey:fiber_rope",
+                            "count":  2
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:hide_frame",
+                   "count":  1
+               },
+    "ticks":  60
+}

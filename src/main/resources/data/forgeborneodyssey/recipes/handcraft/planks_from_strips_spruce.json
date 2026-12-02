@@ -1,0 +1,15 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:plank_strip_spruce",
+      "count": 3
+    }
+  ],
+  "result": {
+    "item": "minecraft:spruce_planks",
+    "count": 2
+  },
+  "ticks": 40
+}

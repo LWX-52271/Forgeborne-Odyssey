@@ -5,6 +5,9 @@ import com.lwx.forgeborneodyssey.blocks.StressBlock;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
 import com.lwx.forgeborneodyssey.core.registration.ModSounds;
+import com.lwx.forgeborneodyssey.geology.ModGeoBlocks;
+import com.lwx.forgeborneodyssey.geology.RockClass;
+import com.lwx.forgeborneodyssey.util.VanillaBlockStressManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,7 +23,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
@@ -87,47 +89,20 @@ public class RockMiningHandler {
         PROTECTED_BLOCKS.add(ModBlocks.CUPROVANADITE_ORE.get());
         PROTECTED_BLOCKS.add(ModBlocks.CHRYSOCOLLA_ORE.get());
         
-        PROTECTED_BLOCKS.add(ModBlocks.SHALE_BLOCK.get());
-        PROTECTED_BLOCKS.add(ModBlocks.SANDSTONE_BLOCK.get());
-        PROTECTED_BLOCKS.add(ModBlocks.LIMESTONE_BLOCK.get());
+        PROTECTED_BLOCKS.add(ModGeoBlocks.getBlock(RockClass.SHALE));
+        PROTECTED_BLOCKS.add(ModGeoBlocks.getBlock(RockClass.SANDSTONE));
+        PROTECTED_BLOCKS.add(ModGeoBlocks.getBlock(RockClass.LIMESTONE));
         PROTECTED_BLOCKS.add(ModBlocks.POLISHED_LIMESTONE_BLOCK.get());
-        PROTECTED_BLOCKS.add(ModBlocks.MARBLE_BLOCK.get());
-        PROTECTED_BLOCKS.add(ModBlocks.QUARTZITE_BLOCK.get());
-        PROTECTED_BLOCKS.add(ModBlocks.GABBRO_BLOCK.get());
+        PROTECTED_BLOCKS.add(ModGeoBlocks.getBlock(RockClass.MARBLE));
+        PROTECTED_BLOCKS.add(ModGeoBlocks.getBlock(RockClass.QUARTZITE));
+        PROTECTED_BLOCKS.add(ModGeoBlocks.getBlock(RockClass.GABBRO));
         PROTECTED_BLOCKS.add(ModBlocks.QUARTZ_VEIN_BLOCK.get());
         PROTECTED_BLOCKS.add(ModBlocks.SERICITIZED_ROCK_BLOCK.get());
         PROTECTED_BLOCKS.add(ModBlocks.CHLORITE_ROCK_BLOCK.get());
         PROTECTED_BLOCKS.add(ModBlocks.CASSITERITE_PLACER_BLOCK.get());
         
-        PROTECTED_BLOCKS.add(Blocks.STONE);
-        PROTECTED_BLOCKS.add(Blocks.GRANITE);
-        PROTECTED_BLOCKS.add(Blocks.DIORITE);
-        PROTECTED_BLOCKS.add(Blocks.ANDESITE);
-        PROTECTED_BLOCKS.add(Blocks.DEEPSLATE);
-        PROTECTED_BLOCKS.add(Blocks.TUFF);
-        PROTECTED_BLOCKS.add(Blocks.COBBLESTONE);
-        PROTECTED_BLOCKS.add(Blocks.MOSSY_COBBLESTONE);
-        PROTECTED_BLOCKS.add(Blocks.COBBLED_DEEPSLATE);
-
-        PROTECTED_BLOCKS.add(Blocks.IRON_ORE);
-        PROTECTED_BLOCKS.add(Blocks.DEEPSLATE_IRON_ORE);
-        PROTECTED_BLOCKS.add(Blocks.COAL_ORE);
-        PROTECTED_BLOCKS.add(Blocks.DEEPSLATE_COAL_ORE);
-        PROTECTED_BLOCKS.add(Blocks.COPPER_ORE);
-        PROTECTED_BLOCKS.add(Blocks.DEEPSLATE_COPPER_ORE);
-        PROTECTED_BLOCKS.add(Blocks.GOLD_ORE);
-        PROTECTED_BLOCKS.add(Blocks.DEEPSLATE_GOLD_ORE);
-        PROTECTED_BLOCKS.add(Blocks.REDSTONE_ORE);
-        PROTECTED_BLOCKS.add(Blocks.DEEPSLATE_REDSTONE_ORE);
-        PROTECTED_BLOCKS.add(Blocks.EMERALD_ORE);
-        PROTECTED_BLOCKS.add(Blocks.DEEPSLATE_EMERALD_ORE);
-        PROTECTED_BLOCKS.add(Blocks.LAPIS_ORE);
-        PROTECTED_BLOCKS.add(Blocks.DEEPSLATE_LAPIS_ORE);
-        PROTECTED_BLOCKS.add(Blocks.DIAMOND_ORE);
-        PROTECTED_BLOCKS.add(Blocks.DEEPSLATE_DIAMOND_ORE);
-        PROTECTED_BLOCKS.add(Blocks.NETHER_GOLD_ORE);
-        PROTECTED_BLOCKS.add(Blocks.NETHER_QUARTZ_ORE);
-        PROTECTED_BLOCKS.add(Blocks.ANCIENT_DEBRIS);
+        // 原版岩石/矿石白名单统一从 VanillaBlockStressManager 取，避免多处手写走偏
+        PROTECTED_BLOCKS.addAll(VanillaBlockStressManager.vanillaRockSet());
     }
     
     @SubscribeEvent

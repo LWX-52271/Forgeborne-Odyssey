@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:bone_needle",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:bone_arrow"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.arrows.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.arrows.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_arrow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:bone_arrow"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_arrow"
+    ]
+  ]
+}

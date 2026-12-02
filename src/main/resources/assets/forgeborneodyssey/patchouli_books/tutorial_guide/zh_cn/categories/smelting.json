@@ -1,0 +1,6 @@
+{
+  "name": "冶炼与熔炼",
+  "description": "焙烧硫化矿，在熔炼炉里炼出铜、锡、铅，再配成合金。",
+  "icon": "forgeborneodyssey:crude_copper_ingot",
+  "sortnum": 5
+}

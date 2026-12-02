@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:sling_bullet",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:sling"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.sling.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.sling.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_sling": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:sling"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_sling"
+    ]
+  ]
+}

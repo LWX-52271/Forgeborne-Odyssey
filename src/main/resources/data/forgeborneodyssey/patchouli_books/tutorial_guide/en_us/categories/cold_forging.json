@@ -1,6 +1,6 @@
 {
-  "name": "Cold Forging",
-  "description": "Find natural metals and forge metal tools on the anvil",
+  "name": "Prospecting & Cold Forging",
+  "description": "Find native metal in the soil, then hammer it out on an anvil.",
   "icon": "forgeborneodyssey:quartzite_anvil",
   "sortnum": 1
 }

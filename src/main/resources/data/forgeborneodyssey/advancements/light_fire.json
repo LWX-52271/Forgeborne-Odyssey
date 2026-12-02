@@ -1,5 +1,5 @@
 {
-  "parent": "forgeborneodyssey:stone_age",
+  "parent": "forgeborneodyssey:fiber_rope",
   "display": {
     "icon": {
       "item": "forgeborneodyssey:fire_pit_block"
@@ -19,6 +19,11 @@
     "light_fire_pit": {
       "trigger": "minecraft:item_used_on_block",
       "conditions": {
+        "item": {
+          "items": [
+            "forgeborneodyssey:fire_drill"
+          ]
+        },
         "location": [
           {
             "condition": "minecraft:location_check",
@@ -26,10 +31,7 @@
               "block": {
                 "blocks": [
                   "forgeborneodyssey:fire_pit_block"
-                ],
-                "state": {
-                  "lit": "true"
-                }
+                ]
               }
             }
           }

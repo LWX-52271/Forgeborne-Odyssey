@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
@@ -19,6 +20,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -36,6 +38,23 @@ import java.util.UUID;
 public class CraftingEventListener {
 
     private static final Map<UUID, Integer> LAST_QUALITY_CHECK = new HashMap<>();
+
+    /**
+     * 落地就给地上的掉落物写好质量标签。
+     *
+     * <p>拾取事件里补标签已经太晚：{@code Inventory#add} 在那之前就把"有没有标签"
+     * 作为合并条件比较过了，于是一堆带标签的泥土块遇上刚捡起、还没标签的同类，
+     * 即使下一秒两者标签一模一样，也只会另占一格（物品栏不会自动回头合并）。
+     * 在实体进场时补，捡起时两边标签已经一致，合并就能正常发生。</p>
+     */
+    @SubscribeEvent
+    public static void onItemEntityJoin(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide()) return;
+        if (!(event.getEntity() instanceof ItemEntity itemEntity)) return;
+        ItemStack stack = itemEntity.getItem();
+        if (stack.isEmpty() || !ItemHelper.isModItem(stack)) return;
+        QualityHelper.ensurePhysicalWeight(stack);
+    }
 
     @SubscribeEvent
     public static void onPlayerPickup(PlayerEvent.ItemPickupEvent event) {

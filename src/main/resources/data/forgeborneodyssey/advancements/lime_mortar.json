@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:quicklime",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:lime_mortar"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.lime_mortar.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.lime_mortar.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_lime_mortar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:lime_mortar"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_lime_mortar"
+    ]
+  ]
+}

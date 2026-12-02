@@ -1,6 +1,8 @@
 package com.lwx.forgeborneodyssey.menu;
 
+import com.lwx.forgeborneodyssey.blocks.GrassBasketBlockEntity;
 import com.lwx.forgeborneodyssey.items.GrassBasketItem;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -11,21 +13,44 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
+import javax.annotation.Nullable;
+
+/**
+ * 草编篮的 3x3 收纳界面。
+ *
+ * 有两种打开方式：拿在手里右键空气（内容物跟着手上的篮子走），或者右键摆在地上的篮子
+ * （内容物跟着方块实体里那只篮子走）。两者共用同一套槽位，区别只在回到哪个「篮子」里。
+ */
 public class GrassBasketMenu extends AbstractContainerMenu {
 
     private final SimpleContainer container;
     private final ItemStack basketStack;
+    @Nullable
+    private final BlockPos boundPos;
 
     public GrassBasketMenu(int windowId, Inventory playerInventory, FriendlyByteBuf buffer) {
-        this(windowId, playerInventory, findBasketStack(playerInventory));
+        this(windowId, playerInventory, buffer.readBoolean(), buffer);
+    }
+
+    private GrassBasketMenu(int windowId, Inventory playerInventory, boolean placed, FriendlyByteBuf buffer) {
+        this(windowId, playerInventory,
+                placed ? ItemStack.EMPTY : findBasketStack(playerInventory),
+                placed ? buffer.readBlockPos() : null);
     }
 
     public GrassBasketMenu(int windowId, Inventory playerInventory, ItemStack stack) {
+        this(windowId, playerInventory, stack, null);
+    }
+
+    public GrassBasketMenu(int windowId, Inventory playerInventory, ItemStack stack, @Nullable BlockPos boundPos) {
         super(com.lwx.forgeborneodyssey.core.registration.ModMenuTypes.GRASS_BASKET_MENU.get(), windowId);
         this.basketStack = stack;
+        this.boundPos = boundPos;
         this.container = new SimpleContainer(GrassBasketItem.SLOTS);
 
-        loadFromStack(stack);
+        if (!stack.isEmpty()) {
+            loadFromStack(stack);
+        }
 
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
@@ -82,13 +107,30 @@ public class GrassBasketMenu extends AbstractContainerMenu {
     @Override
     public void removed(Player player) {
         super.removed(player);
-        if (!player.level().isClientSide) {
-            saveToStack();
+        if (player.level().isClientSide) {
+            return;
+        }
+        // 客户端在「放置的篮子」模式下拿到的是空篮子，只负责显示，不写回。
+        if (basketStack.isEmpty()) {
+            return;
+        }
+        saveToStack();
+        if (boundPos != null && player.level().getBlockEntity(boundPos) instanceof GrassBasketBlockEntity basketEntity) {
+            basketEntity.contentChanged();
         }
     }
 
     @Override
     public boolean stillValid(Player player) {
+        if (boundPos != null) {
+            if (player.isSpectator()) {
+                return true;
+            }
+            if (!(player.level().getBlockEntity(boundPos) instanceof GrassBasketBlockEntity)) {
+                return false;
+            }
+            return player.distanceToSqr(boundPos.getX() + 0.5D, boundPos.getY() + 0.5D, boundPos.getZ() + 0.5D) <= 64.0D;
+        }
         ItemStack mainHand = player.getMainHandItem();
         ItemStack offHand = player.getOffhandItem();
         return (mainHand.getItem() instanceof GrassBasketItem && ItemStack.matches(mainHand, basketStack))

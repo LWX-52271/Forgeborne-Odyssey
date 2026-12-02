@@ -1,38 +1,38 @@
 {
   "category": "forgeborneodyssey:kilns",
-  "name": "Tar Kiln & Birch Tar",
+  "name": "Tar Kiln",
   "icon": "forgeborneodyssey:birch_tar",
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Why Birch Tar?",
-      "text": "Advanced stone tools such as the flint knife, flint shovel, and stone spear require §4Birch Tar§r as an adhesive to secure flint or stone heads to their handles.$(br2)Birch tar is extracted from birch bark using a §4Tar Kiln§r — an ancient method of producing natural glue."
+      "title": "Tar Is the Glue",
+      "text": "Flint knives, flint shovels, stone spears - all of them hold their stone blade with §4Birch Tar§r.$(br2)Tar is boiled out of birch bark, one of the oldest glues there is."
     },
     {
       "type": "patchouli:text",
       "title": "Step 1: Obtain Birch Bark",
-      "text": "With a §4Flint Knife§r (or §4Crude Flint Knife§r) in hand, right-click on a §3Birch Log§r to strip its bark.$(br2)Each log can be scraped §34 times§r, yielding §31 Birch Bark§r per scrape. After the 4th scrape, the log becomes a stripped birch log.$(br2)§4Tip:§r The crude flint knife can be obtained by knapping surface cobblestones — you don't need advanced tools to get birch bark."
+      "text": "Take a §4Flint Knife§r or §4Crude Flint Knife§r and right-click a §3Birch Log§r.$(br2)Each log gives §34 strips§r, §31 Birch Bark§r per strip; on the fourth the log turns into a stripped birch log.$(br2)A crude flint knife is knapped straight off surface cobblestone, so bark is reachable early."
     },
     {
       "type": "patchouli:text",
       "title": "Step 2: Dig the Dirt Pit",
-      "text": "§3The Tar Kiln is not crafted — build it directly in the world:$(br2)$(li)§3Hold Right-Click to Dig§r — Sneak (hold Shift) + §4hold right-click§r on any §4Dirt§r block with a §4Flint Shovel§r or §4Crude Flint Shovel§r for about §32 seconds§r to turn it into an §4Empty Dirt Pit§r (Stage 0)$(br2)§4Note:§r Works on Dirt, Grass Block, Coarse Dirt, Podzol, Mycelium, and Rooted Dirt. The empty dirt pit is the common starting point for both Tar Kiln and Charcoal Kiln, and requires further steps to become operational."
+      "text": "§3A tar kiln is not crafted - you build it in the ground:$(br2)$(li)§3Dig the pit§r - sneak (hold Shift), hold §4Flint Shovel§r or §4Crude Flint Shovel§r, and §4hold right-click§r on any §4Dirt§r block for about §32 seconds§r to turn it into an §4Empty Dirt Pit§r (Stage 0)$(br2)Takes dirt, grass block, coarse dirt, podzol, mycelium and rooted dirt. The pit is only the start; several more layers go in."
     },
     {
       "type": "patchouli:text",
       "title": "Step 3: Tar Mode (Extract Birch Tar)",
-      "text": "§3Starting from the Empty Dirt Pit (Stage 0), follow these steps in order:$(br2)$(li)§3① Coat Interior§r — Right-click top, use §4Mixed Clay§r to coat (Stage 0→1)$(br)$(li)§3② Lay Support§r — Right-click top, use §4Cobblestone§r for pebble support (Stage 1→2)$(br)$(li)§3③ Add Birch Bark§r — Right-click top, add §4Birch Bark§r (up to 4, Stage 2→6)$(br)$(li)§3④ Grass Fiber Seal§r — Right-click top, use §4Grass Stem Fiber§r to seal (Stage 3~6→7)$(br)$(li)§3⑤ Dirt Cap§r — Right-click top, use §4Mixed Clay§r or §4Dirt§r to cap (Stage 7→8)$(br)$(li)§3⑥ Ignite§r — Place §4Charcoal Ring§r on top and light it, or use a Fire Drill aimed at the top$(br2)§4Note:§r Tar mode must use a Charcoal Ring for ignition, not raw fuel."
+      "text": "§3From the Empty Dirt Pit (Stage 0), one step at a time:$(br2)$(li)§3① Coat the inside§r - right-click the top with §4Raw Clay§r (Stage 0→1)$(br)$(li)§3② Lay the support§r - right-click the top with §4Cobblestone§r (Stage 1→2)$(br)$(li)§3③ Load bark§r - right-click the top with §4Birch Bark§r (up to 4, Stage 2→6)$(br)$(li)§3④ Seal with fiber§r - right-click the top with §4Grass Stem Fiber§r (Stage 3~6→7)$(br)$(li)§3⑤ Cap with dirt§r - right-click the top with §4Raw Clay§r or §4Dirt§r (Stage 7→8)$(br)$(li)§3⑥ Light it§r - place a §4Charcoal Ring§r on top, or aim a fire drill down at the top$(br2)Tar mode only lights from a charcoal ring; thrown fuel does nothing."
     },
     {
       "type": "patchouli:text",
       "title": "Step 4: Waiting and Collecting",
-      "text": "§3Post-ignition process:$(br2)$(li)§3Burning Phase§r — Burns for approximately §5300 seconds (5 minutes)§r (Stage 8→9→10→11)$(br)$(li)§3Cooling Phase§r — Automatically cools after flames extinguish$(br)$(li)§3Collection§r — Right-click top with empty hand or §4Flint Shovel§r to extract §4Birch Tar§r (Stage 11)$(br2)§3Yield:§r 1 Birch Tar per Birch Bark.$(br2)§4Tip:§r The kiln is destroyed after extracting tar — you'll need to rebuild it."
+      "text": "§3Once it is lit:$(br2)$(li)§3Burn§r - about §35 minutes§r (6000 ticks, Stage 9→10→11)$(br)$(li)§3Cool§r - it cools down on its own$(br)$(li)§3Collect§r - right-click the top empty-handed or with a §4Flint Shovel§r to take the §4Birch Tar§r (Stage 11)$(br2)§3Yield:§r one Birch Tar per Birch Bark.$(br2)The kiln is gone once you collect - it leaves 1 dirt, so the next batch starts from a new pit."
     },
     {
       "type": "patchouli:text",
       "title": "Step 5: Using Birch Tar",
-      "text": "Birch tar is primarily used in crafting advanced stone tools:$(br2)$(li)§3Flint Knife§r — Flint Knife Head + Birch Tar + Fiber Rope + Stick$(br)$(li)§3Flint Shovel§r — Flint Shovel Head + Birch Tar + Fiber Rope + Stick$(br)$(li)§3Flint Sickle§r — Flint Sickle Head + Birch Tar + Fiber Rope + Stick$(br)$(li)§3Stone Spear§r — Flint Spearhead + Birch Tar + Fiber Rope + Stick$(br)$(li)§3Stone Axe§r — Stone Axe Head + Birch Tar + Fiber Rope + Stick$(br)$(li)§3Stone Hoe§r — Stone Hoe Head + Birch Tar + Fiber Rope + Stick$(br)$(li)§3Polished Stone Axe§r — Stone Axe Head + Birch Tar + Fiber Rope + Stick"
+      "text": "Tar goes into these:$(br2)$(li)§3Flint Knife§r - flint knife head + birch tar + fiber rope + stick$(br)$(li)§3Flint Shovel§r - flint shovel head + birch tar + fiber rope + stick$(br)$(li)§3Flint Sickle§r - flint sickle head + birch tar + fiber rope + stick$(br)$(li)§3Stone Spear§r - flint spearhead + birch tar + fiber rope + stick$(br)$(li)§3Polished Stone Axe§r - stone axe head + fiber rope + stick (lash it tight, no tar needed; a polished head with tar also works)$(br)$(li)§3Stone Hoe§r - stone hoe head + birch tar + fiber rope + stick"
     }
   ],
-  "sortnum": 6
+  "sortnum": 7
 }

@@ -17,11 +17,27 @@ public class WoodenTongsItem extends Item {
     
     private static final String USING_TAG = "IsUsing";
     private static final String USING_TIME_TAG = "UsingTime";
-    
+
+    /** 说明文本的 lang key：短柄、长柄各用各的。 */
+    private final String tooltipKey;
+
     public WoodenTongsItem() {
-        super(new Item.Properties()
+        this(new Item.Properties()
             .stacksTo(1)  // 只能持有一个
-            .durability(128)); // 耐久度设置为 128
+            .durability(128), "item.forgeborneodyssey.wooden_clamp.tooltip"); // 耐久度设置为 128
+    }
+
+    protected WoodenTongsItem(Item.Properties properties, String tooltipKey) {
+        super(properties);
+        this.tooltipKey = tooltipKey;
+    }
+
+    /**
+     * 木钳类工具的统一判断：方块里的「有没有夹钳」全部走这里，
+     * 短柄木钳与长柄木夹钳才不会被写死成两个各管一摊。
+     */
+    public static boolean isTongs(ItemStack stack) {
+        return stack.getItem() instanceof WoodenTongsItem;
     }
     
     /**
@@ -67,7 +83,7 @@ public class WoodenTongsItem extends Item {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
         if (Screen.hasShiftDown()) {
-            tooltip.add(Component.translatable("item.forgeborneodyssey.wooden_clamp.tooltip"));
+            tooltip.add(Component.translatable(tooltipKey));
             
             // 显示剩余耐久度
             if (stack.getMaxDamage() > 0) {

@@ -1,0 +1,15 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs",
+      "count": 6
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:shaft_frame",
+    "count": 12
+  },
+  "ticks": 120
+}

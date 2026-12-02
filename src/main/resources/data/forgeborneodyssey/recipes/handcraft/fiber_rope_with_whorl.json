@@ -1,0 +1,19 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "twisting",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:grass_fiber",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "item": "forgeborneodyssey:ceramic_spinning_whorl"
+  },
+  "result": {
+    "item": "forgeborneodyssey:fiber_rope",
+    "count": 1
+  },
+  "ticks": 40,
+  "weight": 4.0
+}

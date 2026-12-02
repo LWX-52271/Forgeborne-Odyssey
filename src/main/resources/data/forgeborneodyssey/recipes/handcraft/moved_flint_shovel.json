@@ -1,0 +1,27 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "handle",
+    "ingredients":  [
+                        {
+                            "item":  "forgeborneodyssey:flint_shovel_head",
+                            "count":  1
+                        },
+                        {
+                            "item":  "forgeborneodyssey:birch_tar",
+                            "count":  1
+                        },
+                        {
+                            "item":  "forgeborneodyssey:fiber_rope",
+                            "count":  1
+                        },
+                        {
+                            "item":  "minecraft:stick",
+                            "count":  1
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:flint_shovel",
+                   "count":  1
+               },
+    "ticks":  80
+}

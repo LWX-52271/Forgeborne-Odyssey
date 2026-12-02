@@ -1,0 +1,18 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "molding",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:silver_fragment",
+      "count": 4
+    }
+  ],
+  "tool": {
+    "item": "forgeborneodyssey:handle_stone_hammer"
+  },
+  "result": {
+    "item": "forgeborneodyssey:silver_sheet",
+    "count": 1
+  },
+  "ticks": 80
+}

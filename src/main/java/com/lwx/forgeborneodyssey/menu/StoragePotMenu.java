@@ -2,6 +2,7 @@ package com.lwx.forgeborneodyssey.menu;
 
 import com.lwx.forgeborneodyssey.core.registration.ModMenuTypes;
 import com.lwx.forgeborneodyssey.blocks.StoragePotBlockEntity;
+import com.lwx.forgeborneodyssey.items.CeramicWaterJugItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -109,6 +110,10 @@ public class StoragePotMenu extends AbstractContainerMenu {
                 this.addSlot(new Slot(container, slotIndex, 62 + j * 18, 17 + i * 18) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
+                        // 装了水或土料的陶水罐不许放进陶罐
+                        if (stack.getItem() instanceof CeramicWaterJugItem && CeramicWaterJugItem.hasContents(stack)) {
+                            return false;
+                        }
                         if (blockPos != null
                                 && playerInventory.player.level().getBlockEntity(blockPos) instanceof StoragePotBlockEntity pot) {
                             if (!pot.getFluidStorage().isEmpty()) {

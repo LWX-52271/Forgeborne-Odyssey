@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:fiber_rope",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:tanned_leather"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.hide_tanning.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.hide_tanning.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_leather": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:tanned_leather"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_leather"
+    ]
+  ]
+}

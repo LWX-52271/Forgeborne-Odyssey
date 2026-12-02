@@ -1,0 +1,1296 @@
+{
+  "type": "minecraft:min",
+  "argument1": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:mul",
+                  "argument1": "minecraft:overworld/offset",
+                  "argument2": {
+                    "type": "minecraft:add",
+                    "argument1": 1.0,
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": {
+                        "type": "minecraft:spline",
+                        "spline": {
+                          "coordinate": "forgeborneodyssey:uplift/continents",
+                          "points": [
+                            {
+                              "location": -0.3,
+                              "value": 0.0,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": -0.16,
+                              "value": 0.0,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": -0.09,
+                              "value": 0.45,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": -0.03,
+                              "value": 0.9,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": 0.02,
+                              "value": 1.0,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": 1.0,
+                              "value": 1.0,
+                              "derivative": 0.0
+                            }
+                          ]
+                        }
+                      },
+                      "argument2": -1.0
+                    }
+                  }
+                },
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": {
+                    "type": "minecraft:spline",
+                    "spline": {
+                      "coordinate": {
+                        "type": "minecraft:spline",
+                        "spline": {
+                          "coordinate": {
+                            "type": "minecraft:noise",
+                            "noise": "forgeborneodyssey:uplift_province",
+                            "xz_scale": 0.25,
+                            "y_scale": 0.0
+                          },
+                          "points": [
+                            {
+                              "location": -1.0,
+                              "value": -1.0,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": -0.45,
+                              "value": -0.95,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": -0.2,
+                              "value": -0.55,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": -0.05,
+                              "value": -0.15,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": 0.1,
+                              "value": 0.3,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": 0.28,
+                              "value": 0.7,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": 0.45,
+                              "value": 1.0,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": 1.0,
+                              "value": 1.0,
+                              "derivative": 0.0
+                            }
+                          ]
+                        }
+                      },
+                      "points": [
+                        {
+                          "location": -1.0,
+                          "value": -0.609375,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.75,
+                          "value": -0.609375,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.62,
+                          "value": -0.453125,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.25,
+                          "value": -0.453125,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.12,
+                          "value": 0.2109375,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.14,
+                          "value": 0.2109375,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.34,
+                          "value": 1.65625,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.44,
+                          "value": 1.65625,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.5,
+                          "value": 3.6875,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.68,
+                          "value": 3.6875,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.74,
+                          "value": 2.75,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 1.0,
+                          "value": 2.75,
+                          "derivative": 0.0
+                        }
+                      ]
+                    }
+                  },
+                  "argument2": {
+                    "type": "minecraft:spline",
+                    "spline": {
+                      "coordinate": "forgeborneodyssey:uplift/continents",
+                      "points": [
+                        {
+                          "location": -0.3,
+                          "value": 0.0,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.16,
+                          "value": 0.0,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.09,
+                          "value": 0.45,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.03,
+                          "value": 0.9,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.02,
+                          "value": 1.0,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 1.0,
+                          "value": 1.0,
+                          "derivative": 0.0
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": {
+                  "type": "minecraft:noise",
+                  "noise": "forgeborneodyssey:uplift_terrain",
+                  "xz_scale": 1.1,
+                  "y_scale": 0.0
+                },
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": {
+                    "type": "minecraft:spline",
+                    "spline": {
+                      "coordinate": {
+                        "type": "minecraft:spline",
+                        "spline": {
+                          "coordinate": {
+                            "type": "minecraft:noise",
+                            "noise": "forgeborneodyssey:uplift_province",
+                            "xz_scale": 0.25,
+                            "y_scale": 0.0
+                          },
+                          "points": [
+                            {
+                              "location": -1.0,
+                              "value": -1.0,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": -0.45,
+                              "value": -0.95,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": -0.2,
+                              "value": -0.55,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": -0.05,
+                              "value": -0.15,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": 0.1,
+                              "value": 0.3,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": 0.28,
+                              "value": 0.7,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": 0.45,
+                              "value": 1.0,
+                              "derivative": 0.0
+                            },
+                            {
+                              "location": 1.0,
+                              "value": 1.0,
+                              "derivative": 0.0
+                            }
+                          ]
+                        }
+                      },
+                      "points": [
+                        {
+                          "location": -1.0,
+                          "value": 0.04,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.75,
+                          "value": 0.04,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.62,
+                          "value": 0.05,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.25,
+                          "value": 0.05,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.12,
+                          "value": 0.45,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.14,
+                          "value": 0.45,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.34,
+                          "value": 0.85,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.44,
+                          "value": 0.85,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.5,
+                          "value": 1.05,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.68,
+                          "value": 1.05,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.74,
+                          "value": 0.4,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 1.0,
+                          "value": 0.4,
+                          "derivative": 0.0
+                        }
+                      ]
+                    }
+                  },
+                  "argument2": {
+                    "type": "minecraft:spline",
+                    "spline": {
+                      "coordinate": "forgeborneodyssey:uplift/continents",
+                      "points": [
+                        {
+                          "location": -0.3,
+                          "value": 0.0,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.16,
+                          "value": 0.0,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.09,
+                          "value": 0.45,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.03,
+                          "value": 0.9,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.02,
+                          "value": 1.0,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 1.0,
+                          "value": 1.0,
+                          "derivative": 0.0
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": {
+                "type": "minecraft:noise",
+                "noise": "forgeborneodyssey:uplift_fine",
+                "xz_scale": 0.4,
+                "y_scale": 0.0
+              },
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": {
+                  "type": "minecraft:spline",
+                  "spline": {
+                    "coordinate": {
+                      "type": "minecraft:spline",
+                      "spline": {
+                        "coordinate": {
+                          "type": "minecraft:noise",
+                          "noise": "forgeborneodyssey:uplift_province",
+                          "xz_scale": 0.25,
+                          "y_scale": 0.0
+                        },
+                        "points": [
+                          {
+                            "location": -1.0,
+                            "value": -1.0,
+                            "derivative": 0.0
+                          },
+                          {
+                            "location": -0.45,
+                            "value": -0.95,
+                            "derivative": 0.0
+                          },
+                          {
+                            "location": -0.2,
+                            "value": -0.55,
+                            "derivative": 0.0
+                          },
+                          {
+                            "location": -0.05,
+                            "value": -0.15,
+                            "derivative": 0.0
+                          },
+                          {
+                            "location": 0.1,
+                            "value": 0.3,
+                            "derivative": 0.0
+                          },
+                          {
+                            "location": 0.28,
+                            "value": 0.7,
+                            "derivative": 0.0
+                          },
+                          {
+                            "location": 0.45,
+                            "value": 1.0,
+                            "derivative": 0.0
+                          },
+                          {
+                            "location": 1.0,
+                            "value": 1.0,
+                            "derivative": 0.0
+                          }
+                        ]
+                      }
+                    },
+                    "points": [
+                      {
+                        "location": -1.0,
+                        "value": 0.006,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.75,
+                        "value": 0.006,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.62,
+                        "value": 0.008,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.25,
+                        "value": 0.008,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.12,
+                        "value": 0.014,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.14,
+                        "value": 0.014,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.34,
+                        "value": 0.022,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.44,
+                        "value": 0.022,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.5,
+                        "value": 0.03,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.68,
+                        "value": 0.03,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.74,
+                        "value": 0.014,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 1.0,
+                        "value": 0.014,
+                        "derivative": 0.0
+                      }
+                    ]
+                  }
+                },
+                "argument2": {
+                  "type": "minecraft:spline",
+                  "spline": {
+                    "coordinate": "forgeborneodyssey:uplift/continents",
+                    "points": [
+                      {
+                        "location": -0.3,
+                        "value": 0.0,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.16,
+                        "value": 0.0,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.09,
+                        "value": 0.45,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.03,
+                        "value": 0.9,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.02,
+                        "value": 1.0,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 1.0,
+                        "value": 1.0,
+                        "derivative": 0.0
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:spline",
+              "spline": {
+                "coordinate": {
+                  "type": "minecraft:spline",
+                  "spline": {
+                    "coordinate": {
+                      "type": "minecraft:noise",
+                      "noise": "forgeborneodyssey:uplift_province",
+                      "xz_scale": 0.25,
+                      "y_scale": 0.0
+                    },
+                    "points": [
+                      {
+                        "location": -1.0,
+                        "value": -1.0,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.45,
+                        "value": -0.95,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.2,
+                        "value": -0.55,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.05,
+                        "value": -0.15,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.1,
+                        "value": 0.3,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.28,
+                        "value": 0.7,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.45,
+                        "value": 1.0,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 1.0,
+                        "value": 1.0,
+                        "derivative": 0.0
+                      }
+                    ]
+                  }
+                },
+                "points": [
+                  {
+                    "location": -1.0,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.9,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.84,
+                    "value": 0.15,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.76,
+                    "value": 0.5,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.7,
+                    "value": 0.55,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.64,
+                    "value": 0.2,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.58,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.25,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  }
+                ]
+              }
+            },
+            "argument2": {
+              "type": "minecraft:spline",
+              "spline": {
+                "coordinate": "forgeborneodyssey:uplift/continents",
+                "points": [
+                  {
+                    "location": -0.3,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.16,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.09,
+                    "value": 0.45,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.03,
+                    "value": 0.9,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 0.02,
+                    "value": 1.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 1.0,
+                    "value": 1.0,
+                    "derivative": 0.0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "minecraft:mul",
+              "argument1": {
+                "type": "minecraft:abs",
+                "argument": {
+                  "type": "minecraft:noise",
+                  "noise": "forgeborneodyssey:uplift_ridge",
+                  "xz_scale": 0.45,
+                  "y_scale": 0.0
+                }
+              },
+              "argument2": -2.0
+            },
+            "argument2": 1.0
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:spline",
+              "spline": {
+                "coordinate": {
+                  "type": "minecraft:spline",
+                  "spline": {
+                    "coordinate": {
+                      "type": "minecraft:noise",
+                      "noise": "forgeborneodyssey:uplift_province",
+                      "xz_scale": 0.25,
+                      "y_scale": 0.0
+                    },
+                    "points": [
+                      {
+                        "location": -1.0,
+                        "value": -1.0,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.45,
+                        "value": -0.95,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.2,
+                        "value": -0.55,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.05,
+                        "value": -0.15,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.1,
+                        "value": 0.3,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.28,
+                        "value": 0.7,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.45,
+                        "value": 1.0,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 1.0,
+                        "value": 1.0,
+                        "derivative": 0.0
+                      }
+                    ]
+                  }
+                },
+                "points": [
+                  {
+                    "location": -1.0,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.75,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.62,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.25,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.12,
+                    "value": 0.18,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 0.14,
+                    "value": 0.18,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 0.34,
+                    "value": 0.45,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 0.44,
+                    "value": 0.45,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 0.5,
+                    "value": 0.72,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 0.68,
+                    "value": 0.72,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 0.74,
+                    "value": 0.2,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 1.0,
+                    "value": 0.2,
+                    "derivative": 0.0
+                  }
+                ]
+              }
+            },
+            "argument2": {
+              "type": "minecraft:spline",
+              "spline": {
+                "coordinate": "forgeborneodyssey:uplift/continents",
+                "points": [
+                  {
+                    "location": -0.3,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.16,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.09,
+                    "value": 0.45,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.03,
+                    "value": 0.9,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 0.02,
+                    "value": 1.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 1.0,
+                    "value": 1.0,
+                    "derivative": 0.0
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": 1.0,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:mul",
+              "argument1": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": {
+                    "type": "minecraft:noise",
+                    "noise": "forgeborneodyssey:uplift_daigu",
+                    "xz_scale": 0.09,
+                    "y_scale": 0.0
+                  },
+                  "points": [
+                    {
+                      "location": -1.0,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.12,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.22,
+                      "value": 0.03,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.28,
+                      "value": 0.55,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.32,
+                      "value": 1.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 1.0,
+                      "value": 1.0,
+                      "derivative": 0.0
+                    }
+                  ]
+                }
+              },
+              "argument2": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": {
+                    "type": "minecraft:spline",
+                    "spline": {
+                      "coordinate": {
+                        "type": "minecraft:noise",
+                        "noise": "forgeborneodyssey:uplift_province",
+                        "xz_scale": 0.25,
+                        "y_scale": 0.0
+                      },
+                      "points": [
+                        {
+                          "location": -1.0,
+                          "value": -1.0,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.45,
+                          "value": -0.95,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.2,
+                          "value": -0.55,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": -0.05,
+                          "value": -0.15,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.1,
+                          "value": 0.3,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.28,
+                          "value": 0.7,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 0.45,
+                          "value": 1.0,
+                          "derivative": 0.0
+                        },
+                        {
+                          "location": 1.0,
+                          "value": 1.0,
+                          "derivative": 0.0
+                        }
+                      ]
+                    }
+                  },
+                  "points": [
+                    {
+                      "location": -1.0,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.7,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.76,
+                      "value": 1.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 1.0,
+                      "value": 1.0,
+                      "derivative": 0.0
+                    }
+                  ]
+                }
+              }
+            },
+            "argument2": {
+              "type": "minecraft:spline",
+              "spline": {
+                "coordinate": "forgeborneodyssey:uplift/continents",
+                "points": [
+                  {
+                    "location": -0.3,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.16,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.09,
+                    "value": 0.45,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.03,
+                    "value": 0.9,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 0.02,
+                    "value": 1.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 1.0,
+                    "value": 1.0,
+                    "derivative": 0.0
+                  }
+                ]
+              }
+            }
+          },
+          "argument2": -1.0
+        }
+      }
+    },
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": {
+            "type": "minecraft:noise",
+            "noise": "forgeborneodyssey:uplift_daigu_level",
+            "xz_scale": 0.012,
+            "y_scale": 0.0
+          },
+          "points": [
+            {
+              "location": -1.0,
+              "value": 2.9,
+              "derivative": 0.0
+            },
+            {
+              "location": -0.34,
+              "value": 2.9,
+              "derivative": 0.0
+            },
+            {
+              "location": -0.3,
+              "value": 3.05,
+              "derivative": 0.0
+            },
+            {
+              "location": -0.04,
+              "value": 3.05,
+              "derivative": 0.0
+            },
+            {
+              "location": 0.0,
+              "value": 3.2,
+              "derivative": 0.0
+            },
+            {
+              "location": 0.3,
+              "value": 3.2,
+              "derivative": 0.0
+            },
+            {
+              "location": 0.34,
+              "value": 3.35,
+              "derivative": 0.0
+            },
+            {
+              "location": 1.0,
+              "value": 3.35,
+              "derivative": 0.0
+            }
+          ]
+        }
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": {
+                "type": "minecraft:noise",
+                "noise": "forgeborneodyssey:uplift_daigu",
+                "xz_scale": 0.09,
+                "y_scale": 0.0
+              },
+              "points": [
+                {
+                  "location": -1.0,
+                  "value": 0.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.12,
+                  "value": 0.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.22,
+                  "value": 0.03,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.28,
+                  "value": 0.55,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.32,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 1.0,
+                  "value": 1.0,
+                  "derivative": 0.0
+                }
+              ]
+            }
+          },
+          "argument2": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": {
+                    "type": "minecraft:noise",
+                    "noise": "forgeborneodyssey:uplift_province",
+                    "xz_scale": 0.25,
+                    "y_scale": 0.0
+                  },
+                  "points": [
+                    {
+                      "location": -1.0,
+                      "value": -1.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": -0.45,
+                      "value": -0.95,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": -0.2,
+                      "value": -0.55,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": -0.05,
+                      "value": -0.15,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.1,
+                      "value": 0.3,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.28,
+                      "value": 0.7,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.45,
+                      "value": 1.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 1.0,
+                      "value": 1.0,
+                      "derivative": 0.0
+                    }
+                  ]
+                }
+              },
+              "points": [
+                {
+                  "location": -1.0,
+                  "value": 0.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.7,
+                  "value": 0.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.76,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 1.0,
+                  "value": 1.0,
+                  "derivative": 0.0
+                }
+              ]
+            }
+          }
+        },
+        "argument2": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": "forgeborneodyssey:uplift/continents",
+            "points": [
+              {
+                "location": -0.3,
+                "value": 0.0,
+                "derivative": 0.0
+              },
+              {
+                "location": -0.16,
+                "value": 0.0,
+                "derivative": 0.0
+              },
+              {
+                "location": -0.09,
+                "value": 0.45,
+                "derivative": 0.0
+              },
+              {
+                "location": -0.03,
+                "value": 0.9,
+                "derivative": 0.0
+              },
+              {
+                "location": 0.02,
+                "value": 1.0,
+                "derivative": 0.0
+              },
+              {
+                "location": 1.0,
+                "value": 1.0,
+                "derivative": 0.0
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "argument2": 4.390625
+}

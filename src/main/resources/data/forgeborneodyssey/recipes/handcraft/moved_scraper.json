@@ -1,0 +1,19 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "handle",
+    "ingredients":  [
+                        {
+                            "item":  "forgeborneodyssey:fiber_rope",
+                            "count":  1
+                        },
+                        {
+                            "item":  "forgeborneodyssey:flint_flake",
+                            "count":  1
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:scraper",
+                   "count":  1
+               },
+    "ticks":  60
+}

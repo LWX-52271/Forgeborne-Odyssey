@@ -1,0 +1,38 @@
+{
+  "category": "forgeborneodyssey:smelting",
+  "name": "Roasting Sulphide Ore",
+  "icon": "forgeborneodyssey:roasted_copper_concentrate",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Sulphur Has to Go",
+      "text": "Chalcopyrite, chalcocite and galena all carry §4sulphur§r. Straight into a fire, copper does not come out as copper in one heat: the sulphur binds copper and iron into a grey-violet §4matte§r at the bottom of the pot, and a second fire has to blow it before copper drops out. Lead boils away, and the smoke is poisonous.$(br2)Burn the ore slowly in air first to drive the sulphur off, leaving a loose §4oxide concentrate§r - that route gives copper in a single fire.$(br2)Malachite and azurite are green copper ores that are already oxides and carry no sulphur - no need to roast them."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Build a Roasting Pile",
+      "text": "Craft §44 Mold Loam§r around §41 Temper Grog§r to get a §4Roasting Pile§r.$(br2)Place it on flat ground, not against a wall - it needs to breathe."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Load the Ore",
+      "text": "Right-click with ore chunks or grains to load them; up to §48 portions§r.$(br2)Accepted: chalcopyrite, bornite, chalcocite, covellite, cubanite, tetrahedrite, tennantite, galena.$(br2)Already-oxidised ores such as malachite are pushed aside - they will not go in."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Firewood and Ignition",
+      "text": "Add §41-4 Firewood§r (a bundle burns 80 s; a full roast takes five minutes, one or two are not enough), then charge and release a §4Fire Drill§r at the pile.$(br2)Once lit it throws thick, yellow-green smoke, and the fire brightens from dull red as it heats.$(br2)§4Do not stand next to it§r - the smoke catches your throat and makes your head swim."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Turning the Pile",
+      "text": "The fire only eats the bottom of the pile. About every minute and a half it crackles - right-click with a §4stick§r or a §4shovel§r to turn the pile, up to §43 times§r, so the lower ore also meets the air.$(br2)The more you turn, the more thoroughly it burns."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Yield and Failure",
+      "text": "After about §45 minutes§r the pile slumps, stops smoking and turns grey. Right-click with an empty hand or a shovel to collect.$(br2)§3Good air and at least 2 turns§r: one concentrate per portion of ore.$(br2)§3Too few turns§r: 70% concentrate, the rest becomes grey-black §4Sintered Ore Clumps§r.$(br2)§3Capped, or rained on§r: everything sinters into clumps - air is the whole point."
+    }
+  ],
+  "sortnum": 10
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "2": "minecraft:block/oak_log",
+    "particle": "minecraft:block/oak_log"
+  },
+  "elements": [
+    { "from": [10, 3, 10], "to": [12, 15, 12], "faces": { "down": { "texture": "#2" }, "up": { "texture": "#2" }, "north": { "texture": "#2" }, "south": { "texture": "#2" }, "west": { "texture": "#2" }, "east": { "texture": "#2" } } }
+  ]
+}

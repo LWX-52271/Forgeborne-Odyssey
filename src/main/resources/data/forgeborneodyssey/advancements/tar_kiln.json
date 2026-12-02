@@ -1,0 +1,47 @@
+{
+  "parent": "forgeborneodyssey:light_fire",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:tar_kiln"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.tar_kiln.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.tar_kiln.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "line_kiln": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "item": {
+          "items": [
+            "forgeborneodyssey:raw_clay"
+          ]
+        },
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "forgeborneodyssey:tar_kiln"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "line_kiln"
+    ]
+  ]
+}

@@ -156,23 +156,23 @@ public class TarKilnBlock extends HorizontalDirectionalBlock implements EntityBl
 
         if (level.isClientSide) {
             boolean valid = false;
-            if (stage == 0 && isTop && held.is(ModItems.MIXED_CLAY.get())) valid = true;
+            if (stage == 0 && isTop && held.is(ModItems.RAW_CLAY.get())) valid = true;
             if (stage == 0 && isTop && isFirewood(held)) valid = true;
             if (mode == Mode.TAR && stage == 1 && isTop && held.is(Items.COBBLESTONE)) valid = true;
             if (mode == Mode.TAR && stage >= 2 && stage <= 5 && isTop && held.is(ModItems.BIRCH_BARK.get())) valid = true;
             if (mode == Mode.TAR && stage >= 3 && stage <= 6 && isTop && held.isEmpty() && !player.isShiftKeyDown()) valid = true;
             if (mode == Mode.TAR && stage >= 3 && stage <= 6 && isTop && held.is(ModItems.GRASS_FIBER.get())) valid = true;
-            if (mode == Mode.TAR && stage == 7 && isTop && (held.is(ModItems.MIXED_CLAY.get()) || held.is(Items.DIRT))) valid = true;
-            if (mode == Mode.TAR && stage == 11 && isTop && (held.isEmpty() || held.is(ModItems.FLINT_SHOVEL.get())) && !player.isShiftKeyDown()) valid = true;
+            if (mode == Mode.TAR && stage == 7 && isTop && (held.is(ModItems.RAW_CLAY.get()) || held.is(Items.DIRT))) valid = true;
+            if (mode == Mode.TAR && stage == 11 && isTop && (held.isEmpty() || held.is(ModItems.FLINT_SHOVEL.get()) || held.is(ModItems.POLISHED_STONE_SHOVEL.get())) && !player.isShiftKeyDown()) valid = true;
             if (mode == Mode.CHARCOAL && stage == 1 && isTop && isFirewood(held)) valid = true;
             if (mode == Mode.CHARCOAL && stage == 1 && isTop && held.isEmpty() && !player.isShiftKeyDown()) valid = true;
-            if (mode == Mode.CHARCOAL && stage == 1 && isTop && held.is(ModItems.MIXED_CLAY.get())) valid = true;
-            if (mode == Mode.CHARCOAL && stage == 4 && isTop && (held.isEmpty() || held.is(ModItems.FLINT_SHOVEL.get())) && !player.isShiftKeyDown()) valid = true;
+            if (mode == Mode.CHARCOAL && stage == 1 && isTop && held.is(ModItems.RAW_CLAY.get())) valid = true;
+            if (mode == Mode.CHARCOAL && stage == 4 && isTop && (held.isEmpty() || held.is(ModItems.FLINT_SHOVEL.get()) || held.is(ModItems.POLISHED_STONE_SHOVEL.get())) && !player.isShiftKeyDown()) valid = true;
             return valid ? InteractionResult.SUCCESS : InteractionResult.PASS;
         }
 
         // Stage 0: 湿黏土 → 焦油窑
-        if (stage == 0 && isTop && held.is(ModItems.MIXED_CLAY.get())) {
+        if (stage == 0 && isTop && held.is(ModItems.RAW_CLAY.get())) {
             held.shrink(1);
             level.setBlock(pos, state.setValue(MODE, Mode.TAR).setValue(STAGE, 1), 3);
             level.playSound(null, pos, SoundEvents.MUD_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
@@ -251,7 +251,7 @@ public class TarKilnBlock extends HorizontalDirectionalBlock implements EntityBl
         }
 
         // TAR: Stage 7 → 泥土密封
-        if (mode == Mode.TAR && stage == 7 && isTop && (held.is(ModItems.MIXED_CLAY.get()) || held.is(Items.DIRT))) {
+        if (mode == Mode.TAR && stage == 7 && isTop && (held.is(ModItems.RAW_CLAY.get()) || held.is(Items.DIRT))) {
             held.shrink(1);
             level.setBlock(pos, state.setValue(STAGE, 8), 3);
             level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 0.8F, 0.8F);
@@ -303,7 +303,7 @@ public class TarKilnBlock extends HorizontalDirectionalBlock implements EntityBl
         }
 
         // CHARCOAL: Stage 1 (已点燃) → 覆土密封
-        if (mode == Mode.CHARCOAL && stage == 1 && kiln.ignited && isTop && held.is(ModItems.MIXED_CLAY.get())) {
+        if (mode == Mode.CHARCOAL && stage == 1 && kiln.ignited && isTop && held.is(ModItems.RAW_CLAY.get())) {
             held.shrink(1);
             level.setBlock(pos, state.setValue(STAGE, 2), 3);
             level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 0.8F, 0.8F);
@@ -314,7 +314,7 @@ public class TarKilnBlock extends HorizontalDirectionalBlock implements EntityBl
         // CHARCOAL: Stage 1 装柴，点燃需用弓钻（FireDrillItem 处理）
 
         // CHARCOAL: Stage 4 → 取炭
-        if (mode == Mode.CHARCOAL && stage == 4 && isTop && (held.isEmpty() || held.is(ModItems.FLINT_SHOVEL.get())) && !player.isShiftKeyDown()) {
+        if (mode == Mode.CHARCOAL && stage == 4 && isTop && (held.isEmpty() || held.is(ModItems.FLINT_SHOVEL.get()) || held.is(ModItems.POLISHED_STONE_SHOVEL.get())) && !player.isShiftKeyDown()) {
             int woodCount = kiln.getWoodCount();
             for (int i = 0; i < 4; i++) {
                 kiln.getInventory().setStackInSlot(i, ItemStack.EMPTY);
@@ -334,14 +334,14 @@ public class TarKilnBlock extends HorizontalDirectionalBlock implements EntityBl
             level.setBlock(pos, state.setValue(MODE, Mode.TAR).setValue(STAGE, 0), 3);
             level.playSound(null, pos, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 0.8F, 1.0F);
             player.displayClientMessage(Component.translatable("message.forgeborneodyssey.charcoal_kiln.harvested"), true);
-            if (held.is(ModItems.FLINT_SHOVEL.get())) {
+            if (held.is(ModItems.FLINT_SHOVEL.get()) || held.is(ModItems.POLISHED_STONE_SHOVEL.get())) {
                 held.hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(hand));
             }
             return InteractionResult.SUCCESS;
         }
 
         // TAR: Stage 11 → 扒开取焦油
-        if (mode == Mode.TAR && stage == 11 && isTop && (held.isEmpty() || held.is(ModItems.FLINT_SHOVEL.get())) && !player.isShiftKeyDown()) {
+        if (mode == Mode.TAR && stage == 11 && isTop && (held.isEmpty() || held.is(ModItems.FLINT_SHOVEL.get()) || held.is(ModItems.POLISHED_STONE_SHOVEL.get())) && !player.isShiftKeyDown()) {
             int barkCount = 0;
             for (int i = 0; i < 4; i++) {
                 ItemStack bark = kiln.getInventory().getStackInSlot(i);
@@ -360,7 +360,7 @@ public class TarKilnBlock extends HorizontalDirectionalBlock implements EntityBl
             kiln.coolDownTicks = 0;
             level.destroyBlock(pos, false);
             player.displayClientMessage(Component.translatable("message.forgeborneodyssey.tar_kiln.harvested"), true);
-            if (held.is(ModItems.FLINT_SHOVEL.get())) {
+            if (held.is(ModItems.FLINT_SHOVEL.get()) || held.is(ModItems.POLISHED_STONE_SHOVEL.get())) {
                 held.hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(hand));
             }
             return InteractionResult.SUCCESS;

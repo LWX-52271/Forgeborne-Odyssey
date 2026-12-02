@@ -1,0 +1,18 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "molding",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:surface_cobblestone_block",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "item": "forgeborneodyssey:stone_chisel"
+  },
+  "result": {
+    "item": "forgeborneodyssey:quern_upper",
+    "count": 1
+  },
+  "ticks": 100
+}

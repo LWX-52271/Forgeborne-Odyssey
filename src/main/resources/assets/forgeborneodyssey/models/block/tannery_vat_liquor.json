@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "1": "minecraft:block/mud",
+    "particle": "minecraft:block/mud"
+  },
+  "elements": [
+    { "from": [2.02, 5.94, 2.02], "to": [13.98, 6, 13.98], "faces": { "north": { "texture": "#1" }, "south": { "texture": "#1" }, "east": { "texture": "#1" }, "west": { "texture": "#1" }, "up": { "texture": "#1" }, "down": { "texture": "#1" } } }
+  ]
+}

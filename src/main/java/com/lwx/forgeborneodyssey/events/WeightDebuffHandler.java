@@ -62,7 +62,9 @@ public class WeightDebuffHandler {
 
     private static void addEffectWithReduction(Player player, MobEffect effect,
             int baseAmplifier, int reduction) {
-        int finalAmplifier = Math.max(0, baseAmplifier - reduction);
+        int finalAmplifier = baseAmplifier - reduction;
+        // 力量足以把这一级完全抵掉时不该再施加（原先先 clamp 到 0 再判负，判断永远不成立，
+        // 高力量玩家即使该级减益被抵光也照吃 0 级效果）。
         if (finalAmplifier < 0) {
             return;
         }

@@ -106,13 +106,13 @@ public class KnappingRecipeCategory implements IRecipeCategory<KnappingRecipe> {
             int pct = outputs.get(i).getPercentage();
             String pctText = pct + "%";
             int tw = font.width(pctText);
-            guiGraphics.drawString(font, pctText, ox + 9 - tw / 2, oy + 20, 0xFF888888, false);
+            guiGraphics.drawString(font, pctText, ox + 9 - tw / 2, oy + 20, JeiDrawHelper.TEXT_MUTED, false);
         }
 
-        guiGraphics.drawString(font, recipe.getDescription(), 5, 2, 0xFFAAAAAA, false);
+        guiGraphics.drawString(font, recipe.getDescription(), 5, 2, JeiDrawHelper.TEXT_MUTED, false);
 
         String hitsText = recipe.getEstimatedHits() + " " +
                 Component.translatable("jei.forgeborneodyssey.knapping.hits").getString();
-        guiGraphics.drawString(font, hitsText, 5, 86, 0xFF888888, false);
+        guiGraphics.drawString(font, hitsText, 5, 86, JeiDrawHelper.TEXT_MUTED, false);
     }
 }

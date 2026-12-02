@@ -1,0 +1,22 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "sewing",
+  "ingredients": [
+    {
+      "count": 4,
+      "item": "forgeborneodyssey:tanned_leather"
+    },
+    {
+      "count": 1,
+      "item": "forgeborneodyssey:sinew_thread"
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:hide_helmet",
+    "count": 1
+  },
+  "ticks": 100,
+  "tool": {
+    "item": "forgeborneodyssey:bone_needle"
+  }
+}

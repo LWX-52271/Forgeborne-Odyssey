@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:bronze_blank"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.mold_casting.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.mold_casting.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "forgeborneodyssey:metal_bar",
+  "criteria": {
+    "get_blank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:bronze_blank"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_blank"
+    ]
+  ]
+}

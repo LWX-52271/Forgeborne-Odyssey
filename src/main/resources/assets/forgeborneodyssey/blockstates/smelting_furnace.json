@@ -1,0 +1,9 @@
+{
+	"multipart": [
+		{
+			"apply": {
+				"model": "forgeborneodyssey:block/smelting_furnace"
+			}
+		}
+	]
+}

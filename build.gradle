@@ -91,6 +91,10 @@ minecraft {
         client {
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             property 'forge.enabledGameTestNamespaces', mod_id
+            // 快速检验台用：-PquickPlay=<存档目录名> 让客户端直接进存档
+            if (project.hasProperty('quickPlay') && project.property('quickPlay').toString().trim() != '') {
+                args '--quickPlaySingleplayer', project.property('quickPlay').toString().trim()
+            }
         }
 
         server {
@@ -152,6 +156,12 @@ repositories {
         url = 'https://maven.blamejared.com'
     }
 
+    // GeckoLib Maven
+    maven {
+        name = 'GeckoLib3'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+    }
+
     // Jade Maven
     maven {
         name = 'CurseMaven'
@@ -178,6 +188,9 @@ dependencies {
 
     // Patchouli - 编译依赖 + 内嵌配置
     implementation fg.deobf("vazkii.patchouli:Patchouli:${patchouli_version}")
+
+    // GeckoLib - 编译依赖 + 内嵌配置
+    implementation fg.deobf("software.bernie.geckolib:geckolib-forge-1.20.1:${geckolib_version}")
 
     // Mixin annotation processor
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
@@ -242,12 +255,22 @@ configurations {
 
 dependencies {
     embedJars "vazkii.patchouli:Patchouli:${patchouli_version}"
+    embedJars "software.bernie.geckolib:geckolib-forge-1.20.1:${geckolib_version}"
 }
 
 tasks.register('copyEmbeddedJars', Copy) {
     from configurations.embedJars
     into "${buildDir}/resources/main/META-INF/jarjar"
-    rename { "Patchouli-${patchouli_version}.jar" }
+    // 落盘文件名必须与 META-INF/jarjar/metadata.json 里的 path 一致
+    rename { String name ->
+        if (name.startsWith('Patchouli')) {
+            return "Patchouli-${patchouli_version}.jar"
+        }
+        if (name.startsWith('geckolib')) {
+            return "geckolib-forge-1.20.1-${geckolib_version}.jar"
+        }
+        return name
+    }
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -255,6 +278,12 @@ tasks.named('processResources', ProcessResources).configure {
 }
 
 tasks.named('jar', Jar).configure {
+    dependsOn 'copyEmbeddedJars'
+}
+
+// copyEmbeddedJars 写到 build/resources/main 下，而测试编译的 classpath 包含这个目录：
+// 不声明依赖时 Gradle 会报 implicit-dependency 并让 `build` 直接失败（compileTestJava FAILED）
+tasks.named('compileTestJava', JavaCompile).configure {
     dependsOn 'copyEmbeddedJars'
 }
 

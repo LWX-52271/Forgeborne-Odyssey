@@ -1,0 +1,39 @@
+{
+  "parent": "forgeborneodyssey:stone_age",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:shaft_frame"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.tunnel.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.tunnel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_support": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:shaft_frame",
+              "forgeborneodyssey:tunnel_support"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_support"
+    ]
+  ]
+}

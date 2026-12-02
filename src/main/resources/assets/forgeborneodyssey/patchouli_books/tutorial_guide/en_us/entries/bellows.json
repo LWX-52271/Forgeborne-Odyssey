@@ -1,0 +1,43 @@
+{
+  "category": "forgeborneodyssey:processing",
+  "name": "Bellows Bag",
+  "icon": "forgeborneodyssey:bellows_bag",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Hide, Lime, Fat, Sinew",
+      "text": "A bellows is not one craft - it is six steps on three different rigs.$(br2)$(li)§3Skin it§r - peel the hide off whole, belly unbroken$(br)$(li)§3Scrape and lime§r - clear the flesh and fat, then let lime water loosen the hair$(br)$(li)§3Fat it§r - work animal fat in until the leather bends$(br)$(li)§3Sew it§r - a flap valve at the intake, then the bag itself$(br)$(li)§3Tube it§r - a ceramic blowpipe lashed in$(br)$(li)§3Test it§r - the first press is a leak test, not a blast$(br2)Every one of those steps happens at a block you can walk up to."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Step 1: Scrape the Hide",
+      "text": "Place a §4Hide Frame§r and right-click it holding §4Rawhide§r - it stretches tight, corners lashed.$(br2)Then take the §4Scraper§r and right-click §3twice§r: the first pass takes flesh, the second clears the fat.$(br2)An empty-hand right-click lifts the §4Scraped Hide§r.$(br2)§8A dried hide goes on the frame the same way when you have fat to rub in."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Step 2: Soak in Lime Water",
+      "text": "Craft a §4Lime Pit§r and pour in water - a bucket, or a full §4Clay Water Jug§r / §4Waterskin§r (1000 mB).$(br2)Add §4Quicklime§r and the water slakes milky.$(br2)Right-click with the §4Scraped Hide§r to sink it. It soaks §31200 ticks (about 60 s)§r, bubbles rising the whole time.$(br2)Fish out the §4Limed Hide§r empty-handed - §3the liquor stays in the pit§r for the next hide.$(br2)Then dry it on the §4Drying Rack§r: limed hide dries in a fraction of the time rawhide takes."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Step 3: Fat It Soft",
+      "text": "Right-click the §4Hide Frame§r with the §4Dried Hide§r.$(br2)Then right-click §3three times§r with §4Animal Fat§r - one fat is used up on the first rubbing, the rest just work it in.$(br2)On the third pass the hide softens into §4Oil-Softened Leather§r.$(br2)Still stiff? The frame tells you how many rubs are left. §8§rOnly a hide that went through the lime pit and the drying rack will take the fat - one sun-dried straight off the rack gets turned away."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Step 4: Sew It",
+      "text": "The soft leather stays on the frame for the sewing.$(br2)$(li)§3Valve first§r - right-click with a §4Hide Valve Flap§r (cut from tanned leather with a flint knife). It covers the intake: it lifts on the draw and seals on the press.$(br)$(li)§3Then the bag§r - right-click with a §4Bone Needle§r while holding §4Sinew Thread§r. §3Four stitches§r, one thread each. Sinew thread is scraped off bone with a flint knife.$(br2)After the fourth stitch the bag closes. Then work §4Birch Tar§8 along the stitching - the seams must not leak before you take it down. An empty hand takes it down as a §4Bellows Bag§r.$(br2)§8Pulling it off mid-sew returns the soft leather and the half-sewn work."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Step 5: Tube It",
+      "text": "A bare bag does not reach the fire. Combine it with §4Fiber Rope§r and a §4Ceramic Blowpipe§r to get the §4Tubed Bellows Bag§r.$(br2)The rope wraps the joint, the fired clay tube takes the heat."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Step 6: First Press Is a Test",
+      "text": "Right-click the §4Bellows Bag§r onto the §4Xia Furnace§r's blow-hole.$(br2)§3The very first press is a leak test§r - air puffs out around the seams, the bag does not drive the fire yet. Once that first press proves the seams hold, the bellows is truly fitted.$(br2)From then on every press throws a gust into the coals: heat climbs faster and the furnace holds its top temperature.$(br2)§8Press with the furnace cold and you only stir up ash."
+    }
+  ],
+  "sortnum": 8
+}

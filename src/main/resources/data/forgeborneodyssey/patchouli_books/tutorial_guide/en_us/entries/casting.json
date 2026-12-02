@@ -1,0 +1,48 @@
+{
+  "category": "forgeborneodyssey:smelting",
+  "name": "Casting Bronze",
+  "icon": "forgeborneodyssey:mold_master",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "An Ingot Is Not a Tool",
+      "text": "What comes out of the furnace is an ingot. Heavy, blunt, useless in the hand.$(br2)Bronze becomes a tool only while it is still molten, poured into a cavity to take its shape. That step is §4casting§r.$(br2)The cavity is cut into a §6master mold§r: whatever shape the master carries is the shape you pour."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Loam and Two Hands",
+      "text": "Hold §6mold loam§r (raw clay tempered with fine sand and plant ash; crush sand heaps on a quern for fine sand, or wash loess for silt) in your main hand with the off hand empty, then right-click to start kneading.$(br2)Pick a form from the panel - bronze master molds on the left, pottery greenware on the right - and the loam is spent by size:$(br2)$(li)§6Flint Arrowhead§r - 2 loam$(br)$(li)§6Bronze Awl§r - 3 loam$(br)$(li)§6Bronze Chisel§r - 4 loam$(br)$(li)§6Bronze Knife§r - 5 loam$(br)$(li)§6Bronze Axe§r - 8 loam$(br2)§8The bigger the piece, the more clay is cut away. One master survives one pour, so you will knead another.$(br2)§8A freshly kneaded mold is wet. Soft clay bursts in the heat, so dry it on a drying rack and then fire it in a shaft updraft kiln - only a fired clay mold can sit on the furnace."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Pulling the Outer Mold",
+      "text": "The model is only the parent - the bronze goes into the §4outer mold§r pulled off it.$(br2)$(li)Hold a §6wet mud sheet§r in the off hand and right-click the fired model: the clay wraps it into a §6wrapped model§r$(br)$(li)Dry it on a rack until §6leather-hard§r - bone dry and it will not cut$(br)$(li)Main hand §6knife§r (flint or bronze), right-click: cut along the seam into two §6mold blanks§r, and the model comes back$(br)$(li)Off hand §6chisel§r, right-click to cut the §6locking seams§r on both halves$(br)$(li)Dry them fully, then fire in a shaft updraft kiln into §6fired molds§r$(br2)§8Cut the seams while leather-hard: a bone-dry half chips."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The Core Is Scraped from the Model",
+      "text": "An axe has a socket, so it needs a §6clay core§r to hold the hollow - otherwise the bronze fills the socket and no haft will ever fit.$(br2)The core is not a separate lump: take the §6axe model§r that came back after pulling the outer mold, hold a §6scraper§r in the off hand (a hide scraper, stone chisel or bronze chisel all work) and right-click.$(br2)§8The layer you scrape off is the wall thickness.§r The model is ruined by it - irreversible, so pull your molds first.$(br2)$(c)Solid pieces have no core:§r a chisel, knife, arrowhead or awl has no hollow, and scraping only wastes a model."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Assembling and Pouring",
+      "text": "These pieces are small: one set is $(li)§6two outer molds§r plus $(li)§6one clay core§r (cores only for axes).$(br2)Assembly happens in a crafting table: the two halves of the same set, a lump of $(li)§6daub§r (clay with grass), and a lashing of $(li)§6grass fibre§r (or §6fibre rope§r) make one $(li)§6joined mold§r.$(br2)The daub and the lashing are what hold the seam shut - no daub, it leaks; no lashing, it bursts.$(br2)Socketed pieces (axes) must put the clay core in the same craft: the core is wider than the seam, so once the two halves close there is no way left to slide it in.$(br2)§8Look the craft up in JEI under \"Joining Molds\"; to see what the model, halves and core look like for each of the five forms, check \"Models & Molds\".$(br2)$(4)The mold has to be baked hot first.§r A cold mold skins the bronze over before it fills the cavity - a cold shut.$(br2)$(li)Fire it a round in the §6shaft updraft kiln§r: it comes out at §6400 C$(br)$(li)Or rest it on a lit §6fire pit§r: that gets it to §6400 C$(br2)It is hot when you take it out, and the tooltip shows how warm it still is. Leave it lying around and it cools; once cold it has to go back in.$(br2)Hang it on the furnace mouth, pour with §6wooden tongs§r, wait §630 seconds§r, then break it open for a §6blank§r: pour pure copper and it is a copper blank, and it is only bronze once tin went in.$(br2)§4An outer mold breaks after a single pour§r: both halves and the core are spent. The clay model is not consumed and can be re-used to pull more molds."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "When the Pour Fails",
+      "text": "$(li)§cNot bronze in the crucible§r: only bronze ingots cast, whatever their ratio; crude copper will not$(br)$(li)§cPouring into a clay model§r: models are patterns; hang fired molds$(br)$(li)§cOnly one half hung§r: a mold is two halves, no cavity without both$(br)$(li)§cBoth halves the same number§r: same side against same side$(br)$(li)§cSeams never cut§r: the halves will not lock and the bronze runs$(br)$(li)§cMold too cold§r: under 250 C, a cold shut (if the back of your hand only feels warm, it is not enough)$(br)$(li)§cBronze too cool§r: below the holding line, half the time you get only §6bronze scrap§r$(br)$(li)§cToo much tin§r: hard but brittle, and the tool it casts will not last$(br)$(li)§cAxe without a core§r: the socket fills solid$(br2)Scrap goes back into the furnace."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Eight Blows",
+      "text": "The blank comes out already knowing what it is. Lay it on the stone anvil and work it with a hammer: §6eight blows§r and the piece is finished. §8An axe head is bigger - ten.$(br2)§8Its tooltip names the form. Forging only trues it up; it cannot change what was cast."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The Five Bronze Tools",
+      "text": "Bronze is no harder than stone; it wins by taking a thin edge that holds:$(br2)$(li)§6Bronze Chisel§r - cuts grooves, lifts stone cores, notches metal sheet$(br)$(li)§6Bronze Knife§r - hides and meat$(br)$(li)§6Bronze Arrowhead§r - goes on a shaft$(br)$(li)§6Bronze Awl§r - drills holes$(br)$(li)§6Bronze Axe§r - hafted, splits wood, and serves as a weapon$(br2)§8Roughly 280 uses, mining level of stone - a bridge between stone and iron."
+    }
+  ]
+}

@@ -114,3 +114,108 @@ python gen_geo_textures_v4.py all       # 28 张到 _geo_preview/v3_*.png
 ```
 
 切换交付分辨率只改 `OUT`（16 或 32）；若改 32 需同步 `verify_geo_assets.py` 期望尺寸与文档。
+
+## 照片贴图（2026-11-08，v4 试作）
+
+程序化贴图（v3）的"糊"来自噪声本身没有矿物结构。新路线：**真实照片 → 16 px 贴图**，
+脚本 `tools/dev/gen_rock_tex_from_photo.py`，源照片放 `tools/dev/rock_src/<rock>/source.jpg`。
+
+处理链：压平光照（除以 σ≈0.4×crop 的自身模糊）→ 去线性梯度 → 亮度统计量拉到目标
+（mean/std）→ **面积平均（BOX）** 降到 16 px → gamma/S 曲线 → 可选减色 → 统计量回拉。
+
+关键点：
+
+- **用 BOX 而不是 LANCZOS**：面积平均保住的是真实平均色，颗粒对比度靠后面的
+  `--gamma/--contrast` 和统计量回拉补回来；LANCZOS 会在 16 px 上振铃出假边。
+- **接缝用"挑窗口"而不是"羽化"**：`--seek` 在整张照片上滑窗，找左右/上下边缘最接得上的
+  窗口（先粗搜 40 px，再在候选附近细搜 8 px）。羽化会把颗粒糊掉，实测把内部相邻差从
+  0.107 压到 0.052，等于把细节删了一半。搜索同时用 `min_detail` 筛掉"死面窗口"
+  （细节太少的面接缝当然好，但做出来是块糊）。
+- `--crop` 决定颗粒尺度：`crop/16` = 一个 texel 覆盖的照片像素数。花岗岩类 240 附近
+  最合适（≈15 px/texel，正好一两个矿物颗粒）。
+
+首张试作：`granodiorite`，源 `rock_src/granite/source.jpg`（2940×1960），
+`--crop 240 --seek` 选中窗口 (2440, 328)，成品 mean=0.596 / std=0.146
+（旧程序化版 0.601 / 0.148，亮度统计量对齐）。
+预览：`_geo_preview/photo_trial/granodiorite_{preview,wall,cands}.png`，
+旧图备份 `_geo_preview/photo_trial/old_granodiorite.png`。
+
+## 原版风格化（2026-11-08，v5 试作）
+
+v4 照片版"颗粒是照片的、皮肤不是原版的"：全彩 200+ 色、1 px 高频噪声，
+和原版那种**小调色板 + 2–3 px 同色团**不是一回事（原版 stone 4 色、diorite 6 色、
+granite 10 色，均无抖动无渐变，靠色块而不是明暗过渡表达结构）。
+
+因此照片链最后加了一步"调色板化"：
+
+1. `blur_tex(a, 0.5–0.7)`：在 16 px 上先高斯模糊，把 1 px 噪声并成团；
+2. `rank01(a, gamma)`：按亮度分位数重排，压掉照片残留的大尺度明暗块（比直接减低频温和，
+   不会把对比度打爆）；
+3. `palette_auto(a, n, sat, lo, hi)`：**用照片自身的 HSV 色相**生成 n 级色棒
+   （lo/hi 是相对平均亮度的最暗/最亮倍率，色棒之间等距），再 `apply_palette` 逐像素最近邻
+   落入色棒 → 输出只有 n 个颜色；
+4. `despeckle`：去掉孤立的单像素（原版几乎没有 1 px 孤立色）。
+
+**量化后不能再走 `feat_normalize`**，否则调色板会被线性映射洗回连续色。
+
+`granodiorite` 最终参数（已安装）：
+
+```bash
+python tools/dev/gen_rock_tex_from_photo.py \
+  --src tools/dev/rock_src/granite/source.jpg \
+  --crop 240 --crop-px 1640,920 \
+  --mean 0.72 --std 0.13 --sat 0.6 --tint 1,0.99,0.97 \
+  --palette auto --pal-n 8 --pal-lo 0.62 --pal-hi 1.28 \
+  --blur 0 --rank-gamma 0.95 --speckle 0 --sharp 1.0 --sharp-amt 1.6 \
+  --out _geo_preview/photo_trial/granodiorite_v7.png
+```
+
+成品 mean=0.729 / std=0.140 / 8 色（原版 diorite 0.740/0.136/6，granite 0.451/0.135/10）。
+选窗时除了接缝，还按"4×4 块均值的标准差"挑**结构最均匀**的窗口——原版贴图是均匀噪声，
+窗口里出现大块黑色矿物团，平铺后就会看出同一个图形的重复。
+对照：`_geo_preview/photo_trial/final_v7_{vs_vanilla,real_size}.png`，
+`_geo_preview/photo_trial/granodiorite_v7.png`。
+
+### 为什么"小调色板"之后还要锐化（v7）
+
+v5（blur 0.55 + 8 色）色数对了，但用户第一眼仍是"比原版模糊"。量化三个指标才定位到原因
+（都在 16×16 上算，亮度归一化后）：
+
+| 指标 | 含义 | v5 | v7 | 原版 diorite |
+| --- | --- | --- | --- | --- |
+| `lp` | 4×4 块均值的标准差 = 低频（大团块）能量 | 0.056 | **0.034** | 0.035 |
+| `adj` | 相邻像素亮度差均值 = 高频（逐像素跳变） | 0.091 | **0.135** | 0.137 |
+| `corr` | 相邻像素相关 = 空间相关长度 | +0.68 | **+0.39** | +0.28 |
+
+原版石类贴图几乎是**不相关的白噪声**（corr 0.03–0.6，diorite 只有 0.28），而照片降采样出来
+的是一片片相连的矿物团（corr 0.68）——低频多、高频少，眼睛就读成"糊"。
+所以正确做法不是模糊，而是**反着来**：`unsharp(a, radius=1.0, amount=1.6)`，只拉 1–2 px
+尺度的高频，把矿物团打散成颗粒，同时 `--blur 0`、`--speckle 0` 不要再去孤立像素。
+锐化落在量化之前（对连续图做），量化之后不能再动，否则又把调色板洗开。
+
+`--pal-hi/--pal-lo` 收窄到 0.62–1.28 也很重要：色棒跨度太大时，暗部会连成大片，
+读起来像阴影而不是颗粒。
+
+
+## 全部 28 种：批量重做（2026-11-08，photo_v2）
+
+在 v7 的 granodiorite 定稿之后，其余岩性按同一套流程批量重做：
+
+```bash
+python tools/dev/fetch_rock_sources.py fetch all --limit 8      # 百度图片抓候选到 rock_src/<rock>/candidates/
+# 人工从每个 rock_src/<rock>/candidates/sheet.png 里挑一张，拷成 rock_src/<rock>/source.jpg
+python tools/dev/build_geo_photo_textures.py all --install      # 生成 + 覆盖 assets
+```
+
+- 每种岩性的参数表在 `tools/dev/build_geo_photo_textures.py` 的 `P` 里（crop / pal_n / mean / std / sat / tint / sharp / amt），
+  `mean` 参考改造前的明度，保证 28 种之间的明暗关系不变（白垩最亮、辉长/橄榄岩最暗）。
+- **自动收敛**：生成后按 `BAND`（原版石类的 lp / adj / corr 区间）自检，超区间就自动
+  加大锐化、加色阶、缩小取样窗重试，最多 4 次，保留最接近区间的那张。
+- **色相不跟照片走**：照片打光很容易带偏色（碎屑岩发绿、辉长发蓝），所以调色板的色相/饱和度
+  直接取自改造前那版贴图（`_geo_preview/photo_v2/old/<rock>.png`），照片只贡献明暗结构。
+- 明暗跨度按这张图自己的亮度 4%/96% 分位数定，固定 0.62–1.28 在低对比岩性（白垩、大理岩）上会塌成一块灰。
+- **注意**：`--install` 不带岩性名会重跑全部 28 种（约 20–40 分钟）；只想换某几张就写名字。
+- 产物：`_geo_preview/photo_v2/<rock>.png`；改造前的原图备份在 `_geo_preview/photo_v2/old/`。
+
+少数结构极平的岩性（片岩、千枚岩）在原版区间边缘：`lp` 略高或 `adj` 略低，
+它们本身就没有颗粒，靠调色板分档已经接近上限；要更"原版"只能换更粗糙的源图。

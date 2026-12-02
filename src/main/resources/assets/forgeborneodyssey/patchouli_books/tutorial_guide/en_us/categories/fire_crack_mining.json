@@ -1,6 +1,6 @@
 {
-  "name": "Fire Crack Mining",
-  "description": "Use thermal stress from fire and water to extract ores",
+  "name": "Mining",
+  "description": "Heat the rock, quench it, and break the ore out of the seam.",
   "icon": "forgeborneodyssey:fire_pit_block",
-  "sortnum": 2
+  "sortnum": 4
 }

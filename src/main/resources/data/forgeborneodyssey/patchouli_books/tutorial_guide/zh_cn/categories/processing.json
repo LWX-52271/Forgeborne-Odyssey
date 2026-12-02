@@ -1,6 +1,6 @@
 {
-  "name": "加工处理",
-  "description": "研磨、粉碎与材料加工",
+  "name": "加工与研磨",
+  "description": "石磨盘和其它生活加工。",
   "icon": "forgeborneodyssey:quern",
-  "sortnum": 4
+  "sortnum": 2
 }

@@ -1,0 +1,14 @@
+{
+  "type": "forgeborneodyssey:forging",
+  "input": {
+    "item": "forgeborneodyssey:natural_copper_block"
+  },
+  "results": [
+    {
+      "item": {
+        "item": "forgeborneodyssey:copper_billet"
+      },
+      "progressRequired": 40
+    }
+  ]
+}

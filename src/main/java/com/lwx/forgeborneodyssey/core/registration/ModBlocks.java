@@ -9,10 +9,15 @@ import com.lwx.forgeborneodyssey.blocks.naturalmetals.NaturalCopperBlock;
 import com.lwx.forgeborneodyssey.blocks.naturalmetals.NaturalGoldBlock;
 import com.lwx.forgeborneodyssey.blocks.naturalmetals.NaturalSilverBlock;
 
+import com.lwx.forgeborneodyssey.blocks.HideFrameBlock;
+import com.lwx.forgeborneodyssey.blocks.HideFrameBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.LimePitBlock;
+import com.lwx.forgeborneodyssey.blocks.LimePitBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.ShaftFrameBlock;
 import com.lwx.forgeborneodyssey.blocks.TunnelSupportBlock;
 import com.lwx.forgeborneodyssey.blocks.BoulderBlock;
 import com.lwx.forgeborneodyssey.blocks.RegolithBlock;
+import com.lwx.forgeborneodyssey.blocks.LoessBlock;
 import com.lwx.forgeborneodyssey.blocks.ShatteredBedrockBlock;
 import com.lwx.forgeborneodyssey.blocks.SoilBlock;
 import com.lwx.forgeborneodyssey.blocks.SoilType;
@@ -24,7 +29,18 @@ import com.lwx.forgeborneodyssey.blocks.KilnLidBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.GrateBlock;
 import com.lwx.forgeborneodyssey.blocks.PitKilnBlock;
 import com.lwx.forgeborneodyssey.blocks.PitKilnBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.PitFurnaceBlock;
+import com.lwx.forgeborneodyssey.blocks.PitFurnaceBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.KilnAshPileBlock;
+import com.lwx.forgeborneodyssey.blocks.RoastingPileBlock;
+import com.lwx.forgeborneodyssey.blocks.RoastingPileBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.SmeltingFurnaceBlock;
+import com.lwx.forgeborneodyssey.blocks.SmeltingFurnaceBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.XiaFurnaceBlock;
+import com.lwx.forgeborneodyssey.blocks.XiaFurnaceBellowsBlock;
+import com.lwx.forgeborneodyssey.blocks.XiaFurnaceBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.XiaFurnacePartBlock;
+import com.lwx.forgeborneodyssey.blocks.XiaFurnacePotBlock;
 import com.lwx.forgeborneodyssey.blocks.TarKilnBlock;
 import com.lwx.forgeborneodyssey.blocks.TarKilnBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.CharcoalRingBlock;
@@ -35,64 +51,50 @@ import com.lwx.forgeborneodyssey.blocks.IndicatorFlowerBlock;
 import com.lwx.forgeborneodyssey.blocks.DryingRackBlock;
 import com.lwx.forgeborneodyssey.blocks.DryingRackBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.FirePitBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.CarpentryStumpBlock;
+import com.lwx.forgeborneodyssey.blocks.CarpentryStumpBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.PotteryWheelBlock;
+import com.lwx.forgeborneodyssey.blocks.PotteryWheelBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.LoomBlock;
+import com.lwx.forgeborneodyssey.blocks.LoomBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.TanneryVatBlock;
+import com.lwx.forgeborneodyssey.blocks.TanneryVatBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.StoneMortarBlock;
+import com.lwx.forgeborneodyssey.blocks.StoneMortarBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.QuernBlock;
 import com.lwx.forgeborneodyssey.blocks.QuernBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.GrindstoneBlock;
+import com.lwx.forgeborneodyssey.blocks.GrindstoneBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.StoragePotBlock;
 import com.lwx.forgeborneodyssey.blocks.StoragePotBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.GrassBasketBlock;
+import com.lwx.forgeborneodyssey.blocks.GrassBasketBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.StrawMatBlock;
+import com.lwx.forgeborneodyssey.blocks.CastMoldBlock;
+import com.lwx.forgeborneodyssey.blocks.CastMoldBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.IngotMoldBlock;
+import com.lwx.forgeborneodyssey.blocks.IngotMoldBlockEntity;
 
 import com.lwx.forgeborneodyssey.blocks.StressBlock;
 import com.lwx.forgeborneodyssey.blocks.StressBlockEntity;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.ConglomerateStairsBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.SiltstoneStairsBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.MudstoneStairsBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.DolomiteStairsBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.SlateStairsBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.ChloriteRockStairsBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.GabbroStairsBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.LimeConcreteStairsBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.LimeMortarCobblestoneStairsBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.LimeMortarStoneBricksStairsBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.LimestoneStairsBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.MarbleStairsBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.QuartzVeinStairsBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.QuartziteStairsBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.SandstoneStairsBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.SericitizedRockStairsBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.stairs.ShaleStairsBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.ConglomerateSlabBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.SiltstoneSlabBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.MudstoneSlabBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.DolomiteSlabBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.SlateSlabBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.ChloriteRockSlabBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.GabbroSlabBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.LimeConcreteSlabBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.LimeMortarCobblestoneSlabBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.LimeMortarStoneBricksSlabBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.LimestoneSlabBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.MarbleSlabBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.QuartzVeinSlabBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.QuartziteSlabBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.SandstoneSlabBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.SericitizedRockSlabBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.slabs.ShaleSlabBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.ConglomerateWallBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.SiltstoneWallBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.MudstoneWallBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.DolomiteWallBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.SlateWallBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.ChloriteRockWallBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.GabbroWallBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.LimeConcreteWallBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.LimeMortarCobblestoneWallBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.LimeMortarStoneBricksWallBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.LimestoneWallBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.MarbleWallBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.QuartzVeinWallBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.QuartziteWallBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.SandstoneWallBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.SericitizedRockWallBlock;
-import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.ShaleWallBlock;
 import com.lwx.forgeborneodyssey.core.ForgeborneOdyssey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -142,13 +144,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> CHALCOPYRITE_ORE = ore("chalcopyrite_ore", MapColor.STONE);
 
     // 岩石方块
-    public static final RegistryObject<Block> SHALE_BLOCK = rock("shale_block", MapColor.STONE, 2.0f);
-    public static final RegistryObject<Block> SANDSTONE_BLOCK = rock("sandstone_block", MapColor.SAND, 1.0f);
-    public static final RegistryObject<Block> LIMESTONE_BLOCK = rock("limestone_block", MapColor.TERRACOTTA_WHITE, 2.5f);
     public static final RegistryObject<Block> POLISHED_LIMESTONE_BLOCK = rock("polished_limestone_block", MapColor.TERRACOTTA_WHITE, 2.5f);
-    public static final RegistryObject<Block> MARBLE_BLOCK = rock("marble_block", MapColor.TERRACOTTA_WHITE, 2.5f);
-    public static final RegistryObject<Block> QUARTZITE_BLOCK = rock("quartzite_block", MapColor.QUARTZ, 3.0f);
-    public static final RegistryObject<Block> GABBRO_BLOCK = rock("gabbro_block", MapColor.COLOR_BLACK, 3.0f);
     public static final RegistryObject<Block> QUARTZ_VEIN_BLOCK = rock("quartz_vein_block", MapColor.QUARTZ, 2.5f);
     // Phase 7 沉积矿产
     public static final RegistryObject<Block> COAL_SEAM = rock("coal_seam", MapColor.COLOR_BLACK, 2.0f);
@@ -157,13 +153,6 @@ public class ModBlocks {
     public static final RegistryObject<Block> OIL_SHALE_BLOCK = rock("oil_shale_block", MapColor.DEEPSLATE, 2.2f);
     public static final RegistryObject<Block> SERICITIZED_ROCK_BLOCK = rock("sericitized_rock_block", MapColor.TERRACOTTA_LIGHT_GRAY, 2.0f);
     public static final RegistryObject<Block> CHLORITE_ROCK_BLOCK = rock("chlorite_rock_block", MapColor.COLOR_GREEN, 2.0f);
-
-    // 地表带新岩石
-    public static final RegistryObject<Block> CONGLOMERATE_BLOCK = rock("conglomerate_block", MapColor.TERRACOTTA_BROWN, 2.5f);
-    public static final RegistryObject<Block> SILTSTONE_BLOCK = rock("siltstone_block", MapColor.TERRACOTTA_LIGHT_GRAY, 1.5f);
-    public static final RegistryObject<Block> MUDSTONE_BLOCK = rock("mudstone_block", MapColor.TERRACOTTA_GRAY, 1.5f);
-    public static final RegistryObject<Block> DOLOMITE_BLOCK = rock("dolomite_block", MapColor.TERRACOTTA_LIGHT_BLUE, 3.0f);
-    public static final RegistryObject<Block> SLATE_BLOCK = rock("slate_block", MapColor.COLOR_GRAY, 3.0f);
 
     // 地表圆石方块
     public static final RegistryObject<Block> SURFACE_COBBLESTONE_BLOCK = BLOCKS.register("surface_cobblestone_block", SurfaceCobblestoneBlock::new);
@@ -183,6 +172,9 @@ public class ModBlocks {
 
     // 风化壳 - 土壤与新鲜基岩之间的残积层
     public static final RegistryObject<Block> REGOLITH = BLOCKS.register("regolith", RegolithBlock::new);
+
+    // 黄土 - 风积粉砂：能立成崖（不吃重力），一泡水就湿陷成泥
+    public static final RegistryObject<Block> LOESS = BLOCKS.register("loess", LoessBlock::new);
 
     // 碎裂基岩 - 风化壳与新鲜基岩之间的过渡带
     public static final RegistryObject<Block> SHATTERED_BEDROCK = BLOCKS.register("shattered_bedrock", ShatteredBedrockBlock::new);
@@ -248,53 +240,23 @@ public class ModBlocks {
             COARSE_SANDSTONE_ANVIL.get(), BASALT_ANVIL.get()).build(null));
     
     // 岩石楼梯/半砖/墙方块
-    public static final RegistryObject<Block> SHALE_STAIRS = stair("shale", ShaleStairsBlock::new);
-    public static final RegistryObject<Block> SANDSTONE_STAIRS = stair("sandstone", SandstoneStairsBlock::new);
-    public static final RegistryObject<Block> LIMESTONE_STAIRS = stair("limestone", LimestoneStairsBlock::new);
-    public static final RegistryObject<Block> MARBLE_STAIRS = stair("marble", MarbleStairsBlock::new);
-    public static final RegistryObject<Block> QUARTZITE_STAIRS = stair("quartzite", QuartziteStairsBlock::new);
-    public static final RegistryObject<Block> GABBRO_STAIRS = stair("gabbro", GabbroStairsBlock::new);
     public static final RegistryObject<Block> QUARTZ_VEIN_STAIRS = stair("quartz_vein", QuartzVeinStairsBlock::new);
     public static final RegistryObject<Block> SERICITIZED_ROCK_STAIRS = stair("sericitized_rock", SericitizedRockStairsBlock::new);
     public static final RegistryObject<Block> CHLORITE_ROCK_STAIRS = stair("chlorite_rock", ChloriteRockStairsBlock::new);
-    public static final RegistryObject<Block> CONGLOMERATE_STAIRS = stair("conglomerate", ConglomerateStairsBlock::new);
-    public static final RegistryObject<Block> SILTSTONE_STAIRS = stair("siltstone", SiltstoneStairsBlock::new);
-    public static final RegistryObject<Block> MUDSTONE_STAIRS = stair("mudstone", MudstoneStairsBlock::new);
-    public static final RegistryObject<Block> DOLOMITE_STAIRS = stair("dolomite", DolomiteStairsBlock::new);
-    public static final RegistryObject<Block> SLATE_STAIRS = stair("slate", SlateStairsBlock::new);
 
-    public static final RegistryObject<Block> SHALE_SLAB = slab("shale", ShaleSlabBlock::new);
-    public static final RegistryObject<Block> SANDSTONE_SLAB = slab("sandstone", SandstoneSlabBlock::new);
-    public static final RegistryObject<Block> LIMESTONE_SLAB = slab("limestone", LimestoneSlabBlock::new);
-    public static final RegistryObject<Block> MARBLE_SLAB = slab("marble", MarbleSlabBlock::new);
-    public static final RegistryObject<Block> QUARTZITE_SLAB = slab("quartzite", QuartziteSlabBlock::new);
-    public static final RegistryObject<Block> GABBRO_SLAB = slab("gabbro", GabbroSlabBlock::new);
     public static final RegistryObject<Block> QUARTZ_VEIN_SLAB = slab("quartz_vein", QuartzVeinSlabBlock::new);
     public static final RegistryObject<Block> SERICITIZED_ROCK_SLAB = slab("sericitized_rock", SericitizedRockSlabBlock::new);
     public static final RegistryObject<Block> CHLORITE_ROCK_SLAB = slab("chlorite_rock", ChloriteRockSlabBlock::new);
-    public static final RegistryObject<Block> CONGLOMERATE_SLAB = slab("conglomerate", ConglomerateSlabBlock::new);
-    public static final RegistryObject<Block> SILTSTONE_SLAB = slab("siltstone", SiltstoneSlabBlock::new);
-    public static final RegistryObject<Block> MUDSTONE_SLAB = slab("mudstone", MudstoneSlabBlock::new);
-    public static final RegistryObject<Block> DOLOMITE_SLAB = slab("dolomite", DolomiteSlabBlock::new);
-    public static final RegistryObject<Block> SLATE_SLAB = slab("slate", SlateSlabBlock::new);
 
-    public static final RegistryObject<Block> SHALE_WALL = wall("shale", ShaleWallBlock::new);
-    public static final RegistryObject<Block> SANDSTONE_WALL = wall("sandstone", SandstoneWallBlock::new);
-    public static final RegistryObject<Block> LIMESTONE_WALL = wall("limestone", LimestoneWallBlock::new);
-    public static final RegistryObject<Block> MARBLE_WALL = wall("marble", MarbleWallBlock::new);
-    public static final RegistryObject<Block> QUARTZITE_WALL = wall("quartzite", QuartziteWallBlock::new);
-    public static final RegistryObject<Block> GABBRO_WALL = wall("gabbro", GabbroWallBlock::new);
     public static final RegistryObject<Block> QUARTZ_VEIN_WALL = wall("quartz_vein", QuartzVeinWallBlock::new);
     public static final RegistryObject<Block> SERICITIZED_ROCK_WALL = wall("sericitized_rock", SericitizedRockWallBlock::new);
     public static final RegistryObject<Block> CHLORITE_ROCK_WALL = wall("chlorite_rock", ChloriteRockWallBlock::new);
-    public static final RegistryObject<Block> CONGLOMERATE_WALL = wall("conglomerate", ConglomerateWallBlock::new);
-    public static final RegistryObject<Block> SILTSTONE_WALL = wall("siltstone", SiltstoneWallBlock::new);
-    public static final RegistryObject<Block> MUDSTONE_WALL = wall("mudstone", MudstoneWallBlock::new);
-    public static final RegistryObject<Block> DOLOMITE_WALL = wall("dolomite", DolomiteWallBlock::new);
-    public static final RegistryObject<Block> SLATE_WALL = wall("slate", SlateWallBlock::new);
     
     // 火塘方块
     public static final RegistryObject<Block> FIRE_PIT_BLOCK = BLOCKS.register("fire_pit_block", FirePitBlock::new);
+
+    // 坩埚地炉（M0）：地面上挖个浅坑，坑底坐灰陶坩埚，人拿吹管把火吹到能化铜
+    public static final RegistryObject<Block> PIT_FURNACE = BLOCKS.register("pit_furnace", PitFurnaceBlock::new);
     
     // 竖穴窑方块
     public static final RegistryObject<Block> PIT_KILN = BLOCKS.register("pit_kiln",
@@ -309,8 +271,46 @@ public class ModBlocks {
     // 灰烬堆
     public static final RegistryObject<Block> KILN_ASH_PILE = BLOCKS.register("kiln_ash_pile", KilnAshPileBlock::new);
 
+    // 焙烧堆（M1：硫化物矿焖烧成氧化物焙砂）
+    public static final RegistryObject<Block> ROASTING_PILE = BLOCKS.register("roasting_pile",
+            () -> new RoastingPileBlock(Block.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .strength(0.2F)
+                    .sound(SoundType.GRAVEL)
+                    .noOcclusion()
+                    .instabreak()
+                    .isViewBlocking((s, l, p) -> false)
+            ));
+
+    // 熔炼炉（M2：焙砂鼓风炼粗铜）
+    public static final RegistryObject<Block> SMELTING_FURNACE = BLOCKS.register("smelting_furnace",
+            () -> new SmeltingFurnaceBlock(Block.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .strength(2.0F)
+                    .sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops()
+                    // 几何体由 GeckoLib 渲染器画，方块本身不遮挡也不透光：关掉自遮挡，避免相邻面被剔掉
+                    .noOcclusion()
+            ));
+
+    // 铜绿山式竖炉：一口泥筑的炼铜炉，鼓风口朝正面，铜液积在炉缸里
+    public static final RegistryObject<Block> XIA_FURNACE = BLOCKS.register("xia_furnace",
+            () -> new XiaFurnaceBlock(Block.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .strength(2.0F)
+                    .sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops()
+                    .noOcclusion()
+            ));
+
     // 晾晒架
     public static final RegistryObject<Block> DRYING_RACK = BLOCKS.register("drying_rack", DryingRackBlock::new);
+
+    // 浸灰池：生皮倒插石灰水里泡，毛根松了才能刮毛揉皮
+    public static final RegistryObject<Block> LIME_PIT = BLOCKS.register("lime_pit", LimePitBlock::new);
+
+    // 绷皮架：刮肉去脂、揉油、缝囊、装舌阀，全在这架子上过手
+    public static final RegistryObject<Block> HIDE_FRAME = BLOCKS.register("hide_frame", HideFrameBlock::new);
 
     // 火门
     public static final RegistryObject<Block> FIRE_MOUTH = BLOCKS.register("fire_mouth", FireMouthBlock::new);
@@ -333,6 +333,53 @@ public class ModBlocks {
     // 竖穴窑方块实体类型
     public static final RegistryObject<BlockEntityType<PitKilnBlockEntity>> PIT_KILN_BLOCK_ENTITY = BLOCK_ENTITIES.register("pit_kiln_block_entity",
             () -> BlockEntityType.Builder.of(PitKilnBlockEntity::new, PIT_KILN.get()).build(null));
+
+    // 坩埚地炉方块实体类型
+    public static final RegistryObject<BlockEntityType<PitFurnaceBlockEntity>> PIT_FURNACE_BLOCK_ENTITY = BLOCK_ENTITIES.register("pit_furnace_block_entity",
+            () -> BlockEntityType.Builder.of(PitFurnaceBlockEntity::new, PIT_FURNACE.get()).build(null));
+
+    // 焙烧堆方块实体类型
+    public static final RegistryObject<BlockEntityType<RoastingPileBlockEntity>> ROASTING_PILE_BLOCK_ENTITY = BLOCK_ENTITIES.register("roasting_pile_block_entity",
+            () -> BlockEntityType.Builder.of(RoastingPileBlockEntity::new, ROASTING_PILE.get()).build(null));
+
+    // 熔炼炉方块实体类型
+    public static final RegistryObject<BlockEntityType<SmeltingFurnaceBlockEntity>> SMELTING_FURNACE_BLOCK_ENTITY = BLOCK_ENTITIES.register("smelting_furnace_block_entity",
+            () -> BlockEntityType.Builder.of(SmeltingFurnaceBlockEntity::new, SMELTING_FURNACE.get()).build(null));
+
+    /** 竖炉 2×2 底座的另外三格，没有物品形态、不渲染。 */
+    public static final RegistryObject<Block> XIA_FURNACE_PART = BLOCKS.register("xia_furnace_part",
+            () -> new XiaFurnacePartBlock(Block.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .strength(2.0F)
+                    .sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops()
+                    .noOcclusion()
+                    .noLootTable()
+            ));
+
+    // 竖炉方块实体类型
+    public static final RegistryObject<BlockEntityType<XiaFurnaceBlockEntity>> XIA_FURNACE_BLOCK_ENTITY = BLOCK_ENTITIES.register("xia_furnace_block_entity",
+            () -> BlockEntityType.Builder.of(XiaFurnaceBlockEntity::new, XIA_FURNACE.get()).build(null));
+
+    /** 鼓风口上的带管鼓风皮囊：一格隐形方块，只负责碰撞、准星框和「压一下」。 */
+    public static final RegistryObject<Block> XIA_FURNACE_BELLOWS = BLOCKS.register("xia_furnace_bellows",
+            () -> new XiaFurnaceBellowsBlock(Block.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .strength(1.0F)
+                    .sound(SoundType.WOOL)
+                    .noOcclusion()
+                    .noLootTable()
+            ));
+
+    /** 金门口那格隐形方块：坩埚摆上去后，玩家直接点它就能查看/取走。 */
+    public static final RegistryObject<Block> XIA_FURNACE_POT = BLOCKS.register("xia_furnace_pot",
+            () -> new XiaFurnacePotBlock(Block.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_BROWN)
+                    .strength(0.1F)
+                    .sound(SoundType.DECORATED_POT)
+                    .noOcclusion()
+                    .noLootTable()
+            ));
 
     // 焦油窑方块
     public static final RegistryObject<Block> TAR_KILN = BLOCKS.register("tar_kiln",
@@ -366,8 +413,63 @@ public class ModBlocks {
     public static final RegistryObject<BlockEntityType<DryingRackBlockEntity>> DRYING_RACK_BLOCK_ENTITY = BLOCK_ENTITIES.register("drying_rack_block_entity",
             () -> BlockEntityType.Builder.of(DryingRackBlockEntity::new, DRYING_RACK.get()).build(null));
 
+    // 浸灰池方块实体类型
+    public static final RegistryObject<BlockEntityType<LimePitBlockEntity>> LIME_PIT_BLOCK_ENTITY = BLOCK_ENTITIES.register("lime_pit_block_entity",
+            () -> BlockEntityType.Builder.of(LimePitBlockEntity::new, LIME_PIT.get()).build(null));
+
+    // 绷皮架方块实体类型
+    public static final RegistryObject<BlockEntityType<HideFrameBlockEntity>> HIDE_FRAME_BLOCK_ENTITY = BLOCK_ENTITIES.register("hide_frame_block_entity",
+            () -> BlockEntityType.Builder.of(HideFrameBlockEntity::new, HIDE_FRAME.get()).build(null));
+
     // 石磨盘
     public static final RegistryObject<Block> QUERN = BLOCKS.register("quern", QuernBlock::new);
+
+    // 磨石：砂岩板上加水磨刃（骨器 / 石斧坯）
+    public static final RegistryObject<Block> GRINDSTONE = BLOCKS.register("grindstone", GrindstoneBlock::new);
+
+    // 磨石方块实体类型
+    public static final RegistryObject<BlockEntityType<GrindstoneBlockEntity>> GRINDSTONE_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("grindstone_block_entity",
+                    () -> BlockEntityType.Builder.of(GrindstoneBlockEntity::new, GRINDSTONE.get()).build(null));
+
+    // 陶轮：按泥、蹬轮提拉，快轮成器
+    public static final RegistryObject<Block> POTTERY_WHEEL = BLOCKS.register("pottery_wheel", PotteryWheelBlock::new);
+
+    // 陶轮方块实体类型
+    public static final RegistryObject<BlockEntityType<PotteryWheelBlockEntity>> POTTERY_WHEEL_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("pottery_wheel_block_entity",
+                    () -> BlockEntityType.Builder.of(PotteryWheelBlockEntity::new, POTTERY_WHEEL.get()).build(null));
+
+    // 织机：经架绷草纤维，一纬一纬织成织草布
+    public static final RegistryObject<Block> LOOM = BLOCKS.register("loom", LoomBlock::new);
+
+    // 织机方块实体类型
+    public static final RegistryObject<BlockEntityType<LoomBlockEntity>> LOOM_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("loom_block_entity",
+                    () -> BlockEntityType.Builder.of(LoomBlockEntity::new, LOOM.get()).build(null));
+
+    // 木工墩：劈木、削枝的地方
+    public static final RegistryObject<Block> CARPENTRY_STUMP = BLOCKS.register("carpentry_stump", CarpentryStumpBlock::new);
+
+    // 木工墩方块实体类型
+    public static final RegistryObject<BlockEntityType<CarpentryStumpBlockEntity>> CARPENTRY_STUMP_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("carpentry_stump_block_entity",
+                    () -> BlockEntityType.Builder.of(CarpentryStumpBlockEntity::new, CARPENTRY_STUMP.get()).build(null));
+
+    // 制革槽：注水投树皮调单宁液，把干皮泡成鞣革
+    public static final RegistryObject<Block> TANNERY_VAT = BLOCKS.register("tannery_vat", TanneryVatBlock::new);
+
+    // 制革槽方块实体类型
+    public static final RegistryObject<BlockEntityType<TanneryVatBlockEntity>> TANNERY_VAT_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("tannery_vat_block_entity",
+                    () -> BlockEntityType.Builder.of(TanneryVatBlockEntity::new, TANNERY_VAT.get()).build(null));
+
+    // 石臼：凿了凹坑的石头，杵插在旁边，靠上下捣击脱壳、捣碎
+    public static final RegistryObject<Block> STONE_MORTAR = BLOCKS.register("stone_mortar", StoneMortarBlock::new);
+
+    public static final RegistryObject<BlockEntityType<StoneMortarBlockEntity>> STONE_MORTAR_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("stone_mortar_block_entity",
+                    () -> BlockEntityType.Builder.of(StoneMortarBlockEntity::new, STONE_MORTAR.get()).build(null));
 
     // 石磨盘方块实体类型
     public static final RegistryObject<BlockEntityType<QuernBlockEntity>> QUERN_BLOCK_ENTITY = BLOCK_ENTITIES.register("quern_block_entity",
@@ -379,6 +481,38 @@ public class ModBlocks {
     // 陶罐方块实体类型
     public static final RegistryObject<BlockEntityType<StoragePotBlockEntity>> STORAGE_POT_BLOCK_ENTITY = BLOCK_ENTITIES.register("storage_pot_block_entity",
             () -> BlockEntityType.Builder.of(StoragePotBlockEntity::new, STORAGE_POT_BLOCK.get()).build(null));
+
+    // 草席：织草布拼缝而成的一领薄席，铺在地上能躺下过夜（单块，继承 BedBlock）
+    public static final RegistryObject<Block> STRAW_MAT = BLOCKS.register("straw_mat", StrawMatBlock::new);
+
+    // 摆出来的草编篮：没有方块物品，靠草编篮自身右键地面放置
+    public static final RegistryObject<Block> GRASS_BASKET = BLOCKS.register("grass_basket", GrassBasketBlock::new);
+
+    public static final RegistryObject<BlockEntityType<GrassBasketBlockEntity>> GRASS_BASKET_BLOCK_ENTITY = BLOCK_ENTITIES.register("grass_basket_block_entity",
+            () -> BlockEntityType.Builder.of(GrassBasketBlockEntity::new, GRASS_BASKET.get()).build(null));
+
+    // 陶制锭模：一锭一穴，浇满等它凉透脱模
+    public static final RegistryObject<Block> INGOT_MOLD = BLOCKS.register("ceramic_ingot_mold",
+            () -> new IngotMoldBlock(Block.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .strength(1.0F, 2.0F)
+                    .sound(SoundType.STONE)
+                    .noOcclusion()));
+
+    // 锰模方块实体类型
+    public static final RegistryObject<BlockEntityType<IngotMoldBlockEntity>> INGOT_MOLD_BLOCK_ENTITY = BLOCK_ENTITIES.register("ceramic_ingot_mold_block_entity",
+            () -> BlockEntityType.Builder.of(IngotMoldBlockEntity::new, INGOT_MOLD.get()).build(null));
+
+    // 合范立在地上浇注：两片陶范竖着合缝、抹泥捆绳、底下培土、顶上是浇口杯
+    public static final RegistryObject<Block> CAST_MOLD = BLOCKS.register("cast_mold",
+            () -> new CastMoldBlock(Block.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .strength(0.5F, 1.0F)
+                    .sound(SoundType.STONE)
+                    .noOcclusion()));
+
+    public static final RegistryObject<BlockEntityType<CastMoldBlockEntity>> CAST_MOLD_BLOCK_ENTITY = BLOCK_ENTITIES.register("cast_mold_block_entity",
+            () -> BlockEntityType.Builder.of(CastMoldBlockEntity::new, CAST_MOLD.get()).build(null));
 
     // 火塘方块实体类型
     public static final RegistryObject<BlockEntityType<FirePitBlockEntity>> FIRE_PIT_BLOCK_ENTITY = BLOCK_ENTITIES.register("fire_pit_block_entity", 
@@ -456,26 +590,21 @@ public class ModBlocks {
 
     // 应力方块实体类型
     public static final RegistryObject<BlockEntityType<StressBlockEntity>> STRESS_BLOCK_ENTITY = BLOCK_ENTITIES.register("stress_block_entity",
-        () -> {
-            // 收集所有需要应力值的方块
-            Block[] stressBlocks = {
-                CHALCOPYRITE_ORE.get(), BORNITE_ORE.get(), CHALCOCITE_ORE.get(), COVELLITE_ORE.get(),
-                CUBANITE_ORE.get(), MALACHITE_ORE.get(), AZURITE_ORE.get(), CUPRITE_ORE.get(),
-                TENORITE_ORE.get(), CHALCANTHITE_ORE.get(), BROCHANTITE_ORE.get(), MIXED_COPPER_ORE.get(),
-                NATIVE_COPPER_ORE.get(), TETRAHEDRITE_ORE.get(), TENNANTITE_ORE.get(), TORBERNITE_ORE.get(),
-                CUPROVANADITE_ORE.get(), CHRYSOCOLLA_ORE.get(), SHALE_BLOCK.get(), SANDSTONE_BLOCK.get(), LIMESTONE_BLOCK.get(),
-                POLISHED_LIMESTONE_BLOCK.get(), MARBLE_BLOCK.get(), QUARTZITE_BLOCK.get(), GABBRO_BLOCK.get(),
-                QUARTZ_VEIN_BLOCK.get(), SERICITIZED_ROCK_BLOCK.get(), CHLORITE_ROCK_BLOCK.get(),
-                ENDOSKARN_BLOCK.get(), GARNET_SKARN_BLOCK.get(), PYROXENE_SKARN_BLOCK.get(),
-                WOLLASTONITE_SKARN_BLOCK.get(), MASSIVE_SKARN_ORE.get(),
-                EPIDOTE_SKARN_BLOCK.get(), ACTINOLITE_SKARN_BLOCK.get(), TREMOLITE_SKARN_BLOCK.get(),
-                MAGNETITE_ORE.get(), SCHEELITE_ORE.get(), GALENA_ORE.get(),
-                SPHALERITE_ORE.get(), MOLYBDENITE_ORE.get(),
-                CASSITERITE_PLACER_BLOCK.get(),
-                OCHRE_DEPOSIT.get()
-            };
-            return BlockEntityType.Builder.of(StressBlockEntity::new, stressBlocks).build(null);
-        });
+        () -> BlockEntityType.Builder.of(StressBlockEntity::new, collectStressBlocks()).build(null));
+
+    /**
+     * 收集所有继承 {@link StressBlock} 的方块（矿石、岩石、矿床方块……），
+     * 在方块注册完成之后调用，避免手工维护白名单时漏掉新方块。
+     */
+    private static Block[] collectStressBlocks() {
+        java.util.List<Block> blocks = new java.util.ArrayList<>();
+        for (Block block : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
+            if (block instanceof StressBlock) {
+                blocks.add(block);
+            }
+        }
+        return blocks.toArray(new Block[0]);
+    }
 
 
 }

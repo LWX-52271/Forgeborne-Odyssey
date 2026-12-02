@@ -2,6 +2,9 @@ package com.lwx.forgeborneodyssey.api;
 
 import com.lwx.forgeborneodyssey.blocks.StressBlock;
 import com.lwx.forgeborneodyssey.blocks.StressBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.geology.GeoRockBlock;
+import com.lwx.forgeborneodyssey.geology.ModGeoBlocks;
+import com.lwx.forgeborneodyssey.geology.RockClass;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
 import com.lwx.forgeborneodyssey.items.metalbillets.AbstractMetalBilletItem;
 import com.lwx.forgeborneodyssey.util.VanillaBlockStressManager;
@@ -52,13 +55,13 @@ public class ForgeborneAPI {
         STRESS_THRESHOLD_MAP.put(ModBlocks.CHRYSOCOLLA_ORE.get(), 60.0f);
 
         // 模组岩石
-        STRESS_THRESHOLD_MAP.put(ModBlocks.SHALE_BLOCK.get(), 50.0f);
-        STRESS_THRESHOLD_MAP.put(ModBlocks.SANDSTONE_BLOCK.get(), 60.0f);
-        STRESS_THRESHOLD_MAP.put(ModBlocks.LIMESTONE_BLOCK.get(), 70.0f);
+        STRESS_THRESHOLD_MAP.put(ModGeoBlocks.getBlock(RockClass.SHALE), 50.0f);
+        STRESS_THRESHOLD_MAP.put(ModGeoBlocks.getBlock(RockClass.SANDSTONE), 60.0f);
+        STRESS_THRESHOLD_MAP.put(ModGeoBlocks.getBlock(RockClass.LIMESTONE), 70.0f);
         STRESS_THRESHOLD_MAP.put(ModBlocks.POLISHED_LIMESTONE_BLOCK.get(), 70.0f);
-        STRESS_THRESHOLD_MAP.put(ModBlocks.MARBLE_BLOCK.get(), 80.0f);
-        STRESS_THRESHOLD_MAP.put(ModBlocks.QUARTZITE_BLOCK.get(), 200.0f);
-        STRESS_THRESHOLD_MAP.put(ModBlocks.GABBRO_BLOCK.get(), 150.0f);
+        STRESS_THRESHOLD_MAP.put(ModGeoBlocks.getBlock(RockClass.MARBLE), 80.0f);
+        STRESS_THRESHOLD_MAP.put(ModGeoBlocks.getBlock(RockClass.QUARTZITE), 200.0f);
+        STRESS_THRESHOLD_MAP.put(ModGeoBlocks.getBlock(RockClass.GABBRO), 150.0f);
         STRESS_THRESHOLD_MAP.put(ModBlocks.QUARTZ_VEIN_BLOCK.get(), 180.0f);
         STRESS_THRESHOLD_MAP.put(ModBlocks.SERICITIZED_ROCK_BLOCK.get(), 30.0f);
         STRESS_THRESHOLD_MAP.put(ModBlocks.CHLORITE_ROCK_BLOCK.get(), 40.0f);
@@ -94,6 +97,9 @@ public class ForgeborneAPI {
         STRESS_THRESHOLD_MAP.put(Blocks.COBBLESTONE, 115.0f);
         STRESS_THRESHOLD_MAP.put(Blocks.MOSSY_COBBLESTONE, 55.0f);
         STRESS_THRESHOLD_MAP.put(Blocks.COBBLED_DEEPSLATE, 200.0f);
+        STRESS_THRESHOLD_MAP.put(Blocks.BASALT, 170.0f);      // 与 RockClass.BASALT 的 HARD 档一致
+        STRESS_THRESHOLD_MAP.put(Blocks.CALCITE, 60.0f);      // 方解石，软
+        STRESS_THRESHOLD_MAP.put(Blocks.SANDSTONE, 60.0f);    // 与原版砂岩方块同档
 
         // 原版矿石（火裂采矿支持）
         STRESS_THRESHOLD_MAP.put(Blocks.IRON_ORE, 180.0f);
@@ -115,6 +121,33 @@ public class ForgeborneAPI {
         STRESS_THRESHOLD_MAP.put(Blocks.NETHER_GOLD_ORE, 150.0f);
         STRESS_THRESHOLD_MAP.put(Blocks.NETHER_QUARTZ_ORE, 100.0f);
         STRESS_THRESHOLD_MAP.put(Blocks.ANCIENT_DEBRIS, 600.0f);
+
+        // 自动补齐：所有继承 StressBlock 但还没登记阈值的方块（地质岩石、煤层/岩盐/石膏/油页岩等）
+        for (Block block : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
+            if (block instanceof StressBlock && !STRESS_THRESHOLD_MAP.containsKey(block)) {
+                STRESS_THRESHOLD_MAP.put(block, defaultStressFor(block));
+            }
+        }
+
+        // 兜底：原版白名单里的方块必须都有阈值，防止白名单加了、阈值表没跟上（玄武岩漏登记就是这么发生的）
+        for (Block block : VanillaBlockStressManager.vanillaRockSet()) {
+            STRESS_THRESHOLD_MAP.putIfAbsent(block, 70.0f);
+        }
+    }
+
+    /** 按岩石硬度给出应力阈值（莫氏硬度越高，需要越多热量/应力才能开裂）。 */
+    private static float defaultStressFor(Block block) {
+        if (block instanceof GeoRockBlock geo) {
+            return switch (geo.getRockClass().hardness) {
+                case VERY_SOFT -> 30.0f;
+                case SOFT -> 60.0f;
+                case MEDIUM -> 110.0f;
+                case HARD -> 170.0f;
+                case VERY_HARD -> 260.0f;
+            };
+        }
+        // 煤层/岩盐/石膏/油页岩等：较软，但比松软矿石结实
+        return 70.0f;
     }
 
     /**

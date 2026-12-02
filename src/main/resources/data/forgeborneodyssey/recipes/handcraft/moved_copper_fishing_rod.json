@@ -1,0 +1,23 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "binding",
+    "ingredients":  [
+                        {
+                            "item":  "minecraft:stick",
+                            "count":  3
+                        },
+                        {
+                            "item":  "forgeborneodyssey:copper_ring",
+                            "count":  2
+                        },
+                        {
+                            "item":  "forgeborneodyssey:copper_hook",
+                            "count":  1
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:copper_fishing_rod",
+                   "count":  1
+               },
+    "ticks":  60
+}

@@ -1,0 +1,39 @@
+{
+  "parent": "forgeborneodyssey:heat_shock",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:slaked_lime"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.quicklime.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.quicklime.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_lime": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:quicklime",
+              "forgeborneodyssey:slaked_lime"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_lime"
+    ]
+  ]
+}

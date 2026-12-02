@@ -10,7 +10,7 @@
     "description": {
       "translate": "advancement.forgeborneodyssey.copper_tool.description"
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false
@@ -23,7 +23,9 @@
         "items": [
           {
             "items": [
-              "forgeborneodyssey:wrought_copper_axe"
+              "forgeborneodyssey:wrought_copper_axe",
+              "forgeborneodyssey:wrought_silver_axe",
+              "forgeborneodyssey:wrought_gold_axe"
             ]
           }
         ]

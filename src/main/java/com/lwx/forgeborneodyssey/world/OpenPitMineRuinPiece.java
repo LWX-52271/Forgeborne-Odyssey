@@ -3,6 +3,8 @@ package com.lwx.forgeborneodyssey.world;
 import com.lwx.forgeborneodyssey.blocks.SurfaceCobblestoneBlock;
 import com.lwx.forgeborneodyssey.geology.GeoStrataReplacer;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
+import com.lwx.forgeborneodyssey.geology.ModGeoBlocks;
+import com.lwx.forgeborneodyssey.geology.RockClass;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
 import com.lwx.forgeborneodyssey.core.registration.ModStructures;
 import com.lwx.forgeborneodyssey.quality.PurityTier;
@@ -75,8 +77,8 @@ public class OpenPitMineRuinPiece extends StructurePiece {
     };
 
     private static final Block[] WALL_ROCKS = {
-        ModBlocks.SHALE_BLOCK.get(),
-        ModBlocks.LIMESTONE_BLOCK.get(),
+        ModGeoBlocks.getBlock(RockClass.SHALE),
+        ModGeoBlocks.getBlock(RockClass.LIMESTONE),
         Blocks.GRANITE,
         Blocks.ANDESITE
     };
@@ -300,6 +302,12 @@ public class OpenPitMineRuinPiece extends StructurePiece {
                     double edgeNoise = getEdgeNoise(cx, cz, currentY, dx, dz);
                     double effectiveRadius = currentRadius + edgeNoise;
 
+                    // 坑体不能超出 clearSurfaceAbove 的清理半径（radius+2，按真实 x/z 距离），
+                    // 否则会在坑缘山坡下方掏空一层，留下悬空的草方块/树。
+                    // 注意 getIrregularDist 是按 stretch 归一化后的距离，不能用它和 radius+2 比。
+                    double rawDist = Math.sqrt((double) dx * dx + (double) dz * dz);
+                    if (rawDist > radius + 2.0) continue;
+
                     if (dist <= effectiveRadius) {
                         BlockPos pos = new BlockPos(cx + dx, currentY, cz + dz);
                         BlockState currentState = level.getBlockState(pos);
@@ -477,7 +485,7 @@ public class OpenPitMineRuinPiece extends StructurePiece {
             new ItemStack(ModItems.SHALE_RUBBLE.get()),
             new ItemStack(ModItems.LIMESTONE_RUBBLE.get()),
             new ItemStack(ModItems.SANDSTONE_RUBBLE.get()),
-            new ItemStack(ModItems.MARBLE_RUBBLE.get()),
+            new ItemStack(ModItems.CHLORITE_RUBBLE.get()),
             new ItemStack(ModItems.QUARTZITE_RUBBLE.get()),
             new ItemStack(ModItems.GABBRO_RUBBLE.get())
         };
@@ -565,7 +573,7 @@ public class OpenPitMineRuinPiece extends StructurePiece {
             new ItemStack(ModItems.SHALE_RUBBLE.get()),
             new ItemStack(ModItems.LIMESTONE_RUBBLE.get()),
             new ItemStack(ModItems.SANDSTONE_RUBBLE.get()),
-            new ItemStack(ModItems.MARBLE_RUBBLE.get()),
+            new ItemStack(ModItems.CHLORITE_RUBBLE.get()),
             new ItemStack(ModItems.QUARTZITE_RUBBLE.get()),
             new ItemStack(ModItems.GABBRO_RUBBLE.get())
         };
@@ -853,7 +861,7 @@ public class OpenPitMineRuinPiece extends StructurePiece {
             } else if (r < 0.6f) {
                 putBlock(level, surfacePos, Blocks.GRAVEL.defaultBlockState());
             } else if (r < 0.75f) {
-                putBlock(level, surfacePos, ModBlocks.LIMESTONE_BLOCK.get().defaultBlockState());
+                putBlock(level, surfacePos, ModGeoBlocks.getBlock(RockClass.LIMESTONE).defaultBlockState());
             }
         }
 

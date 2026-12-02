@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:hide_tanning",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:waterskin"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.waterskin.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.waterskin.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_waterskin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:waterskin"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_waterskin"
+    ]
+  ]
+}

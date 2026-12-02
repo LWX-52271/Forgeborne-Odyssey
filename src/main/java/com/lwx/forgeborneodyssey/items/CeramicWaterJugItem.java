@@ -1,5 +1,7 @@
 package com.lwx.forgeborneodyssey.items;
 
+import com.lwx.forgeborneodyssey.core.registration.ModItems;
+import com.lwx.forgeborneodyssey.quality.QualityHelper;
 import com.lwx.forgeborneodyssey.util.PlayerThirstManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,6 +14,7 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.UseAnim;
@@ -41,6 +44,18 @@ public class CeramicWaterJugItem extends Item {
     public static final int CAPACITY = 1000;
     public static final int FILL_AMOUNT = 1000;
 
+    /** 淘洗一次要敲多少下。 */
+    public static final int WASH_HITS = 12;
+    /** 每敲一下淘掉多少水。 */
+    public static final int WASH_WATER_PER_HIT = 30;
+    /** 投料要求罐里至少有这么多水（水太少淘不动）。 */
+    public static final int WASH_MIN_WATER = 250;
+
+    /** 罐里有没有黄土：0 = 没料，1 = 已投料还没敲，> 1 = 已敲（值-1）下。 */
+    private static final String TAG_WASH = "LoessWash";
+    /** 这一罐能淘出几份高粉砂（按投进去的土块大小）。 */
+    private static final String TAG_YIELD = "LoessYield";
+
     public CeramicWaterJugItem() {
         super(new Item.Properties().stacksTo(1));
     }
@@ -48,6 +63,10 @@ public class CeramicWaterJugItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+
+        // 淘洗：副手拿黄土块是投料，副手拿木棍是敲。
+        InteractionResultHolder<ItemStack> washing = tryWash(level, player, hand, stack);
+        if (washing != null) return washing;
 
         BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
         if (hit.getType() == HitResult.Type.BLOCK) {
@@ -73,6 +92,11 @@ public class CeramicWaterJugItem extends Item {
         }
 
         if (PlayerThirstManager.isSystemEnabled()) {
+            // 罐里泡着土，这水就不是喝的
+            if (getWash(stack) > 0) {
+                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.jug.wash_dirty"), true);
+                return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+            }
             FluidStack current = getFluid(stack);
             if (!current.isEmpty() && current.getAmount() >= 250) {
                 float thirst = PlayerThirstManager.getThirst(player);
@@ -148,6 +172,12 @@ public class CeramicWaterJugItem extends Item {
             return InteractionResult.PASS;
         }
 
+        // 对着方块右键时走的是 useOn，不会自动落到 use()，所以淘洗在这里再接一道。
+        InteractionResultHolder<ItemStack> washing = tryWash(level, player, context.getHand(), stack);
+        if (washing != null) {
+            return washing.getResult();
+        }
+
         BlockEntity be = level.getBlockEntity(clickedPos);
         if (be != null) {
             if (be.getCapability(ForgeCapabilities.FLUID_HANDLER, context.getClickedFace()).resolve().isPresent()) {
@@ -204,6 +234,102 @@ public class CeramicWaterJugItem extends Item {
         if (!fluid.isEmpty()) {
             tooltip.add(Component.translatable("tooltip.forgeborneodyssey.drink"));
         }
+        int wash = getWash(stack);
+        if (wash > 0) {
+            tooltip.add(Component.translatable("tooltip.forgeborneodyssey.jug.washing",
+                    Math.max(0, wash - 1), WASH_HITS));
+        }
+    }
+
+    /**
+     * 淘洗黄土：主手拿罐、副手拿黄土块 → 投料；副手拿木棍 → 敲一下。
+     *
+     * <p>现实里的淘洗：把黄土泡进水里反复搅，粗砂沉底、细粉砂随水走，澄出来的那层就是
+     * 细料——颗粒越细，翻出来的范花纹越清楚。
+     *
+     * @return null 表示这次交互不是淘洗，交回给喝水/装水的原逻辑
+     */
+    @Nullable
+    private InteractionResultHolder<ItemStack> tryWash(Level level, Player player, InteractionHand hand, ItemStack jug) {
+        ItemStack off = player.getOffhandItem();
+        if (off.isEmpty()) return null;
+
+        int wash = getWash(jug);
+        int yield = loessYield(off);
+
+        if (yield > 0) {
+            if (wash > 0) {
+                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.jug.loess_already"), true);
+                return InteractionResultHolder.sidedSuccess(jug, level.isClientSide());
+            }
+            if (getFluid(jug).getAmount() < WASH_MIN_WATER) {
+                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.jug.wash_no_water"), true);
+                return InteractionResultHolder.sidedSuccess(jug, level.isClientSide());
+            }
+            if (!level.isClientSide) {
+                off.shrink(1);
+                jug.getOrCreateTag().putInt(TAG_WASH, 1);
+                jug.getOrCreateTag().putInt(TAG_YIELD, yield);
+                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.jug.loess_added"), true);
+                level.playSound(null, player.blockPosition(), SoundEvents.SAND_BREAK, SoundSource.PLAYERS, 0.6F, 1.2F);
+            }
+            player.swing(hand);
+            return InteractionResultHolder.sidedSuccess(jug, level.isClientSide());
+        }
+
+        if (off.is(Items.STICK) && wash > 0) {
+            FluidStack water = getFluid(jug);
+            if (water.getAmount() < WASH_WATER_PER_HIT) {
+                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.jug.wash_no_water"), true);
+                return InteractionResultHolder.sidedSuccess(jug, level.isClientSide());
+            }
+            if (!level.isClientSide) {
+                water.shrink(WASH_WATER_PER_HIT);
+                setFluid(jug, water);
+                int struck = wash;              // 已经敲了几下
+                if (struck >= WASH_HITS) {
+                    int count = Math.max(1, jug.getOrCreateTag().getInt(TAG_YIELD));
+                    setWash(jug, 0);
+                    ItemStack out = new ItemStack(ModItems.SILT_FINES.get(), count);
+                    // 新澄出的这栈得马上带上与拾取时一致的重量标签，
+                    // 否则和背包里旧的一栈 NBT 不同，看着是两份各 1 个、还不肯堆叠。
+                    QualityHelper.ensurePhysicalWeight(out);
+                    if (!player.getInventory().add(out)) player.drop(out, false);
+                    player.displayClientMessage(Component.translatable("message.forgeborneodyssey.jug.wash_done", count), true);
+                    level.playSound(null, player.blockPosition(), SoundEvents.SAND_BREAK, SoundSource.PLAYERS, 0.9F, 0.9F);
+                } else {
+                    setWash(jug, struck + 1);
+                    player.displayClientMessage(Component.translatable("message.forgeborneodyssey.jug.wash_hit", struck, WASH_HITS), true);
+                    level.playSound(null, player.blockPosition(), SoundEvents.SAND_HIT, SoundSource.PLAYERS, 0.45F, 1.0F + 0.05F * struck);
+                }
+            }
+            player.swing(hand);
+            return InteractionResultHolder.sidedSuccess(jug, level.isClientSide());
+        }
+
+        return null;
+    }
+
+    /** 投进去的土块越大，淘出来的细粒越多。 */
+    private static int loessYield(ItemStack stack) {
+        if (stack.is(ModItems.LOESS_CHUNK_SMALL.get())) return 1;
+        if (stack.is(ModItems.LOESS_CHUNK.get())) return 2;
+        if (stack.is(ModItems.LOESS_CHUNK_LARGE.get())) return 3;
+        return 0;
+    }
+
+    private static int getWash(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        return tag == null ? 0 : tag.getInt(TAG_WASH);
+    }
+
+    private static void setWash(ItemStack stack, int value) {
+        if (value <= 0) {
+            stack.removeTagKey(TAG_WASH);
+            stack.removeTagKey(TAG_YIELD);
+        } else {
+            stack.getOrCreateTag().putInt(TAG_WASH, value);
+        }
     }
 
     private static FluidStack getFluid(ItemStack stack) {
@@ -212,6 +338,11 @@ public class CeramicWaterJugItem extends Item {
             return FluidStack.loadFluidStackFromNBT(tag.getCompound("Fluid"));
         }
         return FluidStack.EMPTY;
+    }
+
+    /** 罐里是否装着水或淘洗中的土料——装了东西的水罐不许塞进陶罐里。 */
+    public static boolean hasContents(ItemStack stack) {
+        return getWash(stack) > 0 || !getFluid(stack).isEmpty();
     }
 
     private static void setFluid(ItemStack stack, FluidStack fluid) {

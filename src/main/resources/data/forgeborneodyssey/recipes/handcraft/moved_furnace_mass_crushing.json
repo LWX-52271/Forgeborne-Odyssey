@@ -1,0 +1,18 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "dividing",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:furnace_mass",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "item": "forgeborneodyssey:handle_stone_hammer"
+  },
+  "result": {
+    "item": "forgeborneodyssey:copper_slag",
+    "count": 1
+  },
+  "ticks": 60
+}

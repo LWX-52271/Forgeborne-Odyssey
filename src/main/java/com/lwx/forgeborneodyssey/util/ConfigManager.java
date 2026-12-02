@@ -57,15 +57,15 @@ public class ConfigManager {
 
         INSTANCE.trainingActivationRatio = BUILDER
                 .comment("Ratio of max capacity at which training begins (0.0-1.0)")
-                .defineInRange("trainingActivationRatio", 0.5, 0.1, 1.0);
+                .defineInRange("trainingActivationRatio", 0.7, 0.1, 1.0);
 
         INSTANCE.progressPerLevelBase = BUILDER
                 .comment("Base ticks required to level up at level 0")
-                .defineInRange("progressPerLevelBase", 600.0, 100.0, 10000.0);
+                .defineInRange("progressPerLevelBase", 400.0, 100.0, 10000.0);
 
         INSTANCE.progressPerLevelIncrement = BUILDER
                 .comment("Additional ticks per level added to level-up requirement")
-                .defineInRange("progressPerLevelIncrement", 60.0, 0.0, 1000.0);
+                .defineInRange("progressPerLevelIncrement", 40.0, 0.0, 1000.0);
 
         INSTANCE.enableStrengthSystem = BUILDER
                 .comment("Master switch for the entire carry-weight + strength-training system. " +

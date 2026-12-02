@@ -1,0 +1,18 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "sewing",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "forgeborneodyssey:tanned_leather"
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:hide_flap",
+    "count": 2
+  },
+  "ticks": 100,
+  "tool": {
+    "item": "forgeborneodyssey:flint_knife"
+  }
+}

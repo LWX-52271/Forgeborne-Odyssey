@@ -3,8 +3,8 @@
   "values": [
     "minecraft:sandstone",
     "minecraft:red_sandstone",
-    "forgeborneodyssey:sandstone_block",
-    "forgeborneodyssey:shale_block",
+    "forgeborneodyssey:geo_sandstone",
+    "forgeborneodyssey:geo_shale",
     "forgeborneodyssey:sericitized_rock_block",
     "forgeborneodyssey:chlorite_rock_block",
     "forgeborneodyssey:cassiterite_placer_block",

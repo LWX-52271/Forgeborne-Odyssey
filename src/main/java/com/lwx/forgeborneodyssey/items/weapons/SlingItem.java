@@ -168,8 +168,7 @@ public class SlingItem extends Item {
     }
 
     private static boolean isRubble(Item item) {
-        return item == ModItems.MARBLE_RUBBLE.get()
-                || item == ModItems.QUARTZITE_RUBBLE.get()
+        return item == ModItems.QUARTZITE_RUBBLE.get()
                 || item == ModItems.GABBRO_RUBBLE.get()
                 || item == ModItems.QUARTZ_VEIN_RUBBLE.get()
                 || item == ModItems.SERICITIZED_RUBBLE.get()

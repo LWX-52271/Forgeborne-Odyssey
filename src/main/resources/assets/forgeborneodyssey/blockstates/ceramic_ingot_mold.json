@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,filled=false,solid=false": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold"
+    },
+    "facing=north,filled=false,solid=true": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold"
+    },
+    "facing=north,filled=true,solid=false": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold_filled"
+    },
+    "facing=north,filled=true,solid=true": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold_cooled"
+    },
+    "facing=east,filled=false,solid=false": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold",
+      "y": 90
+    },
+    "facing=east,filled=false,solid=true": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold",
+      "y": 90
+    },
+    "facing=east,filled=true,solid=false": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold_filled",
+      "y": 90
+    },
+    "facing=east,filled=true,solid=true": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold_cooled",
+      "y": 90
+    },
+    "facing=south,filled=false,solid=false": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold",
+      "y": 180
+    },
+    "facing=south,filled=false,solid=true": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold",
+      "y": 180
+    },
+    "facing=south,filled=true,solid=false": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold_filled",
+      "y": 180
+    },
+    "facing=south,filled=true,solid=true": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold_cooled",
+      "y": 180
+    },
+    "facing=west,filled=false,solid=false": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold",
+      "y": 270
+    },
+    "facing=west,filled=false,solid=true": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold",
+      "y": 270
+    },
+    "facing=west,filled=true,solid=false": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold_filled",
+      "y": 270
+    },
+    "facing=west,filled=true,solid=true": {
+      "model": "forgeborneodyssey:block/ceramic_ingot_mold_cooled",
+      "y": 270
+    }
+  }
+}

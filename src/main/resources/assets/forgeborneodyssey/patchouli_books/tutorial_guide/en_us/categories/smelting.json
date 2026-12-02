@@ -1,0 +1,6 @@
+{
+  "name": "Smelting",
+  "description": "Roast the sulphides, smelt copper, tin and lead, then alloy them.",
+  "icon": "forgeborneodyssey:crude_copper_ingot",
+  "sortnum": 5
+}

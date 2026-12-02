@@ -82,18 +82,18 @@ public class PitKilnFiringRecipeCategory implements IRecipeCategory<PitKilnFirin
         Font font = Minecraft.getInstance().font;
 
         String tempText = (int) recipe.getMinTemperature() + "\u2103+";
-        guiGraphics.drawString(font, tempText, 52, 8, 0xFFFFAA00, false);
+        guiGraphics.drawString(font, tempText, 52, 8, JeiDrawHelper.TEXT_ACCENT, false);
 
-        guiGraphics.drawString(font, recipe.getOxygenDesc(), 52, 20, 0xFF88CCFF, false);
+        guiGraphics.drawString(font, recipe.getOxygenDesc(), 52, 20, JeiDrawHelper.TEXT_INFO, false);
 
         if (recipe.isRequiresDried()) {
             String driedText = Component.translatable("jei.forgeborneodyssey.pit_kiln.requires_dried").getString();
-            guiGraphics.drawString(font, driedText, 52, 52, 0xFFFF6666, false);
+            guiGraphics.drawString(font, driedText, 52, 52, JeiDrawHelper.TEXT_WARN, false);
         }
 
         if (recipe.getExtraConditionTicks() > 0) {
             String extraText = recipe.getExtraConditionTicks() / 20 + "s+";
-            guiGraphics.drawString(font, extraText, 52, 64, 0xFFFFAA00, false);
+            guiGraphics.drawString(font, extraText, 52, 64, JeiDrawHelper.TEXT_ACCENT, false);
         }
     }
 }

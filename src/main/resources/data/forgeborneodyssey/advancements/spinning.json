@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:pit_kiln",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:ceramic_spinning_whorl"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.spinning.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.spinning.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_whorl": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:ceramic_spinning_whorl"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_whorl"
+    ]
+  ]
+}

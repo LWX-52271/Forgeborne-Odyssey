@@ -1,0 +1,28 @@
+{
+  "parent": "forgeborneodyssey:roasting",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:smelting_furnace"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.build_smelting_furnace.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.build_smelting_furnace.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "build": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "build"
+    ]
+  ]
+}

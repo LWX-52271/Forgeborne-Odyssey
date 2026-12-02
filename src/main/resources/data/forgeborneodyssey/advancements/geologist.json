@@ -1,0 +1,48 @@
+{
+  "parent": "forgeborneodyssey:stone_reader",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:quartzite_rubble"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.geologist.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.geologist.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "g0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:shale_rubble",
+              "forgeborneodyssey:sandstone_rubble",
+              "forgeborneodyssey:limestone_rubble",
+              "forgeborneodyssey:quartzite_rubble",
+              "forgeborneodyssey:gabbro_rubble",
+              "forgeborneodyssey:chlorite_rubble",
+              "forgeborneodyssey:sericitized_rubble",
+              "forgeborneodyssey:quartz_vein_rubble",
+              "forgeborneodyssey:basalt_boulder",
+              "forgeborneodyssey:quartzite_boulder",
+              "forgeborneodyssey:coarse_sandstone_boulder",
+              "forgeborneodyssey:quartz_sandstone_boulder"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "g0"
+    ]
+  ]
+}

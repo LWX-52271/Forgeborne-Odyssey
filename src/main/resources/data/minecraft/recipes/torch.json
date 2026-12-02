@@ -1,0 +1,24 @@
+{
+    "type":  "forge:conditional",
+    "recipes":  [
+                    {
+                        "conditions":  [
+                                           {
+                                               "type":  "forge:mod_loaded",
+                                               "modid":  "forgeborneodyssey_no_vanilla_torch"
+                                           }
+                                       ],
+                        "recipe":  {
+                                       "ingredients":  [
+                                                           {
+                                                               "item":  "minecraft:air"
+                                                           }
+                                                       ],
+                                       "result":  {
+                                                      "item":  "minecraft:air"
+                                                  },
+                                       "type":  "minecraft:crafting_shapeless"
+                                   }
+                    }
+                ]
+}

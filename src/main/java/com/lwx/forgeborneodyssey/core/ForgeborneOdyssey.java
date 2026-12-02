@@ -5,6 +5,7 @@ import com.lwx.forgeborneodyssey.entities.BisonEntity;
 import com.lwx.forgeborneodyssey.world.ModBiomeModifiers;
 import com.lwx.forgeborneodyssey.core.registration.ModBiomeModifiersRegistry;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
+import com.lwx.forgeborneodyssey.core.registration.ModFluids;
 import com.lwx.forgeborneodyssey.core.registration.ModCreativeTabs;
 import com.lwx.forgeborneodyssey.core.registration.ModEntities;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
@@ -14,6 +15,8 @@ import com.lwx.forgeborneodyssey.core.registration.ModRecipes;
 import com.lwx.forgeborneodyssey.core.registration.ModSounds;
 import com.lwx.forgeborneodyssey.core.registration.ModStructures;
 import com.lwx.forgeborneodyssey.loot.GradeLootModifier;
+import com.lwx.forgeborneodyssey.loot.DirtCobbleLootModifier;
+import com.lwx.forgeborneodyssey.loot.LeafStickRemovalModifier;
 import com.lwx.forgeborneodyssey.loot.AnimalFatLootModifier;
 import com.lwx.forgeborneodyssey.loot.RawhideLootModifier;
 import com.lwx.forgeborneodyssey.world.BoulderFeature;
@@ -25,6 +28,7 @@ import com.lwx.forgeborneodyssey.world.ModNaturalMetalPlacedFeatures;
 import com.lwx.forgeborneodyssey.world.ModPlacedFeatures;
 import com.lwx.forgeborneodyssey.world.NaturalMetalsGeneration;
 import com.lwx.forgeborneodyssey.world.StrataFeature;
+import com.lwx.forgeborneodyssey.world.dem.MesaTopCleanFeature;
 import com.lwx.forgeborneodyssey.world.TalusFeature;
 import com.lwx.forgeborneodyssey.blocks.IndicatorFlowerBlock;
 import com.lwx.forgeborneodyssey.geology.ModGeoBlocks;
@@ -107,11 +111,23 @@ public class ForgeborneOdyssey {
 
     public static final RegistryObject<Codec<RawhideLootModifier>> RAWHIDE_LOOT_MODIFIER = 
         LOOT_MODIFIERS.register("rawhide_loot_modifier", () -> RawhideLootModifier.CODEC);
+
+    /** 树叶不再掉木棍：把树叶产出里的 minecraft:stick 滤掉，只留「有韧性的树枝」。 */
+    public static final RegistryObject<Codec<LeafStickRemovalModifier>> LEAF_STICK_REMOVAL_MODIFIER =
+        LOOT_MODIFIERS.register("leaf_stick_removal", () -> LeafStickRemovalModifier.CODEC);
+
+    /** 挖泥土偶尔掉一块地表圆石块，给开局一个稳定的石头来源。 */
+    public static final RegistryObject<Codec<DirtCobbleLootModifier>> DIRT_COBBLE_LOOT_MODIFIER =
+        LOOT_MODIFIERS.register("dirt_cobble", () -> DirtCobbleLootModifier.CODEC);
     
     // 注册地表圆石特征
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> SURFACE_COBBLESTONE_FEATURE = 
         FEATURES.register("surface_cobblestone_feature", () -> new SurfaceCobblestoneFeature(NoneFeatureConfiguration.CODEC));
     
+    // 崮顶清理：top_layer_modification 阶段抹掉盖顶的树与积雪（见 MesaTopCleanFeature）
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> MESA_TOP_CLEAN_FEATURE =
+        FEATURES.register("mesa_top_clean", () -> new MesaTopCleanFeature(NoneFeatureConfiguration.CODEC));
+
     // 注册砾石特征
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> BOULDER_FEATURE = 
         FEATURES.register("boulder_feature", () -> new BoulderFeature(NoneFeatureConfiguration.CODEC));
@@ -158,6 +174,10 @@ public class ForgeborneOdyssey {
         ModCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
         // 注册 BlockEntity
         ModBlocks.BLOCK_ENTITIES.register(modEventBus);
+        // 注册熔融金属流体（类型 / 源与流 / 流体方块）
+        ModFluids.FLUID_TYPES.register(modEventBus);
+        ModFluids.FLUIDS.register(modEventBus);
+        ModFluids.FLUID_BLOCKS.register(modEventBus);
         // 注册菜单类型
         ModMenuTypes.MENUS.register(modEventBus);
                 
@@ -183,6 +203,7 @@ public class ForgeborneOdyssey {
         // 注册数据生成事件
         modEventBus.addListener(this::gatherData);
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::onRegister);
         
         // 客户端专用注册
         if (FMLEnvironment.dist == Dist.CLIENT) {
@@ -197,13 +218,54 @@ public class ForgeborneOdyssey {
         LOGGER.info("Forgeborne Odyssey v1.0 已加载");
     }
 
+    /**
+     * 注册自定义密度函数类型：
+     * {@code forgeborneodyssey:dem_height}（真实地形高度图）与
+     * {@code forgeborneodyssey:dem_blend}（把 DEM 样片羽化嵌进省份地形）。
+     */
+    private void onRegister(final net.minecraftforge.registries.RegisterEvent event) {
+        if (event.getRegistryKey().equals(net.minecraft.core.registries.Registries.DENSITY_FUNCTION_TYPE)) {
+            event.register(net.minecraft.core.registries.Registries.DENSITY_FUNCTION_TYPE,
+                    new net.minecraft.resources.ResourceLocation(MOD_ID, "dem_height"),
+                    () -> net.minecraft.util.KeyDispatchDataCodec
+                            .of(com.lwx.forgeborneodyssey.world.dem.DemHeightDensityFunction.CODEC).codec());
+            event.register(net.minecraft.core.registries.Registries.DENSITY_FUNCTION_TYPE,
+                    new net.minecraft.resources.ResourceLocation(MOD_ID, "dem_blend"),
+                    () -> net.minecraft.util.KeyDispatchDataCodec
+                            .of(com.lwx.forgeborneodyssey.world.dem.DemBlendDensityFunction.CODEC).codec());
+        }
+    }
+
+    /**
+     * 把地形参数的版本戳打进日志，避免“到底打没打包进新 JSON”这种反复猜。
+     * 戳由 tools/dev/gen_real_terrain_worldgen.py 生成。
+     */
+    private static void logTerrainBuildStamp() {
+        try (java.io.InputStream in = ForgeborneOdyssey.class.getResourceAsStream("/forgeborneodyssey_terrain_build.txt")) {
+            if (in == null) {
+                LOGGER.warn("真实地形参数版本: <未找到版本戳文件>");
+                return;
+            }
+            String stamp = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim();
+            LOGGER.info("真实地形参数版本: {}", stamp);
+        } catch (Exception e) {
+            LOGGER.warn("读取地形版本戳失败", e);
+        }
+    }
+
     private void commonSetup(final FMLCommonSetupEvent event) {
         // 通用设置代码
         LOGGER.info("Forgeborne Odyssey 通用设置完成");
+        logTerrainBuildStamp();
         
         // 注册网络消息
         event.enqueueWork(() -> {
             com.lwx.forgeborneodyssey.network.ModMessages.register();
+        });
+
+        // 火塘熬脂：生动物脂 → 脂油（20 秒）
+        event.enqueueWork(() -> {
+            FoodCookingRecipes.addRecipe(ModItems.ANIMAL_FAT.get(), ModItems.RENDERED_FAT.get(), 400);
         });
 
         // 连线土壤草皮↔裸土配对
@@ -278,6 +340,7 @@ public class ForgeborneOdyssey {
         event.register((state, level, pos, tintIndex) ->
             state.getValue(IndicatorFlowerBlock.METAL).color(), ModBlocks.INDICATOR_FLOWER.get());
 
+        // 清水面按当地水色染色：储物罐的水面模型带 tintindex 0（制革槽的清水改由 BER 画，直接用群系水色）
         event.register((state, level, pos, tintIndex) -> {
             if (level != null && pos != null) {
                 return BiomeColors.getAverageWaterColor(level, pos);

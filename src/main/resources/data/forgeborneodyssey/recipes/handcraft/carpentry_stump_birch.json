@@ -1,0 +1,15 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "minecraft:birch_logs",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:carpentry_stump_birch",
+    "count": 1
+  },
+  "ticks": 60
+}

@@ -10,13 +10,13 @@
     "description": {
       "translate": "advancement.forgeborneodyssey.purification.description"
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false
   },
   "criteria": {
-    "get_metal_billet": {
+    "get_billet": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "player": [],
@@ -34,7 +34,7 @@
   },
   "requirements": [
     [
-      "get_metal_billet"
+      "get_billet"
     ]
   ]
 }

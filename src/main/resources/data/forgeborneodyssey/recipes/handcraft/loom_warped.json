@@ -1,0 +1,14 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    { "item": "minecraft:warped_planks", "count": 2 },
+    { "item": "minecraft:stick", "count": 4 },
+    { "item": "forgeborneodyssey:fiber_rope", "count": 2 }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:loom_warped",
+    "count": 1
+  },
+  "ticks": 100
+}

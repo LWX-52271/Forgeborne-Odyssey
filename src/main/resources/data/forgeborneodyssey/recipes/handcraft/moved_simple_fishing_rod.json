@@ -1,0 +1,23 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "binding",
+    "ingredients":  [
+                        {
+                            "item":  "minecraft:stick",
+                            "count":  3
+                        },
+                        {
+                            "item":  "forgeborneodyssey:fiber_rope",
+                            "count":  1
+                        },
+                        {
+                            "item":  "forgeborneodyssey:bone_fish_hook",
+                            "count":  1
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:simple_fishing_rod",
+                   "count":  1
+               },
+    "ticks":  60
+}

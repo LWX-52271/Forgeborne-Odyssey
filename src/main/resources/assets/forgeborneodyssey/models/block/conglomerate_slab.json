@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "forgeborneodyssey:block/conglomerate_block",
-    "top": "forgeborneodyssey:block/conglomerate_block",
-    "side": "forgeborneodyssey:block/conglomerate_block"
-  }
-}

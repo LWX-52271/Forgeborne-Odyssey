@@ -1,0 +1,19 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:cobblestone",
+      "count": 3
+    },
+    {
+      "item": "forgeborneodyssey:surface_cobblestone_block",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:stone_mortar",
+    "count": 1
+  },
+  "ticks": 80
+}

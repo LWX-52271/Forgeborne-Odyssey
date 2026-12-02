@@ -104,6 +104,13 @@ public class AnvilRenderer implements BlockEntityRenderer<AnvilBlockEntity> {
             poseStack.scale(0.92f, 0.92f, 0.92f);
         }
 
+        // 青铜毛坯：整片贴图几乎贴着砧顶，视线一动就闪（看着像抖），
+        // 缩小一圈并抬高一丁点，脱离共面就不打架
+        if (stack.is(com.lwx.forgeborneodyssey.core.registration.ModItems.BRONZE_BLANK.get())) {
+            poseStack.translate(0.0D, 0.0D, -0.010D);
+            poseStack.scale(0.82F, 0.82F, 0.82F);
+        }
+
         // 脆弱度警告：高脆弱度时圆石抖动
         if (isKnapping && fragility >= 60) {
             net.minecraft.world.level.Level level = blockEntity.getLevel();

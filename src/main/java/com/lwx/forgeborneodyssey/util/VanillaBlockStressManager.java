@@ -25,8 +25,11 @@ public class VanillaBlockStressManager {
         VANILLA_ROCK_SET.add(Blocks.GRANITE);
         VANILLA_ROCK_SET.add(Blocks.DIORITE);
         VANILLA_ROCK_SET.add(Blocks.ANDESITE);
+        VANILLA_ROCK_SET.add(Blocks.BASALT);          // 地质玄武岩：RockClass.BASALT 映射的就是它
         VANILLA_ROCK_SET.add(Blocks.DEEPSLATE);
         VANILLA_ROCK_SET.add(Blocks.TUFF);
+        VANILLA_ROCK_SET.add(Blocks.CALCITE);         // 地表碳酸盐壳（SurfaceSediments 写入）
+        VANILLA_ROCK_SET.add(Blocks.SANDSTONE);       // 地表沉积砂岩（SurfaceSediments 写入）
         VANILLA_ROCK_SET.add(Blocks.COBBLESTONE);
         VANILLA_ROCK_SET.add(Blocks.MOSSY_COBBLESTONE);
         VANILLA_ROCK_SET.add(Blocks.COBBLED_DEEPSLATE);
@@ -111,5 +114,13 @@ public class VanillaBlockStressManager {
      */
     public static boolean isVanillaRockOrOre(Block block) {
         return VANILLA_ROCK_SET.contains(block);
+    }
+
+    /**
+     * 原版应力方块白名单（唯一来源）。
+     * <p>阈值表、火裂追踪判断、挖矿保护集合都从这里取，新增原版岩种只需改这一处。</p>
+     */
+    public static Set<Block> vanillaRockSet() {
+        return Collections.unmodifiableSet(VANILLA_ROCK_SET);
     }
 }

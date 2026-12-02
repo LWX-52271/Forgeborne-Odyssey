@@ -19,5 +19,10 @@
     "always": {
       "trigger": "minecraft:tick"
     }
-  }
+  },
+  "requirements": [
+    [
+      "always"
+    ]
+  ]
 }

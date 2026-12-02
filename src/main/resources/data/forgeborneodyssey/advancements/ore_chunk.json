@@ -1,0 +1,60 @@
+{
+  "parent": "forgeborneodyssey:heat_shock",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:raw_malachite"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.ore_chunk.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.ore_chunk.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_chunk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:raw_native_copper",
+              "forgeborneodyssey:raw_malachite",
+              "forgeborneodyssey:raw_azurite",
+              "forgeborneodyssey:raw_bornite",
+              "forgeborneodyssey:raw_brochantite",
+              "forgeborneodyssey:raw_chalcanthite",
+              "forgeborneodyssey:raw_chalcocite",
+              "forgeborneodyssey:raw_chalcopyrite",
+              "forgeborneodyssey:raw_chrysocolla",
+              "forgeborneodyssey:raw_covellite",
+              "forgeborneodyssey:raw_cubanite",
+              "forgeborneodyssey:raw_cuprite",
+              "forgeborneodyssey:raw_cuprovanadite",
+              "forgeborneodyssey:raw_galena",
+              "forgeborneodyssey:raw_magnetite",
+              "forgeborneodyssey:raw_molybdenite",
+              "forgeborneodyssey:raw_scheelite",
+              "forgeborneodyssey:raw_sphalerite",
+              "forgeborneodyssey:raw_tennantite",
+              "forgeborneodyssey:raw_tenorite",
+              "forgeborneodyssey:raw_tetrahedrite",
+              "forgeborneodyssey:raw_torbernite",
+              "forgeborneodyssey:raw_mixed_copper"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_chunk"
+    ]
+  ]
+}

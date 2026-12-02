@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:blowpipe",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:bellows_bag_tubed"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.bellows.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.bellows.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_bellows": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:bellows_bag_tubed"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_bellows"
+    ]
+  ]
+}

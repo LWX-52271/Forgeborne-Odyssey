@@ -1,0 +1,19 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "handle",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:surface_cobblestone_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:handle_stone_hammer",
+    "count": 1
+  },
+  "ticks": 80
+}

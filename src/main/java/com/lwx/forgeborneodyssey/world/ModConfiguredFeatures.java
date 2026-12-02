@@ -2,6 +2,8 @@ package com.lwx.forgeborneodyssey.world;
 
 import com.lwx.forgeborneodyssey.core.ForgeborneOdyssey;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
+import com.lwx.forgeborneodyssey.geology.ModGeoBlocks;
+import com.lwx.forgeborneodyssey.geology.RockClass;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.resources.ResourceKey;
@@ -31,18 +33,18 @@ public class ModConfiguredFeatures {
         RuleTest deepslateReplaceables = new TagMatchTest(net.minecraft.tags.BlockTags.DEEPSLATE_ORE_REPLACEABLES);
 
         List<OreConfiguration.TargetBlockState> SHALE_SPAWN = List.of(
-                OreConfiguration.target(stoneReplaceables, ModBlocks.SHALE_BLOCK.get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceables, ModBlocks.SHALE_BLOCK.get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceables, ModGeoBlocks.getBlock(RockClass.SHALE).defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceables, ModGeoBlocks.getBlock(RockClass.SHALE).defaultBlockState())
         );
 
         List<OreConfiguration.TargetBlockState> SANDSTONE_SPAWN = List.of(
-                OreConfiguration.target(stoneReplaceables, ModBlocks.SANDSTONE_BLOCK.get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceables, ModBlocks.SANDSTONE_BLOCK.get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceables, ModGeoBlocks.getBlock(RockClass.SANDSTONE).defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceables, ModGeoBlocks.getBlock(RockClass.SANDSTONE).defaultBlockState())
         );
 
         List<OreConfiguration.TargetBlockState> LIMESTONE_SPAWN = List.of(
-                OreConfiguration.target(stoneReplaceables, ModBlocks.LIMESTONE_BLOCK.get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceables, ModBlocks.LIMESTONE_BLOCK.get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceables, ModGeoBlocks.getBlock(RockClass.LIMESTONE).defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceables, ModGeoBlocks.getBlock(RockClass.LIMESTONE).defaultBlockState())
         );
 
         List<OreConfiguration.TargetBlockState> GRANITE_SPAWN = List.of(
@@ -51,18 +53,18 @@ public class ModConfiguredFeatures {
         );
 
         List<OreConfiguration.TargetBlockState> MARBLE_SPAWN = List.of(
-                OreConfiguration.target(stoneReplaceables, ModBlocks.MARBLE_BLOCK.get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceables, ModBlocks.MARBLE_BLOCK.get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceables, ModGeoBlocks.getBlock(RockClass.MARBLE).defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceables, ModGeoBlocks.getBlock(RockClass.MARBLE).defaultBlockState())
         );
 
         List<OreConfiguration.TargetBlockState> QUARTZITE_SPAWN = List.of(
-                OreConfiguration.target(stoneReplaceables, ModBlocks.QUARTZITE_BLOCK.get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceables, ModBlocks.QUARTZITE_BLOCK.get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceables, ModGeoBlocks.getBlock(RockClass.QUARTZITE).defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceables, ModGeoBlocks.getBlock(RockClass.QUARTZITE).defaultBlockState())
         );
 
         List<OreConfiguration.TargetBlockState> GABBRO_SPAWN = List.of(
-                OreConfiguration.target(stoneReplaceables, ModBlocks.GABBRO_BLOCK.get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceables, ModBlocks.GABBRO_BLOCK.get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceables, ModGeoBlocks.getBlock(RockClass.GABBRO).defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceables, ModGeoBlocks.getBlock(RockClass.GABBRO).defaultBlockState())
         );
 
         List<OreConfiguration.TargetBlockState> QUARTZ_VEIN_SPAWN = List.of(

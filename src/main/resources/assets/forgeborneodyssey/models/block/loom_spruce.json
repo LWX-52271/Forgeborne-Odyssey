@@ -1,0 +1,6 @@
+{
+  "parent": "forgeborneodyssey:block/loom",
+  "textures": {
+    "0": "minecraft:block/spruce_planks"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "forgeborneodyssey:stone_hammer",
+  "parent": "forgeborneodyssey:stone_age",
   "display": {
     "icon": {
       "item": "forgeborneodyssey:flint_knife"
@@ -37,7 +37,12 @@
               "forgeborneodyssey:stone_spear",
               "forgeborneodyssey:polished_stone_axe",
               "forgeborneodyssey:stone_hoe",
-              "forgeborneodyssey:stone_arrow"
+              "forgeborneodyssey:stone_arrow",
+              "forgeborneodyssey:stone_chisel",
+              "forgeborneodyssey:crude_flint_knife",
+              "forgeborneodyssey:crude_flint_shovel",
+              "forgeborneodyssey:crude_flint_sickle",
+              "forgeborneodyssey:crude_stone_spear"
             ]
           }
         ]

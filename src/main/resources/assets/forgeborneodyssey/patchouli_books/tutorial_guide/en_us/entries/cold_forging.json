@@ -6,38 +6,38 @@
     {
       "type": "patchouli:text",
       "title": "Cold Forging Basics",
-      "text": "§3Welcome, young crafter!§r$(br2)Cold forging is the core crafting system of this mod. From crafting the crudest stone tools, to finding natural metals, preparing billets, heating and softening (copper), and finally forging useful metal tools on a stone anvil.$(br2)You won't smelt metal in a furnace — instead, use a §4stone anvil§r and various tools to shape metal into useful items."
+      "text": "Cold forging is the spine of this playthrough. With no furnace smelting, you beat the native metal you dig up into tools with a stone anvil, a hammer, an axe and a chisel.$(br2)Three steps: §4make a billet -> soften it (copper only) -> forge it on the anvil§r. Silver and gold are hammered as they come."
     },
     {
       "type": "patchouli:text",
       "title": "Basic Controls",
-      "text": "$(li)Hold hammer and §5left-click§r on anvil to forge metal$(br)$(li)Hold axe and §5right-click§r on anvil to process metal$(br)$(li)Hold chisel and §5left-click§r on anvil to carve final products$(br)$(li)Hold §2Shift§r to view detailed item information$(br)$(li)Use §4/forgeodyssey find§r to quickly locate natural metals$(br)$(li)Use §3wooden clamp§r for hot items — bare hands will get burned"
+      "text": "$(li)Hammer + §5right-click§r on the anvil forges metal$(br)$(li)Axe + §5right-click§r bends and slots metal$(br)$(li)Chisel + §5right-click§r carves finished parts$(br)$(li)Hold §2Shift§r to inspect item details$(br2)§4Wooden clamp.§r Take something out of a lit fire pit with one in hand and you stay unburned; bare hands take 2 fire damage and burn for 5 seconds, item included either way. Each retrieval costs 1 durability."
     },
     {
       "type": "patchouli:text",
       "title": "Step 1: Make Billets",
-      "text": "$(li)Craft a §4Boulder Anvil§r using 1 boulder block + 1 surface cobblestone (quartzite/quartz sandstone/coarse sandstone/basalt)$(br)$(li)Combine natural metal block + water bucket = billet$(br)$(li)Each billet has random weight and quality$(br2)§4Tip:§r You can craft multiple times to get a higher weight billet."
+      "text": "$(li)Set a §6stone boulder§r down, hold a §6Stone Chisel§r and right-click it §64 times§r to chip the top layer off and turn it into an anvil (quartzite, quartz sandstone, coarse sandstone or basalt boulders all work)$(br)$(li)§6Natural Copper + bucket of water or water jug§r -> 1 copper billet; silver and gold work the same way$(br)$(li)Billet weight is random; some recipes want at least 50g$(br2)Short on weight? Make several: a light billet is still good for practice."
     },
     {
       "type": "patchouli:text",
       "title": "Step 2: Heat the Billet (Copper Only)",
-      "text": "§4Note: Only copper billets can be softened by heating. Silver and gold billets can be forged directly on the anvil (weight must be ≥50g).§r$(br2)Copper billet heating process:$(br)$(li)Craft and place a §4Fire Pit§r$(br)$(li)Add fuel (firewood, straw bale) to the fire pit$(br)$(li)Right-click the fire pit to ignite it$(br)$(li)Put the billet in the fire pit to heat$(br)$(li)Wait for it to become a §5softened billet§r$(br2)§cWARNING:§r Use wooden clamp to retrieve hot items!"
+      "text": "§4Only copper billets need softening; silver and gold are forged as they are.§r$(br2)$(li)Craft a §4Fire Pit§r from 8 Surface Cobblestone Blocks and place it$(br)$(li)Add fuel (firewood, straw bale...)$(br)$(li)Hold a §3Fire Drill§r and hold right-click to ignite it$(br)$(li)Put the copper billet in and wait for it to become a §5softened copper billet§r$(br)$(li)Take it out with the wooden clamp$(br2)§cReach into a lit fire pit bare-handed and you get burned.§r"
     },
     {
       "type": "patchouli:text",
-      "title": "Step 3: Forge on Anvil",
-      "text": "Place the billet (copper must be softened first; silver/gold can be used directly) on the anvil, then:$(br2)$(li)§4Hammer§r (left-click): Forges billet into metal sheet$(br)$(li)§4Axe§r (right-click): Bends sheet into curve$(br)$(li)§4Axe§r (right-click): Bends curve into slot$(br)$(li)§4Chisel§r (left-click): Carves slot into knife$(br)$(li)§4Hammer§r (left-click): Forges curve into axe head$(br)$(li)§4Hammer§r (left-click): Forges slot into sword blade"
+      "title": "Step 3: Forge on the Anvil",
+      "text": "Place the billet on the anvil (copper must be softened; silver and gold go in as-is), then:$(br2)$(li)§4Hammer§r right-click: billet -> metal sheet$(br)$(li)§4Axe§r right-click: sheet -> curve$(br)$(li)§4Axe§r right-click: curve -> slot$(br)$(li)§4Chisel§r right-click: slot -> primitive knife$(br)$(li)§4Hammer§r right-click: curve -> axe head$(br)$(li)§4Hammer§r right-click: slot -> sword blade"
     },
     {
       "type": "patchouli:text",
-      "title": "Step 4: Final Products",
-      "text": "From the basic forging process, you can create:$(br2)$(li)§cPrimitive Knife§r — from slot + chisel carving$(br)$(li)§cAxe Head§r — from curve + hammer forging$(br)$(li)§cSword Blade§r — from slot + hammer forging$(br)$(li)§cCopper:§r Slot → Ring → Hook → Pin (axe, progressive)$(br)$(li)§cSilver/Gold:§r Slot → Pin directly (no ring or hook stage)$(br)$(li)§cCopper Fishing Rod§r — copper ring + copper hook + line + stick$(br2)§4Tip:§r Recipes may change with mod updates; check the actual crafting recipe for details."
+      "title": "Step 4: Further Processing",
+      "text": "From the basic parts:$(br2)$(li)§cPrimitive Knife§r - slot + chisel$(br)$(li)§cAxe Head§r - curve + hammer$(br)$(li)§cSword Blade§r - slot + hammer$(br)$(li)§cCopper:§r slot -> ring -> hook -> pin (axe all the way)$(br)$(li)§cSilver/Gold:§r slot -> pin straight away (no ring or hook)$(br)$(li)§cCopper Fishing Rod§r - copper ring + copper hook + fiber rope + stick"
     },
     {
       "type": "patchouli:text",
       "title": "Billet Cooling",
-      "text": "Softened copper billets will eventually cool down:$(br2)$(li)§3Water Cooling:§r Drop in water to cool instantly$(br)$(li)§3Natural Cooling:§r Soft copper billets cool after a period of time in inventory$(br2)Once cooled, billets return to hard state and must be reheated.$(br2)§4Note:§r Silver and gold billets don't have a softened state; they can be forged directly without cooling management."
+      "text": "Softened copper hardens on its own:$(br2)$(li)About §e90 seconds§r in your inventory turns it back into a copper billet$(br)$(li)Move the soft billet to another slot and the timer starts over$(br)$(li)A billet that has hardened must go back into the fire pit$(br2)§4Silver and gold have no softened state, so there is nothing to watch.§r"
     }
   ],
-  "sortnum": 2
+  "sortnum": 4
 }

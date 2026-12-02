@@ -6,22 +6,27 @@
     {
       "type": "patchouli:text",
       "title": "Your First Tools",
-      "text": "Before you can work with metal, you need basic stone tools.$(br2)Start by finding §4surface cobblestone blocks§r scattered on the ground. They look like small rocks on the surface.$(br2)Pick them up and use them in the crafting table to make your first tools."
+      "text": "Stone comes before metal, and it is worth knowing well.$(br2)§4Surface cobblestone blocks§r lie about on the ground, the small grey ones - and digging dirt, sand or gravel turns one up about one time in seven as well. Pick them up, knock two together, and you have your first tools."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Two Stones Against Each Other",
+      "text": "One block in each hand — main and off — and a right-click opens the §4knapping panel§r.$(br2)Five tabs now: §3knife§r, §3shovel§r, §3sickle§r and §3spear§r each own a page, and the last tab holds all four §3blanks§r - axe, adze, shovel and sickle - to pick from.$(br2)A blank comes out rough - its edge still has to be ground on a grindstone.$(br2)Success is a matter of feel: §4three in ten at first§r, up to five once you have it.$(br2)A success gives the tool you chose; a §cmiss§r leaves only two or three flint flakes - the stones are spent either way.$(br2)Both stones go on every attempt, so decide what you want first."
     },
     {
       "type": "patchouli:spotlight",
       "item": "forgeborneodyssey:surface_cobblestone_block",
-      "text": "§3Surface Cobblestone§r$(br)The most basic forging tool.$(br)Used for forging metal on anvils, but breaks after just a few hits."
+      "text": "§3Surface Cobblestone Block§r$(br)The plainest hammer there is.$(br)It forges metal on an anvil, but the stone gives out after a few hits."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "forgeborneodyssey:handle_stone_hammer_crafting",
-      "text": "§3Handle Stone Hammer§r$(br)More efficient forging tool.$(br)An upgraded hammer with a handle."
+      "type": "patchouli:text",
+      "title": "Handle Stone Hammer",
+      "text": "§3Handle Stone Hammer§r$(br)A stick lashed to a surface cobble: many more hits before it fails, and the hammer you will reach for.$(br2)$(li)Needs: stick x1, surface cobble x1$(br)$(li)How: press §4V§r to open the §4Handwork§r panel, then pick Handle Stone Hammer on the Hafting tab$(br)$(li)Missing materials? Chop a tree and knap a couple of cobbles first"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "forgeborneodyssey:stone_chisel_crafting",
-      "text": "§3Stone Chisel§r$(br)For fine carving.$(br)Used for carving finished products from metal."
+      "text": "§3Stone Chisel§r$(br)A narrow edge for fine work: it cuts needles and grooved strips out of metal on an anvil."
     },
     {
       "type": "patchouli:crafting",
@@ -31,7 +36,7 @@
     {
       "type": "patchouli:crafting",
       "recipe": "forgeborneodyssey:flint_shovel_crafting",
-      "text": "§3Flint Shovel§r$(br)Right-click sand/gravel to extract raw clay. Right-click dirt to dig a kiln pit."
+      "text": "§3Flint Shovel§r$(br)Right-click clay, mud, claystone or mudstone to extract raw clay. Right-click dirt to dig a kiln pit."
     },
     {
       "type": "patchouli:crafting",
@@ -39,20 +44,40 @@
       "text": "§3Flint Sickle§r$(br)Right-click grass to obtain grass fiber, same efficiency as the flint knife."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "forgeborneodyssey:wooden_clamp_crafting",
-      "text": "§3Wooden Clamp (Tongs)§r$(br)§cCRITICAL:§r Must use this to pick up hot items from fire pits! Bare hands will burn you."
+      "type": "patchouli:text",
+      "title": "Polished Stone Adze",
+      "text": "§3Polished Stone Adze§r$(br)A bit mounted crosswise: useless for splitting, but nothing shaves wood flatter.$(br2)$(li)Knap a §4stone adze blank§r off the last tab$(br)$(li)Seat it on a §3watered grindstone§r and grind bare-handed 6 times → §4polished adze head§r$(br)$(li)Press §4V§r and haft a stick on the Hafting tab → Polished Stone Adze$(br2)On the carpentry stump it shaves the same plank stock in 3 hits where an axe needs 4 - but it cannot split a log into firewood."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Polished Stone Shovel and Sickle",
+      "text": "§3Polished Stone Shovel§r: a broad bit that bites soil, quicker on sod and dirt than flint and it lasts far longer.$(br2)§3Polished Stone Sickle§r: a curved blade that opens a clump of grass in one pass and yields more fibre than the flint sickle.$(br2)$(li)Pick the §4stone shovel blank§r or §4stone sickle blank§r on the last knapping tab$(br)$(li)Seat it on a §3watered grindstone§r and grind bare-handed 6 times → §4polished shovel head§r / §4polished sickle head§r$(br)$(li)Press §4V§r and haft a stick on the Hafting tab → Polished Stone Shovel / Sickle$(br2)Both take birch tar and fiber rope - the same hafting kit as the axe and the adze."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Wooden Tongs",
+      "text": "§cAnything in a fire pit comes out with these.§r Reach in bare-handed and you catch fire.$(br2)$(li)Sticks: §4sneak + right-click§r to wedge a log or a flexible branch on the §3Carpentry Stump§r, then shave it down with a knife (the same sneak + right-click takes it back)$(br)$(li)Lash two sticks corner to corner: press §4V§r for the §4Handwork§r panel and pick Wooden Tongs on the Hafting tab"
     },
     {
       "type": "patchouli:text",
       "title": "About Birch Tar",
-      "text": "§4Note:§r Advanced tools like the flint knife, flint shovel, flint sickle, and stone spear require §4Birch Tar§r as an adhesive.$(br2)Birch tar is extracted from birch bark using a §4Tar Kiln§r:$(br)$(li)Right-click §3Birch Logs§r with a crude flint knife to strip bark$(br)$(li)Place birch bark in a tar kiln and fire it$(br)$(li)Obtain birch tar for crafting$(br2)For detailed steps, read §3Tar Kiln & Birch Tar§r in the §3Kilns§r category."
+      "text": "The flint knife, flint shovel, stone sickle and stone spear all need §4birch tar§r to hold together.$(br2)Tar is cooked out of birch bark:$(br)$(li)right-click §3birch logs§r with a crude flint knife to strip the bark$(br)$(li)put the bark in a tar kiln$(br)$(li)what comes out is birch tar$(br2)See Tar Kiln under Kilns & Fire."
     },
     {
       "type": "patchouli:text",
       "title": "Tool Usage Tips",
-      "text": "$(li)§4Hammer + Anvil:§r Left-click on anvil to forge metal$(br)$(li)§4Axe + Anvil:§r Right-click on anvil to bend metal sheets$(br)$(li)§4Chisel + Anvil:§r Left-click on anvil to carve finished products$(br)$(li)§4Flint Shovel:§r Right-click sand for clay, dirt for kiln pit$(br)$(li)§4Flint Knife:§r Right-click grass for grass fiber, birch logs for bark$(br)$(li)§4Wooden Clamp:§r Always use for hot items!"
+      "text": "$(li)§4hammer + anvil§r: right-click to forge$(br)$(li)§4axe + anvil§r: right-click to bend a sheet over$(br)$(li)§4chisel + anvil§r: right-click to cut fine pieces$(br)$(li)§4stone block + anvil§r: empty hand + right-click to pick a shape, then a chisel or hammer + right-click to work it into slab, stairs or wall$(br)$(li)§4flint shovel§r: right-click sand for clay, sneak + right-click dirt for a kiln pit$(br)$(li)§4flint knife§r: sneak + right-click grass for fiber, birch logs for bark$(br)$(li)§4wooden tongs§r: the only way to handle hot work"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Dressing Stone",
+      "text": "Stone blocks go on the anvil too — what comes off is stock, not an edge.$(br2)$(li)Right-click the anvil with a §4stone block§r to set it down$(br)$(li)Right-click again with an §4empty hand§r to open the §4stone dressing§r panel$(br)$(li)Pick the shape you want and confirm$(br)$(li)Close the panel, take that tool and right-click the anvil to cut it$(br2)Picking only fixes the shape. The block stays on the anvil, whole."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Two Pieces from One Block",
+      "text": "$(li)§3slab§r: stone chisel two, bronze chisel three, hammer four$(br)$(li)§3stairs§r: bronze chisel three at best; stone chisel and hammer four each$(br)$(li)§3wall§r: hammer three; bronze chisel four, stone chisel five$(br2)All three tools will do the job — they just suit different cuts. The narrow stone chisel splits a slab best, the bronze chisel trims stairs cleanest, the heavy hammer packs a wall. An ill-suited tool still works, it just costs a strike or two more.$(br2)One block yields two pieces. Only the shapes this stone actually has are listed; nothing else shows up.$(br2)Anything outside those three tools just answers with a line — the block is untouched and nothing wears. A weak strike does not count. Change your mind half way, or swap to another tool, and the earlier strikes are wasted. To take the block back, sneak and use an empty hand."
     }
   ],
-  "sortnum": 0
+  "sortnum": 2
 }

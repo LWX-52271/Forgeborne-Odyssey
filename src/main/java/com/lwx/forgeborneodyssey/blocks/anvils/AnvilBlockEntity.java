@@ -2,12 +2,15 @@ package com.lwx.forgeborneodyssey.blocks.anvils;
 
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
-import com.lwx.forgeborneodyssey.quality.QualityHelper;
+import com.lwx.forgeborneodyssey.items.BronzeCasting;
+import com.lwx.forgeborneodyssey.quality.AlloyMix;
 import com.lwx.forgeborneodyssey.quality.QualityHelper;
 import com.lwx.forgeborneodyssey.util.PlayerStrengthManager;
 import com.lwx.forgeborneodyssey.world.OreGrade;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.nbt.CompoundTag;
@@ -54,35 +57,86 @@ public class AnvilBlockEntity extends BlockEntity {
     private long knappingLastHitTick = 0;  // 上次敲击的tick，用于检测连续急敲
     private int knappingFragility = 0;    // 急敲脆弱度 0-100，达到100则碎裂
     private static final int RAPID_HIT_THRESHOLD = 10; // 间隔低于此值视为急敲（0.5秒）
+
+    /** 一片燧石片的固定质量（克）：固定值才能叠成一格，负重按件数累加 */
+    private static final double FLINT_FLAKE_GRAMS = 12.0;
+
+    // 石作形状（P5）：石块上砧，石凿剖半砖、青铜凿裁楼梯、石锤夯成墙
+    public static final int SHAPE_SLAB = 0;
+    public static final int SHAPE_STAIRS = 1;
+    public static final int SHAPE_WALL = 2;
+
+    /** 力气不够时只报一句，别每一下都刷屏——同一玩家 2 秒内才提示一次。 */
+    private static final java.util.Map<java.util.UUID, Long> LAST_TIRED_MSG = new java.util.HashMap<>();
+    private static final long TIRED_MSG_INTERVAL = 40L;
+
+    /**
+     * 负重压得挥不动时的统一提示：带上负重/上限的数字，玩家才知道该放下东西，
+     * 而不是以为石砧卡了。只影响提示频率，不影响失手判定。
+     */
+    private static void reportTiredSwing(net.minecraft.world.entity.player.Player player) {
+        long now = player.level().getGameTime();
+        Long last = LAST_TIRED_MSG.get(player.getUUID());
+        if (last != null && now - last < TIRED_MSG_INTERVAL) {
+            return;
+        }
+        if (LAST_TIRED_MSG.size() > 128) {
+            LAST_TIRED_MSG.clear();
+        }
+        LAST_TIRED_MSG.put(player.getUUID(), now);
+        double loadKg = PlayerStrengthManager.calculateTotalWeight(player) / 1000.0;
+        double capKg = PlayerStrengthManager.getMaxCarryCapacity(player) / 1000.0;
+        player.displayClientMessage(Component.translatable(
+            "message.forgeborneodyssey.anvil.ineffective_hit",
+            String.format(java.util.Locale.ROOT, "%.1f", loadKg),
+            String.format(java.util.Locale.ROOT, "%.1f", capKg)
+        ), true);
+    }
+    private static final int SHAPE_OUTPUT = 2; // 一块石头出两件
+
+    // 三种石作工具都能整，只是下数不同（下标就是工具序号）：顺手的那件最省，别的多敲
+    public static final int TOOL_STONE_CHISEL = 0;
+    public static final int TOOL_BRONZE_CHISEL = 1;
+    public static final int TOOL_STONE_HAMMER = 2;
+    /** {@code [变体][工具]} 敲几下成型。 */
+    private static final int[][] SHAPE_HITS = {
+        {2, 3, 4}, // 半砖：石凿剖最快
+        {4, 3, 4}, // 楼梯：青铜凿最省
+        {5, 4, 3}, // 墙：石锤夯最快
+    };
+
+    private int shapeCount = 0; // 当前形状的凿击次数
+    private int shapeKind = -1; // 正在整的形状，-1 = 无
+    private int shapeToolKind = -1; // 正在用它整石头的工具（TOOL_*），-1 = 无
+    /** 剥片时随碎屑丢掉的质量（克） */
+    private static final double FLINT_CHIP_WASTE_GRAMS = 43.0;
     
     // 矿碎块 -> 对应颗粒的映射表（不含锡）
-    private static final Map<Item, Item> ORE_CHUNK_TO_GRAIN = new HashMap<>();
-    
-    static {
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_CHALCOPYRITE.get(), ModItems.CHALCOPYRITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_BORNITE.get(), ModItems.BORNITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_CHALCOCITE.get(), ModItems.CHALCOCITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_COVELLITE.get(), ModItems.COVELLITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_CUBANITE.get(), ModItems.CUBANITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_MALACHITE.get(), ModItems.MALACHITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_AZURITE.get(), ModItems.AZURITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_CUPRITE.get(), ModItems.CUPRITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_TENORITE.get(), ModItems.TENORITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_CHALCANTHITE.get(), ModItems.CHALCANTHITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_BROCHANTITE.get(), ModItems.BROCHANTITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_MIXED_COPPER.get(), ModItems.MIXED_COPPER_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_NATIVE_COPPER.get(), ModItems.NATIVE_COPPER_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_TETRAHEDRITE.get(), ModItems.TETRAHEDRITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_TENNANTITE.get(), ModItems.TENNANTITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_TORBERNITE.get(), ModItems.TORBERNITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_CUPROVANADITE.get(), ModItems.CUPROVANADITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_CHRYSOCOLLA.get(), ModItems.CHRYSOCOLLA_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_MAGNETITE.get(), ModItems.MAGNETITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_SCHEELITE.get(), ModItems.SCHEELITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_GALENA.get(), ModItems.GALENA_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_SPHALERITE.get(), ModItems.SPHALERITE_GRAIN.get());
-        ORE_CHUNK_TO_GRAIN.put(ModItems.RAW_MOLYBDENITE.get(), ModItems.MOLYBDENITE_GRAIN.get());
-    }
+    private static final Map<Item, Item> ORE_CHUNK_TO_GRAIN = new HashMap<>() {{
+        put(ModItems.RAW_CHALCOPYRITE.get(), ModItems.CHALCOPYRITE_GRAIN.get());
+        put(ModItems.RAW_BORNITE.get(), ModItems.BORNITE_GRAIN.get());
+        put(ModItems.RAW_CHALCOCITE.get(), ModItems.CHALCOCITE_GRAIN.get());
+        put(ModItems.RAW_COVELLITE.get(), ModItems.COVELLITE_GRAIN.get());
+        put(ModItems.RAW_CUBANITE.get(), ModItems.CUBANITE_GRAIN.get());
+        put(ModItems.RAW_MALACHITE.get(), ModItems.MALACHITE_GRAIN.get());
+        put(ModItems.RAW_AZURITE.get(), ModItems.AZURITE_GRAIN.get());
+        put(ModItems.RAW_CUPRITE.get(), ModItems.CUPRITE_GRAIN.get());
+        put(ModItems.RAW_TENORITE.get(), ModItems.TENORITE_GRAIN.get());
+        put(ModItems.RAW_CHALCANTHITE.get(), ModItems.CHALCANTHITE_GRAIN.get());
+        put(ModItems.RAW_BROCHANTITE.get(), ModItems.BROCHANTITE_GRAIN.get());
+        put(ModItems.RAW_MIXED_COPPER.get(), ModItems.MIXED_COPPER_GRAIN.get());
+        put(ModItems.RAW_NATIVE_COPPER.get(), ModItems.NATIVE_COPPER_GRAIN.get());
+        put(ModItems.RAW_TETRAHEDRITE.get(), ModItems.TETRAHEDRITE_GRAIN.get());
+        put(ModItems.RAW_TENNANTITE.get(), ModItems.TENNANTITE_GRAIN.get());
+        put(ModItems.RAW_TORBERNITE.get(), ModItems.TORBERNITE_GRAIN.get());
+        put(ModItems.RAW_CUPROVANADITE.get(), ModItems.CUPROVANADITE_GRAIN.get());
+        put(ModItems.RAW_CHRYSOCOLLA.get(), ModItems.CHRYSOCOLLA_GRAIN.get());
+        put(ModItems.RAW_MAGNETITE.get(), ModItems.MAGNETITE_GRAIN.get());
+        put(ModItems.RAW_SCHEELITE.get(), ModItems.SCHEELITE_GRAIN.get());
+        put(ModItems.RAW_GALENA.get(), ModItems.GALENA_GRAIN.get());
+        put(ModItems.RAW_SPHALERITE.get(), ModItems.SPHALERITE_GRAIN.get());
+        put(ModItems.RAW_MOLYBDENITE.get(), ModItems.MOLYBDENITE_GRAIN.get());
+    }};
 
     // 石器打制产出权重表（燧石片修整 → 小工具，刀头最常见，镰刀头最稀有）
     private static final java.util.List<KnappingOutput> KNAPPING_OUTPUTS = java.util.List.of(
@@ -145,6 +199,11 @@ public class AnvilBlockEntity extends BlockEntity {
             return true;
         }
 
+        // 允许放置青铜毛坯：范铸出来还要在砧上冷锻定型
+        if (stack.is(ModItems.BRONZE_BLANK.get())) {
+            return true;
+        }
+
         // 允许放置燧石砾石、石核或燧石片，用于石器打制
         if (stack.is(ModItems.SURFACE_COBBLESTONE_BLOCK_ITEM.get()) ||
             stack.is(ModItems.FLINT_PEBBLE.get()) ||
@@ -152,7 +211,14 @@ public class AnvilBlockEntity extends BlockEntity {
             stack.is(ModItems.FLINT_FLAKE.get())) {
             return true;
         }
+
+        // 石作：凡是带了「板 / 台阶 / 墙」配套件的石块，都能上砧整形状（P5）
+        if (isShapeable(stack)) {
+            return true;
+        }
         
+        // 允许放置青铜毛坯：范铸出来还要在砧上冷锻定型
+
         // 允许放置所有与锻打有关的金属物品
         return stack.is(ModItems.GOLD_BILLET.get()) ||
                stack.is(ModItems.SILVER_BILLET.get()) ||
@@ -206,6 +272,310 @@ public class AnvilBlockEntity extends BlockEntity {
         return ORE_CHUNK_TO_GRAIN.containsKey(stack.getItem());
     }
 
+    /**
+     * 石块 → 板 / 台阶 / 墙 的配套件。按名字推：去掉末尾的 {@code _block}，再拼 {@code _slab} / {@code _stairs} / {@code _wall}。
+     */
+    private static ItemStack shapeOf(ItemStack base, int kind) {
+        if (base.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(base.getItem());
+        if (id == null) {
+            return ItemStack.EMPTY;
+        }
+        String path = id.getPath();
+        if (path.endsWith("_block")) {
+            path = path.substring(0, path.length() - "_block".length());
+        }
+        String suffix = kind == SHAPE_SLAB ? "_slab" : kind == SHAPE_STAIRS ? "_stairs" : "_wall";
+        Item shaped = BuiltInRegistries.ITEM.get(new ResourceLocation(id.getNamespace(), path + suffix));
+        return shaped == net.minecraft.world.item.Items.AIR ? ItemStack.EMPTY : new ItemStack(shaped);
+    }
+
+    /** 这块石头能不能整形状（有配套的板就算能）。 */
+    public static boolean isShapeable(ItemStack stack) {
+        return !shapeOf(stack, SHAPE_SLAB).isEmpty();
+    }
+
+    /** 这件工具整这个变体得敲几下；-1 = 变体或工具不在表里。 */
+    private static int shapeHits(int kind, int toolKind) {
+        if (kind < SHAPE_SLAB || kind > SHAPE_WALL) {
+            return -1;
+        }
+        if (toolKind < TOOL_STONE_CHISEL || toolKind > TOOL_STONE_HAMMER) {
+            return -1;
+        }
+        return SHAPE_HITS[kind][toolKind];
+    }
+
+    private static String shapeNameKey(int kind) {
+        return kind == SHAPE_SLAB ? "slab" : kind == SHAPE_STAIRS ? "stairs" : "wall";
+    }
+
+    /** 这个变体最省的那件工具要敲几下（面板与提示写这个数）。 */
+    public static int shapeHitsOf(int kind) {
+        int best = 0;
+        for (int toolKind = TOOL_STONE_CHISEL; toolKind <= TOOL_STONE_HAMMER; toolKind++) {
+            int hits = shapeHits(kind, toolKind);
+            if (hits > 0 && (best == 0 || hits < best)) {
+                best = hits;
+            }
+        }
+        return best;
+    }
+
+    /** 这件工具整这个变体得敲几下；-1 = 这件不是石作工具。 */
+    public static int shapeHitsOf(int kind, ItemStack tool) {
+        return shapeHits(kind, shapeToolKind(tool));
+    }
+
+    /** 三种工具各敲几下，顺序 石凿 / 青铜凿 / 石锤——面板行尾一次写全。 */
+    public static int[] shapeHitsAll(int kind) {
+        return new int[] {
+            shapeHits(kind, TOOL_STONE_CHISEL),
+            shapeHits(kind, TOOL_BRONZE_CHISEL),
+            shapeHits(kind, TOOL_STONE_HAMMER)
+        };
+    }
+
+    /** 敲出来的成品：面板拿它画图标，服务端拿它发东西。 */
+    public static ItemStack shapeResultOf(ItemStack base, int kind) {
+        return shapeOf(base, kind);
+    }
+
+    /** 面板里这一行该叫什么。 */
+    public static Component shapeName(int kind) {
+        return Component.translatable("message.forgeborneodyssey.anvil.shape." + shapeNameKey(kind));
+    }
+
+    /** 这个变体最省的工具（面板拿它画推荐）。 */
+    public static ItemStack shapeTool(int kind) {
+        int best = -1;
+        int bestHits = 0;
+        for (int toolKind = TOOL_STONE_CHISEL; toolKind <= TOOL_STONE_HAMMER; toolKind++) {
+            int hits = shapeHits(kind, toolKind);
+            if (hits > 0 && (best < 0 || hits < bestHits)) {
+                best = toolKind;
+                bestHits = hits;
+            }
+        }
+        return best < 0 ? ItemStack.EMPTY : shapeToolStackOf(best);
+    }
+
+    /** 某个工具序号的物品。 */
+    public static ItemStack shapeToolStackOf(int toolKind) {
+        return switch (toolKind) {
+            case TOOL_STONE_CHISEL -> new ItemStack(ModItems.STONE_CHISEL.get());
+            case TOOL_BRONZE_CHISEL -> new ItemStack(ModItems.BRONZE_CHISEL.get());
+            case TOOL_STONE_HAMMER -> new ItemStack(ModItems.HANDLE_STONE_HAMMER.get());
+            default -> ItemStack.EMPTY;
+        };
+    }
+
+    /** 这件工具是哪种石作工具（{@code TOOL_*}）；不是石作工具返回 -1。 */
+    public static int shapeToolKind(ItemStack tool) {
+        if (tool.isEmpty()) {
+            return -1;
+        }
+        if (tool.is(ModItems.STONE_CHISEL.get())) {
+            return TOOL_STONE_CHISEL;
+        }
+        if (tool.is(ModItems.BRONZE_CHISEL.get())) {
+            return TOOL_BRONZE_CHISEL;
+        }
+        if (tool.is(ModItems.HANDLE_STONE_HAMMER.get())) {
+            return TOOL_STONE_HAMMER;
+        }
+        return -1;
+    }
+
+    /** 能不能拿来整石头（三种之一）。 */
+    public static boolean isShapingTool(ItemStack tool) {
+        return shapeToolKind(tool) >= 0;
+    }
+
+    /** 这块石头做得出来的变体（有配套件的才算），顺序 板 / 台阶 / 矮墙。 */
+    public static java.util.List<Integer> shapeVariants(ItemStack base) {
+        java.util.List<Integer> kinds = new java.util.ArrayList<>(3);
+        if (base.isEmpty()) {
+            return kinds;
+        }
+        for (int kind = SHAPE_SLAB; kind <= SHAPE_WALL; kind++) {
+            if (!shapeOf(base, kind).isEmpty()) {
+                kinds.add(kind);
+            }
+        }
+        return kinds;
+    }
+
+    /** 面板里定下的是哪个变体；-1 = 还没选。 */
+    public int getShapeKind() {
+        return shapeKind;
+    }
+
+    /** 面板里选定一个变体（服务端）。换样子就把凿击进度清零。 */
+    public void selectShapeKind(int kind) {
+        if (level == null || level.isClientSide) return;
+        if (kind < SHAPE_SLAB || kind > SHAPE_WALL) return;
+        if (!isShapeable(storedItem) || shapeOf(storedItem, kind).isEmpty()) return;
+
+        if (this.shapeKind != kind) {
+            this.shapeKind = kind;
+            this.shapeCount = 0;
+            this.shapeToolKind = -1;
+        }
+        setChanged();
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
+
+    /**
+     * 石作：凿子或锤子把砧上的石块整成石板 / 台阶 / 矮墙。整一块扣一块石头，出 {@link #SHAPE_OUTPUT} 件。
+     *
+     * <p>动手之前先在面板里定好样子（{@link #selectShapeKind(int)}）；石凿、青铜凿、带柄石锤三件都能整，
+     * 只是各自顺手的那件最省，别的多敲几下一两下（见 {@link #SHAPE_HITS}）。手上不是这三件之一，
+     * 就只提醒一句，石头与耐久都不动；中途换工具，这一块的下数从头算。</p>
+     */
+    public boolean handleStoneShaping(ServerPlayer player, ItemStack tool) {
+        if (level == null || level.isClientSide) return false;
+        if (storedItem.isEmpty()) return false;
+        if (!isShapeable(storedItem)) {
+            player.displayClientMessage(
+                Component.translatable("message.forgeborneodyssey.anvil.cannot_shape_this_item"),
+                true
+            );
+            return false;
+        }
+
+        int kind = this.shapeKind;
+        if (kind < SHAPE_SLAB || kind > SHAPE_WALL || shapeOf(storedItem, kind).isEmpty()) {
+            player.displayClientMessage(
+                Component.translatable("message.forgeborneodyssey.anvil.shape_choose_first"),
+                true
+            );
+            return false;
+        }
+        // 三种石作工具都能整，只是下数不同：中途换工具，这一块从头数
+        int toolKind = shapeToolKind(tool);
+        if (toolKind < 0) {
+            player.displayClientMessage(
+                Component.translatable("message.forgeborneodyssey.anvil.shape_wrong_tool"),
+                true
+            );
+            return false;
+        }
+        if (this.shapeToolKind != toolKind) {
+            this.shapeToolKind = toolKind;
+            this.shapeCount = 0;
+        }
+        int required = shapeHits(kind, toolKind);
+
+        // 手上的力气不够，这一下白挥（与雕刻同一条规则）
+        float forgeEfficiency = PlayerStrengthManager.getForgingEfficiencyMultiplier(player);
+        if (level.random.nextFloat() >= forgeEfficiency) {
+            reportTiredSwing(player);
+            playShapeFeedback(kind, storedItem, required, false);
+            return false;
+        }
+
+        this.shapeCount++;
+        playShapeFeedback(kind, storedItem, required, true);
+
+        if (this.shapeCount >= required) {
+            ItemStack shaped = shapeOf(storedItem, kind);
+            if (shaped.isEmpty()) {
+                // 理论上到不了：面板只列这块石头真有的变体。真到了这儿就一块不扣、一条不出，
+                // 绝不能把 EMPTY 当成成品——EMPTY.setCount(2) 会变成一个「空气 ×2」的 ItemEntity
+                player.displayClientMessage(
+                    Component.translatable("message.forgeborneodyssey.anvil.cannot_shape_this_item"),
+                    true
+                );
+                return false;
+            }
+            shaped.setCount(SHAPE_OUTPUT);
+            // 名字得在丢之前取好：dropItemStack 把这个栈交给掉落物实体后，这个对象可能被搬空，
+            // 事后再 getHoverName() 就只剩「空气」（同 Inventory#add 吃掉传进去那份栈的老坑）
+            Component shapedName = shaped.getHoverName();
+            storedItem.shrink(1);
+            if (storedItem.isEmpty()) {
+                storedItem = ItemStack.EMPTY;
+            }
+            net.minecraft.world.Containers.dropItemStack(level,
+                worldPosition.getX() + 0.5, worldPosition.getY() + 1.05, worldPosition.getZ() + 0.5, shaped);
+            // 成品落到砧面上：石头轻响一声，不要金属感（原来用 ANVIL_PLACE 听着像铁砧落地）
+            level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.STONE_PLACE,
+                net.minecraft.sounds.SoundSource.BLOCKS, 0.85f, 1.15f);
+            player.displayClientMessage(
+                Component.translatable("message.forgeborneodyssey.anvil.shaped", shapedName, SHAPE_OUTPUT),
+                true
+            );
+            this.shapeCount = 0;
+            this.shapeKind = -1;
+            this.shapeToolKind = -1;
+        } else {
+            player.displayClientMessage(
+                Component.translatable("message.forgeborneodyssey.anvil.shape_progress",
+                    Component.translatable("message.forgeborneodyssey.anvil.shape." + shapeNameKey(kind)),
+                    this.shapeCount, required),
+                true
+            );
+        }
+
+        setChanged();
+        if (level != null) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+        return true;
+    }
+
+    /**
+     * 石作每一锤的反馈：石击声 + 石屑飞溅（手臂挥动由入口负责：凿子走 {@code Block#use}，锤子走 ForgingHitPacket）。
+     *
+     * <p>收尾那一锤（{@code shapeCount >= required}）石屑更多、敲得更实更重，让「整成了」这一下看得出来；
+     * 力气不济的白挥只给闷响与少量粉尘。石屑取砧上这块石头本身的贴图，岩石色自然跟着材质走。</p>
+     *
+     * @param source 砧上那块石头（调用方在 shrink 之前传进来）
+     * @param required 这件工具当下要敲几下（三种工具各不相同）
+     * @param effective false = 白挥
+     */
+    private void playShapeFeedback(int kind, ItemStack source, int required, boolean effective) {
+        if (level == null) return;
+
+        if (!effective) {
+            level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.STONE_HIT,
+                net.minecraft.sounds.SoundSource.BLOCKS, 0.3f, 0.55f);
+            if (level instanceof ServerLevel serverLevel) {
+                serverLevel.sendParticles(ParticleTypes.SMOKE,
+                    worldPosition.getX() + 0.5D, worldPosition.getY() + 1.0D, worldPosition.getZ() + 0.5D,
+                    2, 0.12D, 0.04D, 0.12D, 0.01D);
+            }
+            return;
+        }
+
+        boolean finishing = this.shapeCount >= required;
+        float pitch = 0.9f + kind * 0.06f + level.random.nextFloat() * 0.1f;
+        // 收尾也是「这一锤敲下去」，不该听成石头碎了：只把这一下敲实、敲重一点
+        level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.STONE_HIT,
+            net.minecraft.sounds.SoundSource.BLOCKS, finishing ? 1.0f : 0.85f, finishing ? pitch - 0.06f : pitch);
+
+        if (!(level instanceof ServerLevel serverLevel)) return;
+        if (source.isEmpty()) return;
+        // 石块取它自己的方块贴图当碎屑（比物品粒子更像石渣），非方块物品退回物品粒子
+        net.minecraft.core.particles.ParticleOptions chips =
+            source.getItem() instanceof net.minecraft.world.item.BlockItem blockItem
+                ? new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, blockItem.getBlock().defaultBlockState())
+                : new ItemParticleOption(ParticleTypes.ITEM, source.copy());
+
+        int count = finishing ? 14 : 6 + level.random.nextInt(3);
+        double spread = finishing ? 0.45D : 0.3D;
+        serverLevel.sendParticles(
+            chips,
+            worldPosition.getX() + 0.5D,
+            worldPosition.getY() + 1.02D,
+            worldPosition.getZ() + 0.5D,
+            count, spread, 0.12D, spread, finishing ? 0.22D : 0.12D
+        );
+    }
+
     public void setStoredItem(ItemStack stack) {
         if (!stack.isEmpty()) {
             QualityHelper.ensurePhysicalWeight(stack);
@@ -229,6 +599,9 @@ public class AnvilBlockEntity extends BlockEntity {
             this.isCoreShaping = false;
             this.knappingFragility = 0;
             this.knappingLastHitTick = 0;
+            this.shapeCount = 0;
+            this.shapeKind = -1;
+            this.shapeToolKind = -1;
         }
         
         setChanged();
@@ -243,6 +616,18 @@ public class AnvilBlockEntity extends BlockEntity {
     public void handleForgingHit(ServerPlayer player, ItemStack hammer, float offsetX, float offsetZ, boolean sneaking) {
         if (level == null || level.isClientSide) return;
         if (storedItem.isEmpty()) return;
+
+        // 石块：面板里定好样子之后才动手（P5 石作；石锤对应矮墙）
+        if (isShapeable(storedItem)) {
+            handleStoneShaping(player, hammer);
+            return;
+        }
+
+        // 青铜毛坯：范里出来的毛坯还要在砧上冷锻定型
+        if (storedItem.is(ModItems.BRONZE_BLANK.get())) {
+            handleBlankForging(player, hammer, offsetX, offsetZ);
+            return;
+        }
         
         // 检查是否为矿碎块，进行矿石破碎
         if (isRawOreChunk(storedItem)) {
@@ -324,10 +709,7 @@ public class AnvilBlockEntity extends BlockEntity {
         boolean effectiveHit = level.random.nextFloat() < forgeEfficiency;
         if (!effectiveHit) {
             this.hitCount--;
-            player.displayClientMessage(
-                net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.anvil.ineffective_hit"),
-                true
-            );
+            reportTiredSwing(player);
             setChanged();
             if (level != null) {
                 level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
@@ -349,6 +731,7 @@ public class AnvilBlockEntity extends BlockEntity {
             new com.lwx.forgeborneodyssey.network.ForgingSparkPacket(worldPosition, offsetX, offsetZ)
         );
         
+
         // 检查是否为金属弯片的锻造（6次转换为金属斧头）
         boolean isCurveForging = storedItem.is(ModItems.COPPER_CURVE.get()) ||
                                 storedItem.is(ModItems.SILVER_CURVE.get()) ||
@@ -397,6 +780,62 @@ public class AnvilBlockEntity extends BlockEntity {
     }
     
     /**
+     * 冷锻青铜毛坯：范只铸出个大概的形，边棱、柄孔、锋口都得在石砧上敲出来。
+     * 毛坯刚出范还烫着，热着敲会敲裂——得等它凉到 60 ℃ 以下。
+     */
+    private void handleBlankForging(ServerPlayer player, ItemStack hammer, float offsetX, float offsetZ) {
+        String form = BronzeCasting.formOf(storedItem);
+        if (form == null) {
+            player.displayClientMessage(
+                    Component.translatable("message.forgeborneodyssey.anvil.cannot_forging_this_item"), true);
+            return;
+        }
+        float heat = BronzeCasting.getBlankHeat(storedItem, level.getGameTime());
+        if (heat >= 60.0F) {
+            player.displayClientMessage(Component.translatable(
+                    "message.forgeborneodyssey.anvil.blank_too_hot", String.format("%.0f", heat)), true);
+            return;
+        }
+
+        player.causeFoodExhaustion(hammer.is(ModItems.HANDLE_STONE_HAMMER.get()) ? 0.2F : 0.4F);
+        this.hitCount++;
+        int need = BronzeCasting.hitsFor(form);
+
+        com.lwx.forgeborneodyssey.network.ModMessages.CHANNEL.send(
+                net.minecraftforge.network.PacketDistributor.NEAR.with(
+                        net.minecraftforge.network.PacketDistributor.TargetPoint.p(
+                                worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
+                                32.0, level.dimension())),
+                new com.lwx.forgeborneodyssey.network.ForgingSparkPacket(worldPosition, offsetX, offsetZ, 0.45F));
+
+        if (this.hitCount >= need) {
+            ItemStack product = BronzeCasting.productOf(form);
+            this.hitCount = 0;
+            if (!product.isEmpty()) {
+                // 毛坯敲成器：形变了，铜锡铅砷的比例不变——同一个坯上敲下来的东西
+                copyMix(product, storedItem);
+                setStoredItem(product);
+                player.displayClientMessage(Component.translatable(
+                        "message.forgeborneodyssey.anvil.blank_done", product.getHoverName()), true);
+                level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.ANVIL_USE,
+                        net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 1.0F);
+            }
+            return;
+        }
+
+        setChanged();
+        player.displayClientMessage(Component.translatable(
+                "message.forgeborneodyssey.anvil.forging_progress", this.hitCount, need, need - this.hitCount), true);
+        sendBlockUpdated();
+    }
+
+    private void sendBlockUpdated() {
+        if (level != null) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
+
+    /**
      * 处理矿石破碎敲击
      * 模拟夏朝人用石锤在石砧上手工破碎矿石的完整流程：
      * - 品质越高的矿石越致密，需要更多锤击才能碎裂
@@ -443,10 +882,7 @@ public class AnvilBlockEntity extends BlockEntity {
         boolean effectiveHit = level.random.nextFloat() < forgeEfficiency;
         if (!effectiveHit) {
             this.oreCrushCount--;
-            player.displayClientMessage(
-                Component.translatable("message.forgeborneodyssey.anvil.ineffective_hit"),
-                true
-            );
+            reportTiredSwing(player);
             setChanged();
             if (level != null) {
                 level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
@@ -711,10 +1147,7 @@ public class AnvilBlockEntity extends BlockEntity {
         boolean effectiveHit = level.random.nextFloat() < efficiency;
 
         if (!effectiveHit) {
-            player.displayClientMessage(
-                Component.translatable("message.forgeborneodyssey.anvil.ineffective_hit"),
-                true
-            );
+            reportTiredSwing(player);
             playKnappingFeedback(offsetX, offsetZ, false);
             setChanged();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
@@ -758,6 +1191,7 @@ public class AnvilBlockEntity extends BlockEntity {
             result = new ItemStack(ModItems.STONE_AXE_HEAD.get());
         }
         QualityHelper.inheritQualityWithLoss(result, storedItem, 0.10f);
+        copyMix(result, storedItem);
 
         net.minecraft.world.entity.item.ItemEntity itemEntity =
             new net.minecraft.world.entity.item.ItemEntity(
@@ -810,6 +1244,7 @@ public class AnvilBlockEntity extends BlockEntity {
         ItemStack oldStoredItem = this.storedItem;
         this.storedItem = new ItemStack(ModItems.STONE_CORE.get());
         QualityHelper.inheritQualityWithLoss(this.storedItem, oldStoredItem, 0.05f);
+        copyMix(this.storedItem, oldStoredItem);
         this.knappingPlatformCreated = true;
 
         int strengthLevel = com.lwx.forgeborneodyssey.util.PlayerStrengthManager.getStrengthLevel(player);
@@ -843,10 +1278,7 @@ public class AnvilBlockEntity extends BlockEntity {
         boolean effectiveHit = level.random.nextFloat() < efficiency;
 
         if (!effectiveHit) {
-            player.displayClientMessage(
-                Component.translatable("message.forgeborneodyssey.anvil.ineffective_hit"),
-                true
-            );
+            reportTiredSwing(player);
             playKnappingFeedback(offsetX, offsetZ, false);
             setChanged();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
@@ -908,10 +1340,7 @@ public class AnvilBlockEntity extends BlockEntity {
         boolean effectiveHit = level.random.nextFloat() < efficiency;
 
         if (!effectiveHit) {
-            player.displayClientMessage(
-                Component.translatable("message.forgeborneodyssey.anvil.ineffective_hit"),
-                true
-            );
+            reportTiredSwing(player);
             playKnappingFeedback(offsetX, offsetZ, false);
             setChanged();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
@@ -935,17 +1364,17 @@ public class AnvilBlockEntity extends BlockEntity {
 
     /**
      * 在石砧周围生成燧石片掉落物
-     * 质量守恒：源品质均分到每个产出物，含10%剥片损耗
+     * 一片燧石片固定 12 g（质量一致才能叠加）；剥片还会带走约 43 g 碎屑废料
      */
     private void spawnFlintFlakes(int count) {
         if (level == null) return;
-        double sourceWeight = QualityHelper.getWeightGrams(storedItem);
-        double perFlakeWeight = Math.max(0.01, sourceWeight * 0.90 / count);
-        double totalConsumed = perFlakeWeight * count;
+        double leftover = QualityHelper.getWeightGrams(storedItem);
 
         for (int i = 0; i < count; i++) {
+            double flakeWeight = FLINT_FLAKE_GRAMS;
+            leftover = Math.max(5.0, leftover - FLINT_FLAKE_GRAMS - FLINT_CHIP_WASTE_GRAMS);
             ItemStack flake = new ItemStack(ModItems.FLINT_FLAKE.get());
-            QualityHelper.setWeightGrams(flake, perFlakeWeight);
+            QualityHelper.setWeightGrams(flake, flakeWeight);
             net.minecraft.world.entity.item.ItemEntity flakeEntity =
                 new net.minecraft.world.entity.item.ItemEntity(
                     level,
@@ -964,8 +1393,7 @@ public class AnvilBlockEntity extends BlockEntity {
         }
 
         if (!storedItem.isEmpty()) {
-            double remaining = Math.max(0.01, sourceWeight - totalConsumed);
-            QualityHelper.setWeightGrams(storedItem, remaining);
+            QualityHelper.setWeightGrams(storedItem, leftover);
         }
     }
 
@@ -1044,6 +1472,7 @@ public class AnvilBlockEntity extends BlockEntity {
             result = new ItemStack(ModItems.FLINT_KNIFE_HEAD.get());
         }
         QualityHelper.inheritQualityWithLoss(result, storedItem, 0.05f);
+        copyMix(result, storedItem);
 
         net.minecraft.world.entity.item.ItemEntity itemEntity =
             new net.minecraft.world.entity.item.ItemEntity(
@@ -1086,7 +1515,7 @@ public class AnvilBlockEntity extends BlockEntity {
         int flakeCount = 1 + level.random.nextInt(2);
         for (int i = 0; i < flakeCount; i++) {
             ItemStack flake = new ItemStack(ModItems.FLINT_FLAKE.get());
-            QualityHelper.inheritQualityWithLoss(flake, storedItem, 0.10f);
+            QualityHelper.setWeightGrams(flake, FLINT_FLAKE_GRAMS);
             net.minecraft.world.entity.item.ItemEntity flakeEntity =
                 new net.minecraft.world.entity.item.ItemEntity(
                     level,
@@ -1359,10 +1788,7 @@ public class AnvilBlockEntity extends BlockEntity {
         boolean effectiveHit = level.random.nextFloat() < forgeEfficiency;
         if (!effectiveHit) {
             this.carveCount--;
-            player.displayClientMessage(
-                net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.anvil.ineffective_hit"),
-                true
-            );
+            reportTiredSwing(player);
             setChanged();
             if (level != null) {
                 level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
@@ -1663,6 +2089,7 @@ public class AnvilBlockEntity extends BlockEntity {
         }
     }
     
+
     /**
      * 处理锻造失败，掉落金属碎片
      */
@@ -1821,6 +2248,8 @@ public class AnvilBlockEntity extends BlockEntity {
         }
         tag.putInt("HitCount", hitCount);
         tag.putInt("CarveCount", carveCount);
+        tag.putInt("ShapeCount", shapeCount);
+        tag.putInt("ShapeKind", shapeKind);
         tag.putFloat("StretchFactor", stretchFactor);
         tag.putInt("OreCrushCount", oreCrushCount);
         tag.putInt("OreCrushRequired", oreCrushRequired);
@@ -1838,6 +2267,8 @@ public class AnvilBlockEntity extends BlockEntity {
         storedItem = tag.contains("Item") ? ItemStack.of(tag.getCompound("Item")) : ItemStack.EMPTY;
         hitCount = tag.getInt("HitCount");
         carveCount = tag.getInt("CarveCount");
+        shapeCount = tag.getInt("ShapeCount");
+        shapeKind = tag.contains("ShapeKind") ? tag.getInt("ShapeKind") : -1;
         stretchFactor = tag.getFloat("StretchFactor");
         oreCrushCount = tag.getInt("OreCrushCount");
         oreCrushRequired = tag.getInt("OreCrushRequired");
@@ -1897,5 +2328,17 @@ public class AnvilBlockEntity extends BlockEntity {
         } else {
             QualityHelper.inheritQuality(targetItem, sourceItem);
         }
+        // 成分也跟着走：反复加工掉的是重量与成色，铜锡铅砷各占多少不会因为再敲两下就变
+        copyMix(targetItem, sourceItem);
+    }
+
+    /** 源物品记着配比才抄；不记的（石头、燧石、旧存档里的老物件）不凭空添上。 */
+    private static void copyMix(ItemStack target, ItemStack source) {
+        if (target.isEmpty() || !AlloyMix.has(source)) {
+            return;
+        }
+        AlloyMix.set(target, AlloyMix.get(source));
+        // 纯度跟着同一块料走：范铸时挖进去的渣、浇出来的针眼一直带到底
+        AlloyMix.copyPurity(source, target);
     }
 }

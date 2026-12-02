@@ -68,13 +68,12 @@ public class DryingRackBlockEntity extends BlockEntity {
                     } else {
                         Item driedResult = getVanillaDryingResult(stack);
                         if (driedResult != null) {
-                            if (isGreenwareBlowpipe(stack) && isSunDrying) {
-                                entity.items[slot] = new ItemStack(ModItems.KILN_WASTE_SHARD.get(), getWasteShardCount(stack));
-                            } else {
-                                ItemStack driedStack = new ItemStack(driedResult);
-                                QualityHelper.inheritQuality(driedStack, stack);
-                                entity.items[slot] = driedStack;
+                            ItemStack driedStack = new ItemStack(driedResult);
+                            QualityHelper.inheritQuality(driedStack, stack);
+                            if (stack.is(ModItems.LIMED_HIDE.get())) {
+                                LimePitBlock.markDriedFromLime(driedStack);
                             }
+                            entity.items[slot] = driedStack;
                         }
                     }
                     entity.setChanged();
@@ -226,7 +225,6 @@ public class DryingRackBlockEntity extends BlockEntity {
         if (stack.is(Items.JUNGLE_LEAVES)) return Items.DEAD_BUSH;
         if (stack.is(Items.ACACIA_LEAVES)) return Items.DEAD_BUSH;
         if (stack.is(Items.DARK_OAK_LEAVES)) return Items.DEAD_BUSH;
-        if (stack.is(ModItems.GREENWARE_BLOWPIPE.get())) return ModItems.CERAMIC_BLOWPIPE.get();
         if (stack.is(ModItems.RAWHIDE.get())) return ModItems.DRIED_HIDE.get();
         if (stack.is(ModItems.LIMED_HIDE.get())) return ModItems.DRIED_HIDE.get();
         return null;
@@ -234,27 +232,32 @@ public class DryingRackBlockEntity extends BlockEntity {
 
     private static boolean isGreenwareItem(ItemStack stack) {
         return stack.is(ModItems.GREENWARE_CRUCIBLE.get()) ||
-                stack.is(ModItems.GREENWARE_MOLD.get()) ||
                 stack.is(ModItems.GREENWARE_BRICK.get()) ||
+                stack.is(ModItems.GREENWARE_BLOWPIPE.get()) ||
                 stack.is(ModItems.GREENWARE_STORAGE_POT.get()) ||
                 stack.is(ModItems.GREENWARE_WATER_JUG.get()) ||
                 stack.is(ModItems.GREENWARE_SPINNING_WHORL.get()) ||
-                stack.is(ModItems.GREENWARE_SLING_BULLET.get());
-    }
-
-    private static boolean isGreenwareBlowpipe(ItemStack stack) {
-        return stack.is(ModItems.GREENWARE_BLOWPIPE.get());
+                stack.is(ModItems.GREENWARE_SLING_BULLET.get()) ||
+                stack.is(ModItems.GREENWARE_LADLE.get()) ||
+                stack.is(ModItems.GREENWARE_INGOT_MOLD.get()) ||
+                stack.is(ModItems.MOLD_MASTER.get()) ||
+                stack.is(ModItems.WRAPPED_MOLD.get()) ||
+                stack.is(ModItems.MOLD_BLANK.get());
     }
 
     private static int getWasteShardCount(ItemStack stack) {
         if (stack.is(ModItems.GREENWARE_CRUCIBLE.get())) return 2;
-        if (stack.is(ModItems.GREENWARE_MOLD.get())) return 1;
         if (stack.is(ModItems.GREENWARE_BRICK.get())) return 4;
         if (stack.is(ModItems.GREENWARE_BLOWPIPE.get())) return 1;
         if (stack.is(ModItems.GREENWARE_STORAGE_POT.get())) return 2;
         if (stack.is(ModItems.GREENWARE_WATER_JUG.get())) return 2;
         if (stack.is(ModItems.GREENWARE_SLING_BULLET.get())) return 1;
+        if (stack.is(ModItems.GREENWARE_LADLE.get())) return 2;
+        if (stack.is(ModItems.GREENWARE_INGOT_MOLD.get())) return 2;
         if (stack.is(ModItems.GREENWARE_SPINNING_WHORL.get())) return 1;
+        if (stack.is(ModItems.MOLD_MASTER.get())) return 2;
+        if (stack.is(ModItems.WRAPPED_MOLD.get())) return 3;
+        if (stack.is(ModItems.MOLD_BLANK.get())) return 2;
         return 1;
     }
 

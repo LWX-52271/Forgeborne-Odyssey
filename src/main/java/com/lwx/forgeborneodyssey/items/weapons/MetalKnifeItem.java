@@ -2,6 +2,7 @@ package com.lwx.forgeborneodyssey.items.weapons;
 
 import com.google.common.collect.Multimap;
 import com.lwx.forgeborneodyssey.items.metalbillets.AbstractMetalBilletItem;
+import com.lwx.forgeborneodyssey.quality.AlloyMix;
 import com.lwx.forgeborneodyssey.quality.QualityHelper;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -137,11 +138,21 @@ public class MetalKnifeItem extends SwordItem {
     }
     
     @Override
+    public Component getName(ItemStack stack) {
+        // 青铜刀的名字跟着配比走（红铜刀 / 铅青铜刀）；铜刀、银刀、金刀仍用注册名
+        if (stack.is(com.lwx.forgeborneodyssey.core.registration.ModItems.BRONZE_KNIFE.get()) && AlloyMix.has(stack)) {
+            return AlloyMix.toolName(stack, com.lwx.forgeborneodyssey.items.BronzeCasting.FORM_KNIFE);
+        }
+        return super.getName(stack);
+    }
+
+    @Override
     public int getMaxDamage(ItemStack stack) {
         // 閺嶈宓佺痪顖氬娑撳骸浼愰懝鍝勫З閹浇顓哥粻妤佹付婢堆嗏偓鎰畽鎼达讣绱欑紒鐔剁閸忣剙绱￠敍?
         float purity = getPurity(stack) / 100.0f;
         int baseDurability = super.getMaxDamage(stack);
-        return QualityHelper.getDurability(baseDurability, purity, 0.5f);
+        // 成色（纯度）说的是这一块料好不好；铜锡配比说的是这一件能撑多久——两本账一起算
+        return AlloyMix.maxDamage(stack, QualityHelper.getDurability(baseDurability, purity, 0.5f));
     }
     
     @Override

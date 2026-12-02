@@ -1,0 +1,19 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "sewing",
+    "ingredients":  [
+                        {
+                            "item":  "forgeborneodyssey:dried_hide",
+                            "count":  2
+                        },
+                        {
+                            "item":  "forgeborneodyssey:fiber_rope",
+                            "count":  2
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:waterskin",
+                   "count":  1
+               },
+    "ticks":  100
+}

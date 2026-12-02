@@ -3,18 +3,32 @@ package com.lwx.forgeborneodyssey.util;
 import com.lwx.forgeborneodyssey.quality.QualityHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-
-import com.lwx.forgeborneodyssey.quality.QualityHelper;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 public class PlayerStrengthManager {
+
+    private static final Map<UUID, CachedWeight> WEIGHT_CACHE = new HashMap<>();
+
+    private static final class CachedWeight {
+        private final double grams;
+        private final long tick;
+
+        private CachedWeight(double grams, long tick) {
+            this.grams = grams;
+            this.tick = tick;
+        }
+    }
 
     public static final String KEY_STRENGTH = "forgeborneodyssey:strength";
     public static final String KEY_PROGRESS = "forgeborneodyssey:strength_progress";
@@ -173,7 +187,9 @@ public class PlayerStrengthManager {
 
     private static final float[] STRESS_MULTIPLIER = { 1.0f, 0.85f, 0.7f, 0.5f, 0.3f };
     private static final float[] COOLDOWN_MULTIPLIER = { 1.0f, 1.1f, 1.25f, 1.5f, 2.0f };
-    private static final float[] FORGING_MULTIPLIER = { 1.0f, 0.9f, 0.8f, 0.6f, 0.4f };
+    // 轻超重不再白挥：等级 1（≤1.25× 上限）也是 100%，只有明显负重才失手。
+    // 石作/雕刻一件只要 2–3 下，每下 10% 左右的失手率会让人感觉「挥不动」，故把曲线往后推一档。
+    private static final float[] FORGING_MULTIPLIER = { 1.0f, 1.0f, 0.92f, 0.8f, 0.6f };
     private static final float[] CAVEIN_BONUS = { 0.0f, 0.03f, 0.06f, 0.10f, 0.15f };
     private static final float[] CLIMB_MULTIPLIER = { 1.0f, 0.9f, 0.75f, 0.55f, 0.35f };
 
@@ -238,6 +254,23 @@ public class PlayerStrengthManager {
     }
 
     public static double calculateTotalWeight(Player player) {
+        // 同一 tick 内负重会被 WeightDebuffHandler、StrengthTrainingHandler 和 HUD 反复索取，
+        // 而每次都要遍历 41 格并递归解析容器 NBT，故按 tick 缓存一份。
+        long tick = player.level().getGameTime();
+        UUID id = player.getUUID();
+        CachedWeight cached = WEIGHT_CACHE.get(id);
+        if (cached != null && cached.tick == tick) {
+            return cached.grams;
+        }
+        double total = computeTotalWeight(player);
+        if (WEIGHT_CACHE.size() > 128) {
+            WEIGHT_CACHE.clear();
+        }
+        WEIGHT_CACHE.put(id, new CachedWeight(total, tick));
+        return total;
+    }
+
+    private static double computeTotalWeight(Player player) {
         double total = 0.0;
         Inventory inventory = player.getInventory();
 
@@ -252,16 +285,31 @@ public class PlayerStrengthManager {
         return total;
     }
 
+    /**
+     * 流体按 1 g/mB 当克数只对水碰巧合适：岩浆约 3 g/mB，熔融金属 7–9 g/mB。
+     */
+    private static double fluidGramsPerMb(FluidStack fluidStack) {
+        ResourceLocation key = ForgeRegistries.FLUIDS.getKey(fluidStack.getFluid());
+        String path = key == null ? "" : key.getPath();
+        if (path.contains("molten")) {
+            return 7.0;
+        }
+        if (path.equals("lava")) {
+            return 3.0;
+        }
+        return 1.0;
+    }
+
     private static double getStackWeight(ItemStack stack) {
         if (stack.isEmpty()) {
             return 0.0;
         }
-        double weight = 0.0;
+        // 不再要求栈上已有质量标签：原版物品，以及从创造模式、/give、箱子 shift 取出、
+        // 漏斗/发射器转移进来的物品都不经过拾取事件，若只认标签就会一直按 0 g 计重。
+        // getWeightForCalc 对未赋质量的栈会回退到档位计算并写回，等于顺手补齐。
+        double weight = QualityHelper.getWeightForCalc(stack) * stack.getCount();
         CompoundTag tag = stack.getTag();
         if (tag != null) {
-            if (tag.contains(QualityHelper.TAG_WEIGHT_GRAMS) || tag.contains(QualityHelper.TAG_MASS_TIER)) {
-                weight += QualityHelper.getWeightForCalc(stack) * stack.getCount();
-            }
             if (tag.contains("Items")) {
                 ListTag items = tag.getList("Items", CompoundTag.TAG_COMPOUND);
                 double contentsWeight = 0.0;
@@ -275,7 +323,7 @@ public class PlayerStrengthManager {
             if (tag.contains("Fluid")) {
                 FluidStack fluidStack = FluidStack.loadFluidStackFromNBT(tag.getCompound("Fluid"));
                 if (!fluidStack.isEmpty()) {
-                    weight += fluidStack.getAmount() * stack.getCount();
+                    weight += fluidStack.getAmount() * fluidGramsPerMb(fluidStack) * stack.getCount();
                 }
             }
         }

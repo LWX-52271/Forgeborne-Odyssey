@@ -1,0 +1,6 @@
+{
+  "parent": "forgeborneodyssey:block/roasting_pile_base",
+  "textures": {
+    "all": "forgeborneodyssey:block/roasting_pile_hot"
+  }
+}

@@ -1,0 +1,19 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "molding",
+    "ingredients":  [
+                        {
+                            "item":  "forgeborneodyssey:mold_clay",
+                            "count":  4
+                        },
+                        {
+                            "item":  "forgeborneodyssey:temper_grog",
+                            "count":  1
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:roasting_pile",
+                   "count":  1
+               },
+    "ticks":  80
+}

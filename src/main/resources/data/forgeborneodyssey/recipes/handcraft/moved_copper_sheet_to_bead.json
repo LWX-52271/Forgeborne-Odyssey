@@ -1,0 +1,15 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "dividing",
+    "ingredients":  [
+                        {
+                            "item":  "forgeborneodyssey:copper_sheet",
+                            "count":  1
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:copper_bead",
+                   "count":  4
+               },
+    "ticks":  40
+}

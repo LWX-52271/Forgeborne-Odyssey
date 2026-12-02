@@ -1,0 +1,15 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "dividing",
+    "ingredients":  [
+                        {
+                            "item":  "forgeborneodyssey:sand_chunk_small",
+                            "count":  4
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:sand_chunk",
+                   "count":  1
+               },
+    "ticks":  60
+}

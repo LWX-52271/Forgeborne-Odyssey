@@ -5,6 +5,8 @@ import com.lwx.forgeborneodyssey.blocks.SurfaceCobblestoneBlock;
 import com.lwx.forgeborneodyssey.blocks.TunnelSupportBlock;
 import com.lwx.forgeborneodyssey.geology.GeoStrataReplacer;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
+import com.lwx.forgeborneodyssey.geology.ModGeoBlocks;
+import com.lwx.forgeborneodyssey.geology.RockClass;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
 import com.lwx.forgeborneodyssey.core.registration.ModStructures;
 import com.lwx.forgeborneodyssey.quality.PurityTier;
@@ -66,8 +68,8 @@ public class ShaftMineRuinPiece extends StructurePiece {
     };
 
     private static final Block[] WALL_ROCKS = {
-        ModBlocks.SHALE_BLOCK.get(),
-        ModBlocks.LIMESTONE_BLOCK.get(),
+        ModGeoBlocks.getBlock(RockClass.SHALE),
+        ModGeoBlocks.getBlock(RockClass.LIMESTONE),
         Blocks.GRANITE,
         Blocks.ANDESITE
     };
@@ -1144,7 +1146,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
             } else if (r < 0.55f) {
                 putBlock(level, surfacePos, Blocks.GRAVEL.defaultBlockState());
             } else if (r < 0.7f) {
-                putBlock(level, surfacePos, ModBlocks.LIMESTONE_BLOCK.get().defaultBlockState());
+                putBlock(level, surfacePos, ModGeoBlocks.getBlock(RockClass.LIMESTONE).defaultBlockState());
             }
         }
 
@@ -1345,7 +1347,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
             new ItemStack(ModItems.SHALE_RUBBLE.get()),
             new ItemStack(ModItems.LIMESTONE_RUBBLE.get()),
             new ItemStack(ModItems.SANDSTONE_RUBBLE.get()),
-            new ItemStack(ModItems.MARBLE_RUBBLE.get()),
+            new ItemStack(ModItems.CHLORITE_RUBBLE.get()),
             new ItemStack(ModItems.QUARTZITE_RUBBLE.get()),
             new ItemStack(ModItems.GABBRO_RUBBLE.get())
         };
@@ -1430,7 +1432,7 @@ public class ShaftMineRuinPiece extends StructurePiece {
             new ItemStack(ModItems.SHALE_RUBBLE.get()),
             new ItemStack(ModItems.LIMESTONE_RUBBLE.get()),
             new ItemStack(ModItems.SANDSTONE_RUBBLE.get()),
-            new ItemStack(ModItems.MARBLE_RUBBLE.get()),
+            new ItemStack(ModItems.CHLORITE_RUBBLE.get()),
             new ItemStack(ModItems.QUARTZITE_RUBBLE.get()),
             new ItemStack(ModItems.GABBRO_RUBBLE.get())
         };

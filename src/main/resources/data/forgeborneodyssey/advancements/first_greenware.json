@@ -24,8 +24,12 @@
           {
             "items": [
               "forgeborneodyssey:greenware_crucible",
-              "forgeborneodyssey:greenware_mold",
-              "forgeborneodyssey:greenware_brick"
+              "forgeborneodyssey:greenware_brick",
+              "forgeborneodyssey:greenware_blowpipe",
+              "forgeborneodyssey:greenware_storage_pot",
+              "forgeborneodyssey:greenware_water_jug",
+              "forgeborneodyssey:greenware_spinning_whorl",
+              "forgeborneodyssey:greenware_sling_bullet"
             ]
           }
         ]

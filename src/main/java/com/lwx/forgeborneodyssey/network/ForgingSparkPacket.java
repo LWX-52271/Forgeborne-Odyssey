@@ -20,23 +20,32 @@ public class ForgingSparkPacket {
     private final BlockPos pos;
     private final float offsetX;
     private final float offsetZ;
+    /** 火花起飞的高度：砧面上的活件只有半格高，别把火花往天上一格二处撒 */
+    private final float height;
 
     public ForgingSparkPacket(BlockPos pos, float offsetX, float offsetZ) {
+        this(pos, offsetX, offsetZ, 1.2f);
+    }
+
+    public ForgingSparkPacket(BlockPos pos, float offsetX, float offsetZ, float height) {
         this.pos = pos;
         this.offsetX = offsetX;
         this.offsetZ = offsetZ;
+        this.height = height;
     }
 
     public ForgingSparkPacket(FriendlyByteBuf buffer) {
         this.pos = buffer.readBlockPos();
         this.offsetX = buffer.readFloat();
         this.offsetZ = buffer.readFloat();
+        this.height = buffer.readFloat();
     }
 
     public void toBytes(FriendlyByteBuf buffer) {
         buffer.writeBlockPos(pos);
         buffer.writeFloat(offsetX);
         buffer.writeFloat(offsetZ);
+        buffer.writeFloat(height);
     }
 
     public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
@@ -52,16 +61,16 @@ public class ForgingSparkPacket {
                     0.9f + minecraft.level.random.nextFloat() * 0.2f,
                     false
                 );
-                spawnSparkParticles(minecraft.level, pos, offsetX, offsetZ);
+                spawnSparkParticles(minecraft.level, pos, offsetX, offsetZ, height);
             }
         });
         context.setPacketHandled(true);
     }
 
     private static void spawnSparkParticles(Level level, BlockPos pos,
-                                           float offsetX, float offsetZ) {
+                                           float offsetX, float offsetZ, float height) {
         double baseX = pos.getX() + 0.5 + offsetX;
-        double baseY = pos.getY() + 1.2;
+        double baseY = pos.getY() + height;
         double baseZ = pos.getZ() + 0.5 + offsetZ;
 
         for (int i = 0; i < 8; i++) {

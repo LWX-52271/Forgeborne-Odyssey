@@ -5,18 +5,19 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "§3Welcome to the world of Forgeborne Odyssey!§r$(br2)This tutorial will guide you through the §5countless wisdom of human ingenuity§r — from §5Chalcolithic§r stone tool crafting, to cold forging, fire-crack mining, and pottery firing, witnessing how our ancestors worked alongside nature with their own hands.$(br2)Follow these steps carefully; these ancient crafts may save your life when it matters most."
+      "text": "$(br2)This book follows the work itself: knap stone first, then find copper and cold-forge it, and only after that fire pottery, crack ore and smelt bronze.$(br2)When a step jams, turn to that page. That is how every craftsman learns it.",
+      "title": "How to use this book"
     },
     {
       "type": "patchouli:text",
       "title": "What You Will Learn",
-      "text": "$(li)§4Getting Started§r: Survival basics, stone tools and mod overview$(br)$(li)§4Cold Forging§r: Find natural metals and forge metal tools on the anvil$(br)$(li)§4Fire Crack Mining§r: Use thermal stress from fire and water to extract ores$(br)$(li)§4Kiln Firing§r: Pottery making, charcoal kiln and tar kiln$(br)$(li)§4Processing§r: Grinding with quern and ore processing"
+      "text": "$(li)§4Getting Started§r: survival basics and stone tools$(br)$(li)§4Prospecting & Cold Forging§r: dig dirt for native metal, hammer it into tools$(br)$(li)§4Processing§r: the quern, grain flour and bonemeal$(br)$(li)§4Kilns & Fire§r: pottery, charcoal kiln and tar kiln$(br)$(li)§4Mining§r: break ore veins open with fire and water$(br)$(li)§4Smelting§r: roast sulphides, smelt copper, tin and lead, then alloy them"
     },
     {
       "type": "patchouli:text",
       "title": "Before You Begin",
-      "text": "This mod completely changes the early game progression.$(br2)$(li)§cNo wooden/stone pickaxe can mine ores!§r$(br)$(li)You must find §4natural metal blocks§r on the surface$(br)$(li)Cold forging replaces traditional smelting$(br)$(li)Fire-crack mining is the only way to get ore chunks$(br)$(li)Pottery requires building and managing a kiln$(br2)§4Tip:§r Hold §2Shift§r to view detailed item information."
+      "text": "This playthrough splits the early game finer than vanilla.$(br2)$(li)Metals are not smelted from ore: §4digging dirt§r turns up native metal$(br)$(li)Cold forging replaces smelting: you hammer the shape out on a stone anvil$(br)$(li)Mining cracks veins open with fire and water and is the §4main way§r to get ore chunks (an exposed vein can also be mined directly)$(br)$(li)Pottery has to be fired in a kiln you build yourself$(br2)Not sure what a thing is for? Hold §2Shift§r."
     }
   ],
-  "sortnum": -2
+  "sortnum": 0
 }

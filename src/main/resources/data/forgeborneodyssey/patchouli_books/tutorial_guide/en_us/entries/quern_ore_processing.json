@@ -1,33 +1,33 @@
 {
   "category": "forgeborneodyssey:processing",
-  "name": "Quern & Ore Processing",
+  "name": "The Quern",
   "icon": "forgeborneodyssey:quern",
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Ore Processing Overview",
-      "text": "The §4Ore Chunks§r obtained from fire-crack mining need to be crushed before metal can be extracted. The §4Quern§r is the core tool for crushing ore.$(br2)Ore processing flow:$(br)Ore Chunks → Quern Grinding → Ore Grains → Further Processing → Metal Billets"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "forgeborneodyssey:quern_crafting",
-      "text": "§3Quern Crafting Recipe$(br2)6 Cobblestone + 1 Stick.$(br)The quern consists of a base and an upper stone."
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "forgeborneodyssey:quern_upper_crafting",
-      "text": "§3Quern Upper Stone Recipe$(br2)3 Cobblestone.$(br)The upper stone is the movable part, placed on top of the base."
+      "title": "Quern Overview",
+      "text": "The §4Quern§r is the basic grinding tool: it turns materials into powder.$(br2)These inputs work:$(br)$(li)§3Wheat§r -> §4Grain Flour§r x2$(br)$(li)§3Bone§r -> §4Bone Meal§r x4$(br)$(li)§3Bone Block§r -> §4Bone Meal§r x9$(br)$(li)§3Sand heaps§r -> §4Fine Sand§r (1 / 2 / 8)$(br)$(li)§3Limestone§r -> §4Polished Limestone Block§r$(br2)Output keeps the input's quality, losing 5% per grind.$(br2)The quern does §cnot§r grind ore chunks - use a handle stone hammer on a stone anvil. It also §cdoes not touch stone tools§r: flint and stone axe heads are refused, and axe edges belong on a watered grindstone."
     },
     {
       "type": "patchouli:text",
-      "title": "How to Use the Quern",
-      "text": "$(li)Place the §4Quern Base§r on the ground$(br)$(li)Right-click the base with the §4Upper Stone§r to install it$(br)$(li)Right-click the quern with §4Ore Chunks§r to insert them$(br)$(li)Right-click the quern with an empty hand to turn the stone$(br)$(li)When grinding is complete, §4Ore Grains§r will drop$(br2)§4Tip:§r The quern can also grind other materials such as grains."
+      "text": "在§4手工活计§r面板（按 V）的§4泥塑§r页里做。§3Quern Base$(br2)6 cobblestone + 1 stick.$(br)The base is fixed; the upper millstone is the part that turns.",
+      "title": "手工活计面板"
     },
     {
       "type": "patchouli:text",
-      "title": "Further Processing of Ore Grains",
-      "text": "The ore grains obtained from grinding need further processing to become metal billets:$(br2)$(li)Place ore grains into a §4Crucible§r and heat to high temperature$(br)$(li)Pour the molten metal into a §4Mold§r to cool and shape$(br)$(li)Obtain §4Metal Billets§r, ready for cold forging$(br2)§4Tip:§r Crucibles and molds must be fired in a pit kiln. For the complete process, refer to the §3Pit Kiln Firing Guide§r."
+      "text": "在§4手工活计§r面板（按 V）的§4泥塑§r页里做。§3Quern Upper Millstone$(br2)2 cobblestone + 1 stick.$(br)Hold it and right-click the base to install.",
+      "title": "手工活计面板"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "How to Use",
+      "text": "$(li)Place the §4base§r$(br)$(li)Right-click the base with the §4upper millstone§r to install it$(br)$(li)Right-click with the material to load it$(br)$(li)With the millstone installed, §4right-click empty-handed§r to turn$(br)$(li)§e20 turns§r complete one batch (30 degrees each)$(br)$(li)The finished product drops on the ground$(br2)One item at a time. Without the upper millstone nothing ever comes out."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What About Flour?",
+      "text": "§3Grain flour§r has a next step: knead one flour with one water (bucket or jug) into §3dough§r, drop the dough into a lit §3fire pit§r and wait for it to be griddled into §3flatbread§r.$(br2)No furnace is involved - bread on a hot stone is griddled, not baked. Bone meal works right away: use it like vanilla bone meal for crops and composting."
     }
   ],
-  "sortnum": 7
+  "sortnum": 5
 }

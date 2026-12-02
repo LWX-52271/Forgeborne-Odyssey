@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,part=1": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "facing=north,part=2": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "facing=east,part=1": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "facing=east,part=2": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "facing=south,part=1": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "facing=south,part=2": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "facing=west,part=1": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "facing=west,part=2": { "model": "forgeborneodyssey:block/xia_furnace" }
+  }
+}

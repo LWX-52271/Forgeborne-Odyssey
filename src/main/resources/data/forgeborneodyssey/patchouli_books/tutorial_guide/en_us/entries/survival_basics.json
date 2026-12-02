@@ -6,63 +6,73 @@
     {
       "type": "patchouli:text",
       "title": "First Steps",
-      "text": "You spawn with nothing. Don't panic — follow this order:$(br2)$(li)§4Punch trees§r: Get logs, make planks and a crafting table$(br)$(li)§4Collect stones§r: Find §3surface cobblestone blocks§r (small grey stones on the ground)$(br)$(li)§4Cut grass§r: Bare hands = 1 grass fiber, flint knife = 2-3$(br)$(li)§4Make rope§r: 3 grass fibers in a column = §3fiber rope§r$(br2)With these basics, you can craft your first tools."
+      "text": "You start with empty hands. Take it in this order:$(br2)$(li)§4Punch trees§r: bare hands on logs, then planks$(br)$(li)§4Pick up stones§r: the small grey ones on the ground are §3surface cobblestone blocks§r$(br)$(li)§4Knap stones§r: one in each hand, right-click opens the knapping panel - choose a tool and strike; a miss leaves §3flint flakes§r$(br)$(li)§4Cut grass§r: sneak + bare hands give 1 grass fiber, a flint knife 1-2 (also with a sneak); a stone sickle needs no sneaking and takes a whole patch$(br)$(li)§4Twist rope§r: 3 grass fibers twisted between your palms make §3fiber rope§r (no bench needed)$(br)$(li)§4Set up a bench§r: two planks and a length of fiber rope lashed together make a §3crafting table§r - not something you get for free$(br2)That is enough to start on your first tools."
     },
     {
       "type": "patchouli:text",
       "title": "Core Tool Chain",
-      "text": "Essential survival tools in priority order:$(br2)$(li)§3Flint Knife§r: Stick + flint flake, right-click grass for fiber$(br)$(li)§3Cobblestone Hammer§r: Stick + surface cobblestone, core tool$(br)$(li)§3Flint Shovel§r: Right-click sand for clay, right-click dirt for kiln pit$(br)$(li)§3Stone Chisel§r: Stick + surface cobblestone, carves metal$(br)$(li)§3Wooden Tongs§r: Stick + fiber rope, §cMANDATORY for hot items!§r$(br)$(li)§3Scraper§r: Flint flake + fiber rope, for tanning leather$(br)$(li)§3Fire Drill§r: Stick + fiber rope + log, for ignition"
+      "text": "These few, in the order you will want them:$(br2)$(li)§3Flint Knife§r: knapped off cobblestone, cuts grass$(br)$(li)§3Handle Stone Hammer§r: stick + hammer head, the forging hammer$(br)$(li)§3Flint Shovel§r: right-click sand for clay, dirt for a kiln pit$(br)$(li)§3Stone Chisel§r: stick + surface cobblestone, cuts fine metal work$(br)$(li)§3Wooden Tongs§r: stick + fiber rope, §cthe only way to take hot work out§r$(br)$(li)§3Scraper§r: flint flake + fiber rope, for tanning$(br)$(li)§3Fire Drill§r: stick + fiber rope + log, for lighting fires"
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "forgeborneodyssey:quartzite_anvil_crafting",
-      "text": "§3Boulder Anvil — Core of Cold Forging§r$(br2)The boulder anvil is the essential workbench for cold forging.$(br2)Boulder anvil crafting: §41 boulder block§r + §4surface cobblestone block§r (simulating pecking), using:$(br)$(li)§4Quartzite§r → Quartzite Anvil$(br)$(li)§4Quartz Sandstone§r → Quartz Sandstone Anvil$(br)$(li)§4Coarse Sandstone§r → Coarse Sandstone Anvil$(br)$(li)§4Basalt§r → Basalt Anvil"
+      "type": "patchouli:text",
+      "title": "Stone Anvil — the Floor of Cold Forging",
+      "text": "Cold forging goes nowhere without an anvil.$(br2)Set a §4boulder block§r down on the ground, hold a §4stone chisel§r and right-click it §4four times§r: the top layer of stone is chipped away and the anvil face is exposed.$(br2)Boulder blocks come in four kinds, and give four anvils:$(br)$(li)§4Quartzite§r → Quartzite Anvil$(br)$(li)§4Quartz Sandstone§r → Quartz Sandstone Anvil$(br)$(li)§4Coarse Sandstone§r → Coarse Sandstone Anvil$(br)$(li)§4Basalt§r → Basalt Anvil"
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "forgeborneodyssey:fire_drill_crafting",
-      "text": "§3Fire Drill — The Spark of Civilization§r$(br2)Crafting: §4Stick + Fiber Rope + Log§r$(br2)Right-click a §4Fire Pit§r (7 surface cobblestone blocks in a ring) with the drill to ignite it.$(br2)Fire pits are used to heat metal billets — the first step of forging."
+      "type": "patchouli:text",
+      "text": "在§4手工活计§r面板（按 V）的§4绑扎§r页里做。§3Fire Drill — the thing that lights fires§r$(br2)Crafting: §4Stick + Fiber Rope + Log§r$(br2)Right-click a §4Fire Pit§r (8 surface cobblestone blocks in a ring) with it and the fire takes.$(br2)A copper billet only softens in a fire pit.",
+      "title": "手工活计面板"
     },
     {
       "type": "patchouli:text",
       "title": "Rawhide Processing",
-      "text": "Animal rawhide needs multiple steps to become usable leather:$(br2)$(li)§4Step 1§r: Kill animals (cow/pig/sheep/horse etc.) to get §3Rawhide§r (1-3 per animal)$(br)$(li)§4Step 2§r: Place rawhide on a §3Drying Rack§r, wait for it to become §3Dried Hide§r$(br)$(li)§4Step 3§r: Dried Hide + Scraper + Plant Ash ×3 + Water Bottle → §3Tanned Leather§r$(br2)§4Note:§r Plant ash comes from the ash pile left after firing a pit kiln. Therefore, it's recommended to §3make pottery and fire a kiln first§r before processing leather."
+      "text": "A hide takes several passes before you can wear it:$(br2)$(li)§4one§r: kill a cow, pig, sheep or horse for §3rawhide§r (1-3 each)$(br)$(li)§4two§r: rawhide onto a §3drying rack§r, dry it into §3dried hide§r$(br)$(li)§4three§r: dried hide + scraper + plant ash ×3 + water bottle → §3tanned leather§r$(br2)Plant ash comes off the heap left after a pit kiln burns. Fire a load of pottery first, then start on hides.$(br2)Work a §4corpse§r with an §3edge§r: it takes everything in one go, whole hide included. Bare hands need three goes (meat, bone, fat), and without an edge the hide is ruined. Where a blade comes from: grip surface cobble in both hands and strike them together, two cobbles a strike, about a third of strikes yield a tool."
     },
     {
       "type": "patchouli:text",
       "title": "Basic Armor",
-      "text": "Don't go naked! Two early armor options:$(br2)$(li)§3Grass Armor§r: Straw bale + fiber rope, the most basic protection$(br)$(li)§3Hide Armor§r: Tanned leather, higher defense$(br2)Grass armor is the fastest to obtain — craft a set right after starting. Hide armor requires the full leather processing chain, more of a mid-game gear."
+      "text": "Do not walk around bare. Two sets carry you through the early days:$(br2)$(li)§3Grass Armor§r: straw bale + fiber rope, the plainest set$(br)$(li)§3Hide Armor§r: tanned leather stitched with a §4bone needle§r and §4sinew thread§r (the needle is not used up), and it takes hits better than grass$(br2)The grass set you can wear the same day; hide armor waits for the whole tanning chain, so it is mid-game work."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "forgeborneodyssey:stone_spear_crafting",
-      "text": "§3Stone Spear — Primary Early Weapon§r$(br2)Crafting: §4Flint Spearhead + Birch Tar + Fiber Rope + Stick§r$(br2)Right-click to throw, deals solid damage.$(br2)§4Tip:§r The flint spearhead is crafted from flint flakes in the crafting table."
+      "type": "patchouli:text",
+      "text": "在§4手工活计§r面板（按 V）的§4装柄§r页里做。§3Stone Spear — early hardware§r$(br2)Crafting: §4Flint Spearhead + Birch Tar + Fiber Rope + Stick§r$(br2)Right-click throws it, and it hits hard for what it costs. The head is ground from flint flakes at the crafting table.",
+      "title": "手工活计面板"
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "forgeborneodyssey:simple_bow_crafting",
-      "text": "§3Simple Bow — Ranged Weapon§r$(br2)Crafting: §4Sticks ×3 + Fiber Rope§r$(br2)Use with stone arrows or bone arrows.$(br2)§4Tip:§r Pair with a sling and metal beads for both ranged and close combat."
+      "type": "patchouli:text",
+      "text": "在§4手工活计§r面板（按 V）的§4绑扎§r页里做。§3Simple Bow — reach further§r$(br2)Crafting: §4Sticks ×3 + Fiber Rope§r$(br2)Shoots stone or bone arrows.$(br2)With a sling and metal beads on the belt you are covered at range and up close.",
+      "title": "手工活计面板"
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "forgeborneodyssey:herb_poultice_crafting",
-      "text": "§3Herb Poultice — Early Healing§r$(br2)Crafting: §4Grass Fiber ×2 + Any Small Flower§r$(br2)Restores 4 health points (2 hearts).$(br2)Right-click to use when injured — can save your life."
+      "type": "patchouli:text",
+      "text": "在§4石臼§r里做：拿料右键放进臼，空手右键舂。§3Herb Poultice — stop the bleeding§r$(br2)Crafting: §4Grass Fiber ×2 + Any Small Flower§r$(br2)4 health back, two hearts.$(br2)Right-click it after a fight; it has pulled people out of a bad corner.",
+      "title": "手工活计面板"
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "forgeborneodyssey:simple_fishing_rod_crafting",
-      "text": "§3Simple Fishing Rod — Food Source§r$(br2)Crafting: §4Sticks ×3 + Fiber Rope + Bone Fish Hook§r$(br2)Bone fish hook is crafted from bone + flint flake.$(br2)§4Tip:§r Fishing is a reliable early food source and can yield rare items."
+      "type": "patchouli:text",
+      "text": "在§4手工活计§r面板（按 V）的§4绑扎§r页里做。§3Simple Fishing Rod — steady food§r$(br2)Crafting: §4Sticks ×3 + Fiber Rope + Bone Fish Hook§r$(br2)The hook is ground from bone and a flint flake.$(br2)Fishing does not depend on luck for a meal, and it drags up the odd rare thing.",
+      "title": "手工活计面板"
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "forgeborneodyssey:grease_torch_crafting",
-      "text": "§3Grease Torch — Early Lighting§r$(br2)Crafting: §4Animal Fat + Stick + Fiber Rope§r$(br2)Animal fat drops from killing animals.$(br2)Brighter than regular torches, great for caves and night lighting."
+      "type": "patchouli:text",
+      "text": "在§4手工活计§r面板（按 V）的§4绑扎§r页里做。§3Grease Torch — for the dark§r$(br2)Crafting: §4Animal Fat + Stick + Fiber Rope§r$(br2)Fat is cut off whatever you kill.$(br2)Burns brighter than a plain torch, which matters down a mine.",
+      "title": "手工活计面板"
     },
     {
       "type": "patchouli:text",
       "title": "Survival Roadmap",
-      "text": "Here's a recommended early game progression:$(br2)$(li)§4Day 1§r: Punch trees → collect stones → knap stones → cut grass → make rope → craft flint knife and hammer$(br)$(li)§4Day 2§r: Make stone anvil → make fire pit and drill → find natural copper$(br)$(li)§4Day 3§r: Craft grass armor → strip birch bark → build tar kiln → produce birch tar → craft flint shovel$(br)$(li)§4Day 4§r: Use flint shovel to dig clay → make mixed clay (sand works as temper) → shape greenware → build pit kiln → fire pottery$(br)$(li)§4Day 5§r: Collect plant ash → hunt animals → dry rawhide → tan leather → craft hide armor$(br)$(li)§4Day 6§r: Begin cold forging → fire-crack mining → build quern → crush ore → smelt metals$(br2)This is just a suggestion — feel free to explore your own path!"
+      "text": "Put the first days end to end and it looks roughly like this:$(br2)$(li)§4Day 1§r: strip leaves for flexible branches → knap two cobbles into a flint knife → slice a branch into sticks → stone chisel (cobble + stick) → chip a boulder into an anvil → knap a stone axe head → cut grass and twist rope → lash the head to a stick → fell trees$(br)$(li)§4Day 2§r: stone anvil → fire pit and fire drill → dig dirt for native copper$(br)$(li)§4Day 3§r: grass armor → strip birch bark → tar kiln → birch tar → flint shovel$(br)$(li)§4Day 4§r: flint shovel digs raw clay → mold loam → knead greenware → build a shaft updraft kiln → fire pottery$(br)$(li)§4Day 5§r: collect plant ash → hunt → dry rawhide → tan leather → hide armor$(br)$(li)§4Day 6§r: ore chunks onto the roasting pile → build the smelting furnace → first copper$(br2)One way through, not the only one."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It does three things: cook food, render animal fat, and soften metal billets.$(br2)Pottery, bricks and lime need the §3shaft updraft kiln§r, charcoal is the same kiln loaded with logs, and ore needs the §3smelting furnace§r - each has its own tool, the fire pit cannot stand in for them.$(br2)The vanilla furnace can no longer be crafted.$(br2)§3Rendering fat§r: raw animal fat is edible but does not go far; drop it in the fire pit for about §e20 seconds§r and it renders into §3rendered fat§r — same one item, twice the meal.",
+      "title": "A fire pit is not a furnace"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What burns",
+      "text": "Anything that fits burns.$(br2)$(li)§3stick§r 5 s, §3log or planks§r 15 s$(br)$(li)§3charcoal or coal§r 80 s each, §3blaze rod§r 120 s$(br)$(li)§3grass fibre§r 5 s, §3flexible branch§r 10 s, §3fibre rope§r 12 s, §3a bundle of firewood§r 80 s$(br)$(li)§3raw fat§r 20 s, §3rendered fat§r 60 s$(br)$(li)§3hay block§r 20 s, §3leaves§r 3 s$(br2)The pit holds at most 320 seconds of fuel (4 coal) and refuses more.$(br2)§8Water quenching only makes charcoal from woody fuel: logs, planks, branches, sticks. Leaves, hay, fat and rope burn but give no charcoal."
     }
   ],
-  "sortnum": -1
+  "sortnum": 1
 }

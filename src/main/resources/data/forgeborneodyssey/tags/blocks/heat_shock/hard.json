@@ -6,9 +6,9 @@
     "minecraft:andesite",
     "minecraft:deepslate",
     "minecraft:cobbled_deepslate",
-    "forgeborneodyssey:gabbro_block",
-    "forgeborneodyssey:quartzite_block",
-    "forgeborneodyssey:marble_block",
+    "forgeborneodyssey:geo_gabbro",
+    "forgeborneodyssey:geo_quartzite",
+    "forgeborneodyssey:geo_marble",
     "forgeborneodyssey:quartz_vein_block"
   ]
 }

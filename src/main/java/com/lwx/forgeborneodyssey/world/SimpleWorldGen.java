@@ -2,6 +2,8 @@ package com.lwx.forgeborneodyssey.world;
 
 import com.lwx.forgeborneodyssey.core.ForgeborneOdyssey;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
+import com.lwx.forgeborneodyssey.geology.ModGeoBlocks;
+import com.lwx.forgeborneodyssey.geology.RockClass;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstapContext;
@@ -57,8 +59,8 @@ public class SimpleWorldGen {
         var deepslateReplaceables = new TagMatchTest(net.minecraft.tags.BlockTags.DEEPSLATE_ORE_REPLACEABLES);
         
         List<OreConfiguration.TargetBlockState> targets = List.of(
-            OreConfiguration.target(stoneReplaceables, ModBlocks.SHALE_BLOCK.get().defaultBlockState()),
-            OreConfiguration.target(deepslateReplaceables, ModBlocks.SHALE_BLOCK.get().defaultBlockState())
+            OreConfiguration.target(stoneReplaceables, ModGeoBlocks.getBlock(RockClass.SHALE).defaultBlockState()),
+            OreConfiguration.target(deepslateReplaceables, ModGeoBlocks.getBlock(RockClass.SHALE).defaultBlockState())
         );
         
         context.register(SIMPLE_ORE_KEY, new ConfiguredFeature<>(

@@ -1,0 +1,19 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "molding",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:silt_fines",
+      "count": 1
+    },
+    {
+      "item": "forgeborneodyssey:grass_fiber",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:wet_mud_sheet",
+    "count": 2
+  },
+  "ticks": 40
+}

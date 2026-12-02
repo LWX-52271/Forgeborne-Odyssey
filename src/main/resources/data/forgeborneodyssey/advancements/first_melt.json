@@ -1,0 +1,37 @@
+{
+  "parent": "forgeborneodyssey:build_smelting_furnace",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:crude_copper_ingot"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.first_melt.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.first_melt.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_crude_copper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:crude_copper_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_crude_copper"
+    ]
+  ]
+}

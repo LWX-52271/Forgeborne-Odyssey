@@ -1,0 +1,18 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "dividing",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:roasted_lead_concentrate",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "item": "forgeborneodyssey:handle_stone_hammer"
+  },
+  "result": {
+    "item": "forgeborneodyssey:galena_grain",
+    "count": 1
+  },
+  "ticks": 60
+}

@@ -1,0 +1,14 @@
+{
+  "type": "forgeborneodyssey:forging",
+  "input": {
+    "item": "forgeborneodyssey:natural_gold_block"
+  },
+  "results": [
+    {
+      "item": {
+        "item": "forgeborneodyssey:gold_billet"
+      },
+      "progressRequired": 40
+    }
+  ]
+}

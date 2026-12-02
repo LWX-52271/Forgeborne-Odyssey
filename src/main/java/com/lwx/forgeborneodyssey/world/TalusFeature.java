@@ -1,5 +1,6 @@
 package com.lwx.forgeborneodyssey.world;
 
+import com.lwx.forgeborneodyssey.blocks.geology.GeoRockBlock;
 import com.lwx.forgeborneodyssey.geology.WorldFeatureProfiler;
 
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
@@ -62,8 +63,10 @@ public class TalusFeature extends Feature<NoneFeatureConfiguration> {
         }
 
         int slope = maxSlope(level, origin.getX(), origin.getZ(), surfaceY);
-        // 只在陡坡（每两格高差 >= 6）堆积岩屑；平缓处交给风化剖面。
-        if (slope < 3) {
+        // P1：不再只认 72° 以上的崖（旧阈值 slope>=3 时 Δh>=6/2 格），
+        // 改成「坡够陡（45°+）或 4 格内有 3 格抬升」就堆积，山脚才会出现连续岩屑裙。
+        int rise = maxRise(level, origin.getX(), origin.getZ(), surfaceY);
+        if (slope < 2 && rise < 3) {
             return false;
         }
 
@@ -75,8 +78,8 @@ public class TalusFeature extends Feature<NoneFeatureConfiguration> {
         BlockState shattered = ModBlocks.SHATTERED_BEDROCK.get().defaultBlockState();
         BlockState gravel = Blocks.GRAVEL.defaultBlockState();
 
-        int radius = 2 + random.nextInt(2);
-        int attempts = 6 + slope * 2;
+        int radius = 2 + random.nextInt(3); // 2–4 格
+        int attempts = 6 + Math.min(10, slope * 2 + rise); // 上限 16：位置重复时 setBlock 只是白跑
         boolean placed = false;
 
         for (int i = 0; i < attempts; i++) {
@@ -113,12 +116,29 @@ public class TalusFeature extends Feature<NoneFeatureConfiguration> {
         return slope;
     }
 
+    /** 4 格范围内上坡的最大抬升（格）：崖脚即使单点坡度采样没抓到，也能靠这个判定落石来源。 */
+    private static int maxRise(WorldGenLevel level, int x, int z, int height) {
+        int rise = 0;
+        int[][] dirs = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+        for (int[] d : dirs) {
+            for (int step = 1; step <= 4; step++) {
+                int neighbor = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG,
+                    x + d[0] * step, z + d[1] * step);
+                rise = Math.max(rise, neighbor - height);
+            }
+        }
+        return rise;
+    }
+
     private static boolean isNaturalGround(BlockState state) {
         return state.is(BlockTags.DIRT)
             || state.is(BlockTags.SAND)
             || state.is(BlockTags.BASE_STONE_OVERWORLD)
             || state.is(Blocks.GRAVEL)
             || state.is(Blocks.CLAY)
-            || state.is(Blocks.MOSS_BLOCK);
+            || state.is(Blocks.MOSS_BLOCK)
+            // 地层写入后地表大多是本模组的岩石方块，不在 base_stone_overworld 标签里；
+            // 旧版漏了这一条，talus 几乎永远找不到"自然地面"。
+            || state.getBlock() instanceof GeoRockBlock;
     }
 }

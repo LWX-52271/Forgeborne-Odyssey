@@ -1,5 +1,6 @@
 package com.lwx.forgeborneodyssey.client.jei;
 
+import com.lwx.forgeborneodyssey.blocks.DryingRackBlockEntity;
 import com.lwx.forgeborneodyssey.core.ForgeborneOdyssey;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
 import mezz.jei.api.constants.VanillaTypes;
@@ -79,5 +80,11 @@ public class DryingRecipeCategory implements IRecipeCategory<DryingRecipe> {
 
         int seconds = recipe.getDryingTime() / 20;
         JeiDrawHelper.drawTimeText(guiGraphics, seconds + "s", 54, 40);
+
+        // 绿陶生坯晾干后外观不变，只在输出槽下面标一行，免得看着像「放生坯取生坯」
+        if (DryingRackBlockEntity.isDried(recipe.getOutput())) {
+            String driedText = Component.translatable("jei.forgeborneodyssey.drying.dried").getString();
+            JeiDrawHelper.drawText(guiGraphics, driedText, OUTPUT_X + 1, OUTPUT_Y + 21, JeiDrawHelper.TEXT_GOOD);
+        }
     }
 }

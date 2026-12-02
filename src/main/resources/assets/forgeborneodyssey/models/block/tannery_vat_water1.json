@@ -1,0 +1,11 @@
+﻿{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "1": "minecraft:block/water_still",
+    "particle": "minecraft:block/water_still"
+  },
+  "elements": [
+    { "from": [2.02, 2.02, 2.02], "to": [13.98, 3, 13.98], "faces": { "north": { "texture": "#1", "tintindex": 0 }, "south": { "texture": "#1", "tintindex": 0 }, "east": { "texture": "#1", "tintindex": 0 }, "west": { "texture": "#1", "tintindex": 0 }, "up": { "texture": "#1", "tintindex": 0 }, "down": { "texture": "#1", "tintindex": 0 } } }
+  ]
+}

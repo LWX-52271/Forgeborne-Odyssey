@@ -1,0 +1,20 @@
+﻿{
+  "variants": {
+    "facing=north,part=head,occupied=false": { "model": "forgeborneodyssey:block/straw_mat", "y": 0 },
+    "facing=east,part=head,occupied=false": { "model": "forgeborneodyssey:block/straw_mat", "y": 90 },
+    "facing=south,part=head,occupied=false": { "model": "forgeborneodyssey:block/straw_mat", "y": 180 },
+    "facing=west,part=head,occupied=false": { "model": "forgeborneodyssey:block/straw_mat", "y": 270 },
+    "facing=north,part=head,occupied=true": { "model": "forgeborneodyssey:block/straw_mat", "y": 0 },
+    "facing=east,part=head,occupied=true": { "model": "forgeborneodyssey:block/straw_mat", "y": 90 },
+    "facing=south,part=head,occupied=true": { "model": "forgeborneodyssey:block/straw_mat", "y": 180 },
+    "facing=west,part=head,occupied=true": { "model": "forgeborneodyssey:block/straw_mat", "y": 270 },
+    "facing=north,part=foot,occupied=false": { "model": "forgeborneodyssey:block/straw_mat", "y": 0 },
+    "facing=east,part=foot,occupied=false": { "model": "forgeborneodyssey:block/straw_mat", "y": 90 },
+    "facing=south,part=foot,occupied=false": { "model": "forgeborneodyssey:block/straw_mat", "y": 180 },
+    "facing=west,part=foot,occupied=false": { "model": "forgeborneodyssey:block/straw_mat", "y": 270 },
+    "facing=north,part=foot,occupied=true": { "model": "forgeborneodyssey:block/straw_mat", "y": 0 },
+    "facing=east,part=foot,occupied=true": { "model": "forgeborneodyssey:block/straw_mat", "y": 90 },
+    "facing=south,part=foot,occupied=true": { "model": "forgeborneodyssey:block/straw_mat", "y": 180 },
+    "facing=west,part=foot,occupied=true": { "model": "forgeborneodyssey:block/straw_mat", "y": 270 }
+  }
+}

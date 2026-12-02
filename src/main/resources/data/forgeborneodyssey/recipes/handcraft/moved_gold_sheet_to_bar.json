@@ -1,0 +1,15 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "dividing",
+    "ingredients":  [
+                        {
+                            "item":  "forgeborneodyssey:gold_sheet",
+                            "count":  1
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:gold_bar",
+                   "count":  1
+               },
+    "ticks":  40
+}

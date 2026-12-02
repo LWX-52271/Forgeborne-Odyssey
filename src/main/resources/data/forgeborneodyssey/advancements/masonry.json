@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:lime_mortar",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:lime_mortar_cobblestone"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.masonry.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.masonry.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_masonry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:lime_mortar_cobblestone"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_masonry"
+    ]
+  ]
+}

@@ -192,6 +192,8 @@ public class GuideBookScreen extends Screen {
         addWrappedLines(linesList, Component.translatable("guidebook.forgeborneodyssey.chapter6.cool_result").getString());
         addWrappedLines(linesList, Component.translatable("guidebook.forgeborneodyssey.chapter6.other").getString());
         addWrappedLines(linesList, Component.translatable("guidebook.forgeborneodyssey.chapter6.cooking").getString());
+        addWrappedLines(linesList, Component.translatable("guidebook.forgeborneodyssey.chapter6.corpse").getString());
+        addWrappedLines(linesList, Component.translatable("guidebook.forgeborneodyssey.chapter6.corpse_blade").getString());
         addWrappedLines(linesList, Component.translatable("guidebook.forgeborneodyssey.chapter6.ash").getString());
         addWrappedLines(linesList, Component.translatable("guidebook.forgeborneodyssey.chapter6.building").getString());
         addWrappedLines(linesList, Component.translatable("guidebook.forgeborneodyssey.chapter6.shift_tip").getString());

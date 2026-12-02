@@ -4,18 +4,18 @@
     "sounds": [
       {
         "name": "forgeborneodyssey:anvil_hit_1",
-        "volume": 1.0,
-        "pitch": 1.0
+        "volume": 1,
+        "pitch": 1
       },
       {
         "name": "forgeborneodyssey:anvil_hit_2",
-        "volume": 1.0,
-        "pitch": 1.0
+        "volume": 1,
+        "pitch": 1
       },
       {
         "name": "forgeborneodyssey:anvil_hit_3",
-        "volume": 1.0,
-        "pitch": 1.0
+        "volume": 1,
+        "pitch": 1
       }
     ]
   },
@@ -24,8 +24,8 @@
     "sounds": [
       {
         "name": "forgeborneodyssey:anvil_stretch_start",
-        "volume": 1.0,
-        "pitch": 1.0
+        "volume": 1,
+        "pitch": 1
       }
     ]
   },
@@ -34,8 +34,8 @@
     "sounds": [
       {
         "name": "forgeborneodyssey:anvil_stretch_complete",
-        "volume": 1.0,
-        "pitch": 1.0
+        "volume": 1,
+        "pitch": 1
       }
     ]
   },
@@ -44,13 +44,13 @@
     "sounds": [
       {
         "name": "forgeborneodyssey:rock_pick_hit_1",
-        "volume": 1.0,
-        "pitch": 1.0
+        "volume": 1,
+        "pitch": 1
       },
       {
         "name": "forgeborneodyssey:rock_pick_hit_2",
-        "volume": 1.0,
-        "pitch": 1.0
+        "volume": 1,
+        "pitch": 1
       }
     ]
   },
@@ -60,7 +60,7 @@
       {
         "name": "forgeborneodyssey:rock_crack_1",
         "volume": 0.8,
-        "pitch": 1.0
+        "pitch": 1
       }
     ]
   },
@@ -70,7 +70,7 @@
       {
         "name": "forgeborneodyssey:rock_crack_2",
         "volume": 0.8,
-        "pitch": 1.0
+        "pitch": 1
       }
     ]
   },
@@ -80,7 +80,7 @@
       {
         "name": "forgeborneodyssey:rock_crack_3",
         "volume": 0.8,
-        "pitch": 1.0
+        "pitch": 1
       }
     ]
   },
@@ -89,8 +89,8 @@
     "sounds": [
       {
         "name": "forgeborneodyssey:rock_break",
-        "volume": 1.0,
-        "pitch": 1.0
+        "volume": 1,
+        "pitch": 1
       }
     ]
   },
@@ -99,8 +99,8 @@
     "sounds": [
       {
         "name": "forgeborneodyssey:rock_sizzle",
-        "volume": 1.0,
-        "pitch": 1.0
+        "volume": 1,
+        "pitch": 1
       }
     ]
   },
@@ -109,8 +109,8 @@
     "sounds": [
       {
         "name": "forgeborneodyssey:rock_thermal_crack",
-        "volume": 1.0,
-        "pitch": 1.0
+        "volume": 1,
+        "pitch": 1
       }
     ]
   },
@@ -119,8 +119,8 @@
     "sounds": [
       {
         "name": "forgeborneodyssey:rock_cave_in",
-        "volume": 1.0,
-        "pitch": 1.0
+        "volume": 1,
+        "pitch": 1
       }
     ]
   },
@@ -129,8 +129,8 @@
     "sounds": [
       {
         "name": "forgeborneodyssey:blowpipe_blow",
-        "volume": 1.0,
-        "pitch": 1.0
+        "volume": 1,
+        "pitch": 1
       }
     ]
   },
@@ -140,7 +140,7 @@
       {
         "name": "forgeborneodyssey:sling_spin",
         "volume": 0.8,
-        "pitch": 1.0
+        "pitch": 1
       }
     ]
   },
@@ -149,8 +149,108 @@
     "sounds": [
       {
         "name": "forgeborneodyssey:sling_release",
-        "volume": 1.0,
-        "pitch": 1.0
+        "volume": 1,
+        "pitch": 1
+      }
+    ]
+  },
+  "forging.milestone_10": {
+    "subtitle": "sounds.forgeborneodyssey.forging.milestone_10",
+    "sounds": [
+      {
+        "name": "forgeborneodyssey:anvil_stretch_complete",
+        "volume": 0.7,
+        "pitch": 1
+      }
+    ]
+  },
+  "forging.milestone_50": {
+    "subtitle": "sounds.forgeborneodyssey.forging.milestone_50",
+    "sounds": [
+      {
+        "name": "forgeborneodyssey:anvil_stretch_complete",
+        "volume": 0.8,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "forging.milestone_90": {
+    "subtitle": "sounds.forgeborneodyssey.forging.milestone_90",
+    "sounds": [
+      {
+        "name": "forgeborneodyssey:anvil_stretch_complete",
+        "volume": 0.9,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "hammer.stone_light": {
+    "subtitle": "sounds.forgeborneodyssey.hammer.stone_light",
+    "sounds": [
+      {
+        "name": "forgeborneodyssey:rock_pick_hit_1",
+        "volume": 0.7,
+        "pitch": 1.05
+      },
+      {
+        "name": "forgeborneodyssey:rock_pick_hit_2",
+        "volume": 0.7,
+        "pitch": 1.05
+      }
+    ]
+  },
+  "hammer.stone_heavy": {
+    "subtitle": "sounds.forgeborneodyssey.hammer.stone_heavy",
+    "sounds": [
+      {
+        "name": "forgeborneodyssey:anvil_hit_1",
+        "volume": 0.85,
+        "pitch": 0.9
+      },
+      {
+        "name": "forgeborneodyssey:anvil_hit_2",
+        "volume": 0.85,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "rock.steam": {
+    "subtitle": "sounds.forgeborneodyssey.rock.steam",
+    "sounds": [
+      {
+        "name": "forgeborneodyssey:rock_sizzle",
+        "volume": 0.7,
+        "pitch": 1.25
+      }
+    ]
+  },
+  "panning.water": {
+    "subtitle": "sounds.forgeborneodyssey.panning.water",
+    "sounds": [
+      {
+        "name": "forgeborneodyssey:rock_sizzle",
+        "volume": 0.55,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "panning.soil": {
+    "subtitle": "sounds.forgeborneodyssey.panning.soil",
+    "sounds": [
+      {
+        "name": "forgeborneodyssey:rock_pick_hit_1",
+        "volume": 0.45,
+        "pitch": 1.35
+      }
+    ]
+  },
+  "panning.success": {
+    "subtitle": "sounds.forgeborneodyssey.panning.success",
+    "sounds": [
+      {
+        "name": "forgeborneodyssey:anvil_stretch_complete",
+        "volume": 0.6,
+        "pitch": 1.5
       }
     ]
   }

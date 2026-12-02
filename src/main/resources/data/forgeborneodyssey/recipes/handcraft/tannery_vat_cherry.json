@@ -1,0 +1,19 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:cherry_planks",
+      "count": 4
+    },
+    {
+      "item": "forgeborneodyssey:surface_cobblestone_block",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:tannery_vat_cherry",
+    "count": 1
+  },
+  "ticks": 100
+}

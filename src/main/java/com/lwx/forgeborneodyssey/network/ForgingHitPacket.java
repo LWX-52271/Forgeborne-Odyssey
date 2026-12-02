@@ -57,6 +57,8 @@ public class ForgingHitPacket {
                 }
                 var level = player.level();
                 if (level.getBlockEntity(pos) instanceof AnvilBlockEntity anvilBE) {
+                    // 锤子这一下是取消原版交互后自己发包的，抬手动作不会自动有，得自己补
+                    player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
                     anvilBE.handleForgingHit(player, hammer, offsetX, offsetZ, sneaking);
                     com.lwx.forgeborneodyssey.util.PlayerStrengthManager.rewardForgingTraining(player);
                 }

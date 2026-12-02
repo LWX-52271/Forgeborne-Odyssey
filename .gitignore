@@ -50,6 +50,27 @@ run
 forge*changelog.txt
 # local texture previews / tooling state
 _geo_preview/
+_terrain_preview/
+_landform_preview/
 __pycache__/
 .dsh-meow/
 .acl-recovery/
+run-data/
+_modfix/
+*.bak
+_probe/
+
+# 本地快速检验台（本机工具，不入库）
+_devtools/
+
+# 开发脚本的临时产物
+tools/dev/tmp/
+tools/dev/_tmp/
+
+# Forge 反编译产物与本机工具（不入库）
+net/
+patches/
+bb-out/
+_tmp/
+tools/
+javac.*.args

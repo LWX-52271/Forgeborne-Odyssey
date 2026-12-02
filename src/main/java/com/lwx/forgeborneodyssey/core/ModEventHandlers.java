@@ -1,13 +1,25 @@
 package com.lwx.forgeborneodyssey.core;
 
+import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
+import com.lwx.forgeborneodyssey.items.HotItemState;
+import com.lwx.forgeborneodyssey.util.ActionBarGate;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -70,6 +82,20 @@ public class ModEventHandlers {
         updateWoodenTongs(player.getOffhandItem(), player.level());
 
         updateSoftCopperCooling(player);
+        updateHotItems(player);
+    }
+
+    /** 出窑成品的“烫手”标记：到点自动清掉（纯表现，不拦任何逻辑） */
+    private static void updateHotItems(Player player) {
+        if (player.level().isClientSide) return;
+        long time = player.level().getGameTime();
+        if (time % 20L != 0L) return;
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            if (HotItemState.isHot(stack) && HotItemState.remainingSeconds(stack, time) <= 0) {
+                HotItemState.clearHot(stack);
+            }
+        }
     }
 
     private static void updateWoodenTongs(ItemStack stack, net.minecraft.world.level.Level level) {
@@ -141,21 +167,21 @@ public class ModEventHandlers {
     private static boolean isPaintableItem(ItemStack stack) {
         Item item = stack.getItem();
         return item == ModItems.GREENWARE_CRUCIBLE.get()
-            || item == ModItems.GREENWARE_MOLD.get()
             || item == ModItems.GREENWARE_BRICK.get()
             || item == ModItems.GREENWARE_BLOWPIPE.get()
             || item == ModItems.GREENWARE_STORAGE_POT.get()
             || item == ModItems.GREENWARE_WATER_JUG.get()
             || item == ModItems.GREENWARE_SPINNING_WHORL.get()
             || item == ModItems.GREENWARE_SLING_BULLET.get()
+            || item == ModItems.GREENWARE_LADLE.get()
             || item == ModItems.CERAMIC_BLOWPIPE.get()
             || item == ModItems.CERAMIC_WATER_JUG.get()
             || item == ModItems.CERAMIC_SPINNING_WHORL.get()
             || item == ModItems.CERAMIC_SLING_BULLET.get()
+            || item == ModItems.CERAMIC_LADLE.get()
             || item == ModItems.STORAGE_POT.get()
             || item == ModItems.FIRED_BRICK.get()
-            || item == ModItems.GRAY_CRUCIBLE.get()
-            || item == ModItems.RED_MOLD.get();
+            || item == ModItems.GRAY_CRUCIBLE.get();
     }
 
     @SubscribeEvent
@@ -186,6 +212,15 @@ public class ModEventHandlers {
     @SubscribeEvent
     public static void onItemTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
+        if (HotItemState.isHot(stack)) {
+            long time = event.getEntity() != null && event.getEntity().level() != null
+                    ? event.getEntity().level().getGameTime() : 0L;
+            int seconds = HotItemState.remainingSeconds(stack, time);
+            if (seconds > 0) {
+                event.getToolTip().add(Component.translatable("tooltip.forgeborneodyssey.hot", seconds)
+                        .withStyle(ChatFormatting.RED));
+            }
+        }
         if (stack.hasTag() && stack.getTag().contains("OchreColor")) {
             int color = stack.getTag().getInt("OchreColor");
             String name = getOchreColorName(color);
@@ -232,43 +267,61 @@ public class ModEventHandlers {
     @SubscribeEvent
     public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         softCopperCooldownMap.remove(event.getEntity());
+        ActionBarGate.forget(event.getEntity());
     }
 
     @SubscribeEvent
     public static void onFuelBurnTime(FurnaceFuelBurnTimeEvent event) {
-        ItemStack stack = event.getItemStack();
-        int burnTime = 0;
-
-        if (stack.is(ModItems.FIREWOOD.get())) {
-            burnTime = 1800;
-        } else if (stack.is(ModItems.STRAW_BALE.get())) {
-            burnTime = 800;
-        } else if (stack.is(ModItems.RICE_HUSK_CHAR.get())) {
-            burnTime = 2400;
-        } else if (stack.is(ModItems.CHARCOAL_CLUMP.get())) {
-            burnTime = 600;
-        } else if (stack.is(ModItems.RICE_HUSK.get())) {
-            burnTime = 400;
-        } else if (stack.is(ModItems.GRASS_FIBER.get())) {
-            burnTime = 100;
-        } else if (stack.is(ModItems.FIBER_ROPE.get())) {
-            burnTime = 200;
-        } else if (stack.is(ModItems.GRASS_BASKET.get())) {
-            burnTime = 300;
-        } else if (stack.is(ModItems.SIMPLE_BOW.get())) {
-            burnTime = 400;
-        } else if (stack.is(ModItems.SIMPLE_FISHING_ROD.get())) {
-            burnTime = 300;
-        } else if (stack.is(ModItems.COPPER_FISHING_ROD.get())) {
-            burnTime = 300;
-        } else if (stack.is(ModItems.COAL_SEAM_ITEM.get())) {
-            burnTime = 8000; // 与煤炭块相当，煤层是一整块煤
-        } else if (stack.is(ModItems.SHALE_OIL.get())) {
-            burnTime = 2400;
-        }
-
+        // 秒数只认 FuelTimes 一张表：原版熔炉与模组里各口炉子烧同一件东西得同样久。
+        int burnTime = FuelTimes.of(event.getItemStack());
         if (burnTime > 0) {
             event.setBurnTime(burnTime);
         }
+    }
+
+    /**
+     * 蹲下拿铲子右键泥土：就地挖个浅坑（M0 坩埚地炉）。
+     * 必须蹲下——不蹲的原版右键是拍土径，让它先走原版逻辑。
+     * 坑必须是实心地面、头上是空气，否则挖了也站不住。
+     */
+    @SubscribeEvent
+    public static void onShovelDigPitFurnace(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getHand() != InteractionHand.MAIN_HAND) return;
+        Player player = event.getEntity();
+        if (!player.isShiftKeyDown()) return;
+        // 只从顶面往下挖，不从侧面掏坑
+        if (event.getFace() != Direction.UP) return;
+
+        ItemStack held = event.getItemStack();
+        if (!(held.getItem() instanceof ShovelItem)) return;
+
+        Level level = event.getLevel();
+        BlockPos pos = event.getPos();
+        BlockState state = level.getBlockState(pos);
+        if (!state.is(BlockTags.DIRT)) return;
+        if (!level.getBlockState(pos.above()).isAir()) return;
+
+        BlockPos below = pos.below();
+        if (!level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)) return;
+
+        if (!level.isClientSide) {
+            level.setBlock(pos, ModBlocks.PIT_FURNACE.get().defaultBlockState(), Block.UPDATE_ALL);
+            level.playSound(null, pos, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 0.8F, 0.9F);
+            if (level instanceof ServerLevel serverLevel) {
+                // 土块挖开，一阵土腥味
+                serverLevel.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state),
+                        pos.getX() + 0.5D, pos.getY() + 0.6D, pos.getZ() + 0.5D,
+                        18, 0.35D, 0.25D, 0.35D, 0.02D);
+                serverLevel.sendParticles(ParticleTypes.POOF,
+                        pos.getX() + 0.5D, pos.getY() + 0.7D, pos.getZ() + 0.5D,
+                        4, 0.25D, 0.15D, 0.25D, 0.01D);
+            }
+            if (!player.getAbilities().instabuild) {
+                held.hurtAndBreak(1, player, p -> {
+                });
+            }
+        }
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
     }
 }

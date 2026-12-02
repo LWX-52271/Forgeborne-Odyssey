@@ -1,11 +1,9 @@
 package com.lwx.forgeborneodyssey.quality;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
@@ -30,6 +28,9 @@ public class QualityHelper {
     public static final String TAG_PURITY = "purity";
     public static final String TAG_WEIGHT_GRAMS = "weight_grams";
     public static final String TAG_MASS_TIER = "mass_tier";
+    /** 质量算法版本：旧版本按「材质密度档位」估算，会把红石粉、花等小件算成数公斤，需要一次性重算。 */
+    public static final String TAG_MASS_SCHEME = "mass_scheme";
+    public static final int MASS_SCHEME_VERSION = 2;
     /** @deprecated legacy tag name, use {@link #TAG_WEIGHT_GRAMS} instead. */
     @Deprecated
     public static final String TAG_QUALITY = "weight_grams";
@@ -120,6 +121,7 @@ public class QualityHelper {
     public static void setWeightGrams(ItemStack stack, double grams) {
         CompoundTag tag = stack.getOrCreateTag();
         tag.putDouble(TAG_WEIGHT_GRAMS, MetalMaterial.clampWeight(grams));
+        tag.putInt(TAG_MASS_SCHEME, MASS_SCHEME_VERSION);
     }
 
     // ==================== 质量档位 ====================
@@ -131,6 +133,11 @@ public class QualityHelper {
 
     public static MassTier getMassTier(ItemStack stack) {
         CompoundTag tag = stack.getTag();
+        if (tag != null && tag.getInt(TAG_MASS_SCHEME) < MASS_SCHEME_VERSION
+                && tag.contains(TAG_WEIGHT_GRAMS) && isLegacyAutoWeight(tag.getDouble(TAG_WEIGHT_GRAMS))) {
+            ensurePhysicalWeight(stack);
+            tag = stack.getTag();
+        }
         if (tag != null && tag.contains(TAG_MASS_TIER)) {
             return MassTier.fromName(tag.getString(TAG_MASS_TIER));
         }
@@ -146,6 +153,7 @@ public class QualityHelper {
         CompoundTag tag = stack.getOrCreateTag();
         tag.putString(TAG_MASS_TIER, tier.getName());
         tag.putDouble(TAG_WEIGHT_GRAMS, tier.getBuiltinWeightGrams());
+        tag.putInt(TAG_MASS_SCHEME, MASS_SCHEME_VERSION);
     }
 
     /**
@@ -163,50 +171,50 @@ public class QualityHelper {
 
     /**
      * 为物品确定并写入质量档位。同时双写 weight_grams 以保证旧代码兼容。
-     * 矿石碎块（raw_*）在 LIGHT/WEIGHTY/HEAVY 三等概率随机；
-     * 普通方块（天然金属块和地表圆石除外）在密度推导基础上升一档；
-     * 其他物品通过材质密度推导档位。
+     *
+     * <p>质量按物理模型计算：重量 = 材质密度 × 几何体积，再按克重映射到档位。
+     * 体积由 {@link ItemMassRegistry} 提供（石块 600–800cm³、花/草 3cm³、红石粉 1cm³ 等），
+     * 不再只看密度——否则一朵花、一份红石粉都会和整块石头一样重。</p>
      */
     private static MassTier ensurePhysicalTier(ItemStack stack) {
-        MassTier tier;
-        if (isRawOreFragment(stack)) {
-            tier = MassTier.randomFragment(RandomSource.create());
-        } else {
-            MetalMaterial material = MetalMaterial.fromItem(stack);
-            tier = material.getMassTier();
-            if (isRegularBlock(stack)) {
-                tier = tier.upgrade();
-            }
-        }
+        MetalMaterial material = MetalMaterial.fromItem(stack);
+        double volumeCm3 = ItemMassRegistry.getVolumeCm3(stack);
+        double grams = material.weightForVolume(volumeCm3);
+        MassTier tier = MassTier.fromWeight(grams);
         setMassTier(stack, tier);
         return tier;
     }
 
-    private static boolean isRawOreFragment(ItemStack stack) {
-        var key = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return key != null && key.getPath().startsWith("raw_");
-    }
-
     /**
-     * 是否为普通方块（天然金属块和地表圆石除外）。
-     * 普通方块应比同材质物品高一档。
+     * 是否为旧算法（按材质密度分档）写入的自动重量。
+     * 旧值只会是档位内置克重（含矿石品级倍率）的整数倍附近，
+     * 而锻造/合成继承来的精确重量是密度×体积的零碎值，不会命中。
      */
-    private static boolean isRegularBlock(ItemStack stack) {
-        if (!(stack.getItem() instanceof BlockItem)) return false;
-        var key = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        if (key == null) return false;
-        String path = key.getPath();
-        if (path.startsWith("native_") || path.startsWith("natural_") || path.endsWith("_boulder")) return false;
-        return true;
+    private static boolean isLegacyAutoWeight(double grams) {
+        if (grams <= 0.0) return false;
+        for (MassTier tier : MassTier.values()) {
+            double base = tier.getBuiltinWeightGrams();
+            double ratio = grams / base;
+            if (ratio >= 0.45 && ratio <= 1.05) return true;
+        }
+        return false;
     }
 
     /**
      * 按物理模型计算并写入重量与档位。
      * 已有重量则保留（锻造/合成路径通过质量守恒继承），同时补写档位。
+     * 旧算法写入的自动重量会按新算法重算一次。
      */
     public static double ensurePhysicalWeight(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        if (tag != null && hasWeight(stack)
+                && tag.getInt(TAG_MASS_SCHEME) < MASS_SCHEME_VERSION
+                && isLegacyAutoWeight(tag.getDouble(TAG_WEIGHT_GRAMS))) {
+            tag.remove(TAG_WEIGHT_GRAMS);
+            tag.remove(TAG_MASS_TIER);
+        }
+
         if (!hasWeight(stack)) {
-            CompoundTag tag = stack.getTag();
 
             float oreQualityMult = 1.0f;
             if (tag != null && tag.contains("ore_quality")) {
@@ -228,11 +236,12 @@ public class QualityHelper {
             return getWeightGrams(stack);
         }
         if (!hasMassTier(stack)) {
-            CompoundTag tag = stack.getTag();
-            if (tag != null) {
-                tag.putString(TAG_MASS_TIER, MassTier.fromWeight(getWeightGrams(stack)).getName());
+            CompoundTag existing = stack.getTag();
+            if (existing != null) {
+                existing.putString(TAG_MASS_TIER, MassTier.fromWeight(getWeightGrams(stack)).getName());
             }
         }
+        stack.getOrCreateTag().putInt(TAG_MASS_SCHEME, MASS_SCHEME_VERSION);
         return getWeightGrams(stack);
     }
 

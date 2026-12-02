@@ -1,0 +1,41 @@
+{
+  "parent": "forgeborneodyssey:stone_hammer",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:basalt_anvil"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.anvil.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.anvil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_anvil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:basalt_anvil",
+              "forgeborneodyssey:coarse_sandstone_anvil",
+              "forgeborneodyssey:quartzite_anvil",
+              "forgeborneodyssey:quartz_sandstone_anvil"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_anvil"
+    ]
+  ]
+}

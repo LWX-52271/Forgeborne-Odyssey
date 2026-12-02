@@ -1,0 +1,22 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "dividing",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:kiln_waste_shard",
+      "count": 1
+    },
+    {
+      "item": "forgeborneodyssey:surface_cobblestone_block",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "item": "forgeborneodyssey:handle_stone_hammer"
+  },
+  "result": {
+    "item": "forgeborneodyssey:temper_grog",
+    "count": 2
+  },
+  "ticks": 60
+}

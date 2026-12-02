@@ -82,7 +82,7 @@ public class ChiselCarvingRecipeCategory implements IRecipeCategory<ChiselCarvin
                 net.minecraft.client.Minecraft.getInstance().font,
                 hitsText,
                 54, 40,
-                0xFF888888,
+                JeiDrawHelper.TEXT_MUTED,
                 false
         );
 
@@ -91,7 +91,7 @@ public class ChiselCarvingRecipeCategory implements IRecipeCategory<ChiselCarvin
                 net.minecraft.client.Minecraft.getInstance().font,
                 toolText,
                 5, 2,
-                0xFFAA8800,
+                JeiDrawHelper.TEXT_ACCENT,
                 false
         );
     }

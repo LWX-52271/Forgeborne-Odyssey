@@ -102,6 +102,8 @@ public class FireCrackMiningHandler {
     private static final int SCAN_RADIUS_HORIZONTAL = 16;
     private static final int SCAN_RADIUS_VERTICAL = 8;
     private static final int AMBIENT_HEAT_RADIUS = 2;
+    /** 排障时才把每秒一次的热量统计写进日志（手机端日志刷屏本身会拖慢 tick）。 */
+    private static final boolean DEBUG_LOG = false;
     private static final float AMBIENT_HEAT_MAX_RATE = 0.08f;
     private static final int SPLASH_RADIUS = 3;
     private static final int MAX_NATURAL_QUENCH_PER_TICK = 4;
@@ -131,7 +133,6 @@ public class FireCrackMiningHandler {
 
     private static final Map<Item, Integer> FUEL_BURN_TIME_MAP = new HashMap<>();
     private static final Map<Block, Float> THERMAL_CONDUCTIVITY_MAP = new HashMap<>();
-    private static final Set<Block> VANILLA_ROCK_SET = new HashSet<>();
 
     static {
         FUEL_BURN_TIME_MAP.put(Items.COAL, 2400);
@@ -224,35 +225,6 @@ public class FireCrackMiningHandler {
         THERMAL_CONDUCTIVITY_MAP.put(Blocks.TUFF, 0.7f);
         THERMAL_CONDUCTIVITY_MAP.put(Blocks.COBBLESTONE, 0.8f);
         THERMAL_CONDUCTIVITY_MAP.put(Blocks.MOSSY_COBBLESTONE, 0.8f);
-
-        VANILLA_ROCK_SET.add(Blocks.STONE);
-        VANILLA_ROCK_SET.add(Blocks.GRANITE);
-        VANILLA_ROCK_SET.add(Blocks.DIORITE);
-        VANILLA_ROCK_SET.add(Blocks.ANDESITE);
-        VANILLA_ROCK_SET.add(Blocks.DEEPSLATE);
-        VANILLA_ROCK_SET.add(Blocks.TUFF);
-        VANILLA_ROCK_SET.add(Blocks.COBBLESTONE);
-        VANILLA_ROCK_SET.add(Blocks.MOSSY_COBBLESTONE);
-        VANILLA_ROCK_SET.add(Blocks.COBBLED_DEEPSLATE);
-        VANILLA_ROCK_SET.add(Blocks.IRON_ORE);
-        VANILLA_ROCK_SET.add(Blocks.DEEPSLATE_IRON_ORE);
-        VANILLA_ROCK_SET.add(Blocks.COAL_ORE);
-        VANILLA_ROCK_SET.add(Blocks.DEEPSLATE_COAL_ORE);
-        VANILLA_ROCK_SET.add(Blocks.COPPER_ORE);
-        VANILLA_ROCK_SET.add(Blocks.DEEPSLATE_COPPER_ORE);
-        VANILLA_ROCK_SET.add(Blocks.GOLD_ORE);
-        VANILLA_ROCK_SET.add(Blocks.DEEPSLATE_GOLD_ORE);
-        VANILLA_ROCK_SET.add(Blocks.REDSTONE_ORE);
-        VANILLA_ROCK_SET.add(Blocks.DEEPSLATE_REDSTONE_ORE);
-        VANILLA_ROCK_SET.add(Blocks.EMERALD_ORE);
-        VANILLA_ROCK_SET.add(Blocks.DEEPSLATE_EMERALD_ORE);
-        VANILLA_ROCK_SET.add(Blocks.LAPIS_ORE);
-        VANILLA_ROCK_SET.add(Blocks.DEEPSLATE_LAPIS_ORE);
-        VANILLA_ROCK_SET.add(Blocks.DIAMOND_ORE);
-        VANILLA_ROCK_SET.add(Blocks.DEEPSLATE_DIAMOND_ORE);
-        VANILLA_ROCK_SET.add(Blocks.NETHER_GOLD_ORE);
-        VANILLA_ROCK_SET.add(Blocks.NETHER_QUARTZ_ORE);
-        VANILLA_ROCK_SET.add(Blocks.ANCIENT_DEBRIS);
     }
 
     private static Map<BlockPos, Float> getHeatMap(ServerLevel level) {
@@ -306,7 +278,7 @@ public class FireCrackMiningHandler {
      * 判断方块是否受应力追踪（支持火裂采矿）
      */
     private static boolean isStressTracked(Block block) {
-        return block instanceof StressBlock || VANILLA_ROCK_SET.contains(block);
+        return block instanceof StressBlock || VanillaBlockStressManager.isVanillaRockOrOre(block);
     }
 
     /**
@@ -492,7 +464,7 @@ public class FireCrackMiningHandler {
             heatMap.put(candidate, 0f);
             discovered++;
         }
-        if (discovered > 0) {
+        if (discovered > 0 && DEBUG_LOG) {
             LOGGER.info("[FireCrack] Discovered {} heatable blocks, HEAT_MAP size: {}", discovered, heatMap.size());
         }
     }
@@ -511,7 +483,7 @@ public class FireCrackMiningHandler {
         Map<BlockPos, Float> heatMap = getHeatMap(level);
         Map<BlockPos, Long> quenchedMap = getQuenchedMap(level);
 
-        if (gameTime % 100 == 0 && (!heatMap.isEmpty() || !quenchedMap.isEmpty())) {
+        if (DEBUG_LOG && gameTime % 100 == 0 && (!heatMap.isEmpty() || !quenchedMap.isEmpty())) {
             LOGGER.info("[FireCrack] Tick {}, HEAT_MAP size: {}, QUENCHED_MAP size: {}",
                 gameTime, heatMap.size(), quenchedMap.size());
         }

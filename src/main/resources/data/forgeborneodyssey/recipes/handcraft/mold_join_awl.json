@@ -1,0 +1,23 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "molding",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:fired_mold",
+      "count": 2
+    },
+    {
+      "item": "forgeborneodyssey:daub",
+      "count": 1
+    },
+    {
+      "tag": "forgeborneodyssey:mold_binding",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:joined_mold",
+    "count": 1
+  },
+  "ticks": 120
+}

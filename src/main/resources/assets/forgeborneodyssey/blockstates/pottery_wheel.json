@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "wood=oak": { "model": "forgeborneodyssey:block/pottery_wheel" },
+    "wood=spruce": { "model": "forgeborneodyssey:block/pottery_wheel_spruce" },
+    "wood=birch": { "model": "forgeborneodyssey:block/pottery_wheel_birch" },
+    "wood=jungle": { "model": "forgeborneodyssey:block/pottery_wheel_jungle" },
+    "wood=acacia": { "model": "forgeborneodyssey:block/pottery_wheel_acacia" },
+    "wood=dark_oak": { "model": "forgeborneodyssey:block/pottery_wheel_dark_oak" },
+    "wood=mangrove": { "model": "forgeborneodyssey:block/pottery_wheel_mangrove" },
+    "wood=cherry": { "model": "forgeborneodyssey:block/pottery_wheel_cherry" },
+    "wood=crimson": { "model": "forgeborneodyssey:block/pottery_wheel_crimson" },
+    "wood=warped": { "model": "forgeborneodyssey:block/pottery_wheel_warped" }
+  }
+}

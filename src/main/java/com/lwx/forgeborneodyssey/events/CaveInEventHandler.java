@@ -26,6 +26,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SnowyDirtBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -432,13 +433,21 @@ public class CaveInEventHandler {
     }
 
     private static BlockState getFallingBlockState(BlockState original) {
+        BlockState result = original;
         if (original.is(Blocks.STONE)) {
-            return Blocks.COBBLESTONE.defaultBlockState();
+            result = Blocks.COBBLESTONE.defaultBlockState();
+        } else if (original.is(Blocks.DEEPSLATE)) {
+            result = Blocks.COBBLED_DEEPSLATE.defaultBlockState();
+        } else if (original.is(Blocks.GRASS_BLOCK) || original.is(Blocks.PODZOL)
+                || original.is(Blocks.MYCELIUM) || original.is(Blocks.ROOTED_DIRT)) {
+            // 塌落的草皮会被活埋，草死亡后只留下泥土
+            result = Blocks.DIRT.defaultBlockState();
         }
-        if (original.is(Blocks.DEEPSLATE)) {
-            return Blocks.COBBLED_DEEPSLATE.defaultBlockState();
+        // 落石不保留原地的“顶部积雪”状态：snowy 只属于还没塌的地表方块
+        if (result.hasProperty(SnowyDirtBlock.SNOWY)) {
+            result = result.setValue(SnowyDirtBlock.SNOWY, false);
         }
-        return original;
+        return result;
     }
 
     private static boolean isRockBlock(BlockState state) {

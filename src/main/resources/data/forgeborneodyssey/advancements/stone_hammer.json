@@ -2,7 +2,7 @@
   "parent": "forgeborneodyssey:stone_age",
   "display": {
     "icon": {
-      "item": "forgeborneodyssey:surface_cobblestone_block"
+      "item": "forgeborneodyssey:handle_stone_hammer"
     },
     "title": {
       "translate": "advancement.forgeborneodyssey.stone_hammer.title"
@@ -23,7 +23,6 @@
         "items": [
           {
             "items": [
-              "forgeborneodyssey:surface_cobblestone_block",
               "forgeborneodyssey:handle_stone_hammer"
             ]
           }

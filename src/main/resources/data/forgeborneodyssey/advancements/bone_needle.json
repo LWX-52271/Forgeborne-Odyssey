@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:first_stone_tool",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:bone_needle"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.bone_needle.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.bone_needle.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_needle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:bone_needle"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_needle"
+    ]
+  ]
+}

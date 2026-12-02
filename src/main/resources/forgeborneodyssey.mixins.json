@@ -5,8 +5,10 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "forgeborneodyssey.refmap.json",
   "mixins": [
-    "NoiseBasedChunkGeneratorMixin"
+    "NoVanillaCarversMixin"
   ],
-  "client": [],
+  "client": [
+    "CloudExtentMixin"
+  ],
   "server": []
 }

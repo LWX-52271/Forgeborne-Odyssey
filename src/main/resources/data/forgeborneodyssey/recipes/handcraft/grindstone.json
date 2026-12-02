@@ -1,0 +1,19 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:geo_sandstone",
+      "count": 1
+    },
+    {
+      "item": "forgeborneodyssey:fine_sand",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:grindstone",
+    "count": 1
+  },
+  "ticks": 100
+}

@@ -83,7 +83,7 @@ public class AxeBendingRecipeCategory implements IRecipeCategory<AxeBendingRecip
                 net.minecraft.client.Minecraft.getInstance().font,
                 toolText,
                 5, 2,
-                0xFFAA8800,
+                JeiDrawHelper.TEXT_ACCENT,
                 false
         );
     }

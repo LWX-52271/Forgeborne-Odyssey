@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:grass_chestplate"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.fiber_armor.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.fiber_armor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "forgeborneodyssey:fiber_rope",
+  "criteria": {
+    "get_grass_armor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:grass_chestplate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_grass_armor"
+    ]
+  ]
+}

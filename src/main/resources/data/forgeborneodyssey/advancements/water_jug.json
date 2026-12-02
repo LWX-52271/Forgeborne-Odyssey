@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:pit_kiln",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:ceramic_water_jug"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.water_jug.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.water_jug.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_jug": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:ceramic_water_jug"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_jug"
+    ]
+  ]
+}

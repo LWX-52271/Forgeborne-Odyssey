@@ -3,7 +3,9 @@ package com.lwx.forgeborneodyssey.blocks;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
 import com.lwx.forgeborneodyssey.menu.StoragePotMenu;
+import com.lwx.forgeborneodyssey.quality.QualityHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -13,6 +15,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -81,6 +84,14 @@ public class StoragePotBlock extends BaseEntityBlock {
         return null;
     }
 
+    /** 投进去的土块越大，淘出来的细粒越多。 */
+    private static int loessYield(ItemStack stack) {
+        if (stack.is(ModItems.LOESS_CHUNK_SMALL.get())) return 1;
+        if (stack.is(ModItems.LOESS_CHUNK.get())) return 2;
+        if (stack.is(ModItems.LOESS_CHUNK_LARGE.get())) return 3;
+        return 0;
+    }
+
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         BlockEntity be = level.getBlockEntity(pos);
@@ -104,6 +115,54 @@ public class StoragePotBlock extends BaseEntityBlock {
 
         ItemStack heldItem = player.getItemInHand(hand);
         boolean hasFluid = !storagePot.getFluidStorage().isEmpty();
+
+        // 陶水罐能淘淘，摆在地上的陶罐也一样：手持黄土块投料，手持木棍敲。
+        if (!heldItem.isEmpty()) {
+            int loessYield = loessYield(heldItem);
+            if (loessYield > 0) {
+                // 自己把抬手动作补上：依赖返回值的自动挥动有时会被吃掉，玩家敲着没手感。
+                player.swing(hand, true);
+                if (level.isClientSide) return InteractionResult.SUCCESS;
+                int result = storagePot.addLoess(loessYield);
+                if (result == 1) {
+                    player.displayClientMessage(Component.translatable("message.forgeborneodyssey.jug.loess_already"), true);
+                } else if (result == 2) {
+                    player.displayClientMessage(Component.translatable("message.forgeborneodyssey.jug.wash_no_water"), true);
+                } else {
+                    heldItem.shrink(1);
+                    player.displayClientMessage(Component.translatable("message.forgeborneodyssey.jug.loess_added"), true);
+                    level.playSound(null, pos, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.6F, 1.2F);
+                }
+                return InteractionResult.CONSUME;
+            }
+
+            if (heldItem.is(Items.STICK) && storagePot.isWashing()) {
+                player.swing(hand, true);
+                if (level.isClientSide) return InteractionResult.SUCCESS;
+                int hits = storagePot.washOnce();
+                if (hits < 0) {
+                    player.displayClientMessage(Component.translatable("message.forgeborneodyssey.jug.wash_no_water"), true);
+                    return InteractionResult.CONSUME;
+                }
+                if (hits >= StoragePotBlockEntity.WASH_HITS) {
+                    int count = storagePot.takeWashYield();
+                    // 掉得高一点：罐口上方 0.5~1.1 格是自动收集区，掉在那会被自己吸回去
+                    ItemStack washed = new ItemStack(ModItems.SILT_FINES.get(), count);
+                    QualityHelper.ensurePhysicalWeight(washed);
+                    // 先直接进背包；实在塞不下再掉，而且要掉到收集区（水平 ±0.8、纵向 0.5~2.1）外面，
+                    // 否则罐子下一 tick 就把自己澄出来的东西吸回肚子里。
+                    if (!player.getInventory().add(washed)) {
+                        Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 1.4, washed);
+                    }
+                    player.displayClientMessage(Component.translatable("message.forgeborneodyssey.jug.wash_done", count), true);
+                    level.playSound(null, pos, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.9F, 0.9F);
+                } else {
+                    player.displayClientMessage(Component.translatable("message.forgeborneodyssey.jug.wash_hit", hits, StoragePotBlockEntity.WASH_HITS), true);
+                    level.playSound(null, pos, SoundEvents.SAND_HIT, SoundSource.BLOCKS, 0.45F, 1.0F + 0.05F * hits);
+                }
+                return InteractionResult.CONSUME;
+            }
+        }
 
         if (heldItem.is(ModItems.QUICKLIME.get()) && hasFluid) {
             if (level.isClientSide) return InteractionResult.SUCCESS;

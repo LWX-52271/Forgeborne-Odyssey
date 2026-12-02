@@ -1,6 +1,6 @@
 {
-  "name": "Kiln Firing",
-  "description": "Build pit kilns, charcoal kilns, and tar kilns",
+  "name": "Kilns & Fire",
+  "description": "Pit kiln, charcoal kiln, tar kiln.",
   "icon": "forgeborneodyssey:pit_kiln",
   "sortnum": 3
 }

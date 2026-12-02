@@ -1,0 +1,16 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "twisting",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:grass_fiber",
+      "count": 3
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:fiber_rope",
+    "count": 1
+  },
+  "ticks": 60,
+  "weight": 4.0
+}

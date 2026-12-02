@@ -1,0 +1,23 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "molding",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:dark_red_ochre",
+      "count": 1
+    },
+    {
+      "item": "forgeborneodyssey:slaked_lime",
+      "count": 1
+    },
+    {
+      "item": "forgeborneodyssey:plant_ash",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:dark_red_plaster",
+    "count": 1
+  },
+  "ticks": 80
+}

@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:roasted_copper_concentrate"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.roasting.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.roasting.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "forgeborneodyssey:pit_kiln",
+  "criteria": {
+    "get_matte": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:roasted_copper_concentrate",
+              "forgeborneodyssey:roasted_lead_concentrate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_matte"
+    ]
+  ]
+}

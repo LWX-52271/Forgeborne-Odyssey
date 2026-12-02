@@ -2,12 +2,15 @@ package com.lwx.forgeborneodyssey.items.tools;
 
 import com.lwx.forgeborneodyssey.blocks.CharcoalRingBlock;
 import com.lwx.forgeborneodyssey.blocks.FirePitBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.KilnLidBlock;
 import com.lwx.forgeborneodyssey.blocks.PitKilnBlock;
 import com.lwx.forgeborneodyssey.blocks.PitKilnBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.TarKilnBlock;
 import com.lwx.forgeborneodyssey.blocks.TarKilnBlockEntity;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
 import com.lwx.forgeborneodyssey.events.FireCrackMiningHandler;
+import com.lwx.forgeborneodyssey.events.VegetationBurningHandler;
+import com.lwx.forgeborneodyssey.util.ActionBarGate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -15,6 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -141,8 +145,52 @@ public class FireDrillItem extends Item {
             igniteCharcoalRing(level, pos, state, player, stack);
         } else if (state.is(ModBlocks.TAR_KILN.get())) {
             igniteTarKiln(level, pos, hitResult, state, player, stack);
+        } else if (state.is(ModBlocks.ROASTING_PILE.get())) {
+            com.lwx.forgeborneodyssey.blocks.RoastingPileBlock.ignite(level, pos, state, player);
+        } else if (state.is(ModBlocks.SMELTING_FURNACE.get())) {
+            com.lwx.forgeborneodyssey.blocks.SmeltingFurnaceBlock.ignite(level, pos, state, player);
+        } else if (state.is(ModBlocks.XIA_FURNACE.get())) {
+            com.lwx.forgeborneodyssey.blocks.XiaFurnaceBlock.ignite(level, pos, state, player);
+        } else if (state.is(ModBlocks.XIA_FURNACE_PART.get())) {
+            BlockPos mainPos = com.lwx.forgeborneodyssey.blocks.XiaFurnacePartBlock.mainPos(state, pos);
+            BlockState mainState = level.getBlockState(mainPos);
+            if (mainState.is(ModBlocks.XIA_FURNACE.get())) {
+                com.lwx.forgeborneodyssey.blocks.XiaFurnaceBlock.ignite(level, mainPos, mainState, player);
+            }
+        } else if (state.is(ModBlocks.PIT_FURNACE.get())) {
+            ignitePitFurnace(level, pos, player, stack);
+        } else if (state.is(BlockTags.LEAVES)) {
+            igniteLeaves(level, pos, hitResult, player, stack);
         } else {
             lightFire(level, pos, state, player, stack);
+        }
+    }
+
+    /** 地炉：钻够 3 秒松手，点着坑里的柴炭。 */
+    private void ignitePitFurnace(Level level, BlockPos pos, Player player, ItemStack stack) {
+        if (!(level.getBlockEntity(pos) instanceof com.lwx.forgeborneodyssey.blocks.PitFurnaceBlockEntity furnace)) {
+            return;
+        }
+        if (furnace.isLit()) {
+            player.displayClientMessage(
+                    Component.translatable("message.forgeborneodyssey.pit_furnace.already_lit"), true);
+            return;
+        }
+        if (!furnace.hasCrucible()) {
+            player.displayClientMessage(
+                    Component.translatable("message.forgeborneodyssey.pit_furnace.no_crucible"), true);
+            return;
+        }
+        if (!furnace.ignite()) {
+            player.displayClientMessage(
+                    Component.translatable("message.forgeborneodyssey.pit_furnace.no_fuel"), true);
+            return;
+        }
+        level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.6F, 1.2F);
+        player.displayClientMessage(
+                Component.translatable("message.forgeborneodyssey.pit_furnace.lit"), true);
+        if (!player.isCreative()) {
+            stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(InteractionHand.MAIN_HAND));
         }
     }
 
@@ -194,6 +242,41 @@ public class FireDrillItem extends Item {
             stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(
                 player.getUsedItemHand()));
         }
+    }
+
+    /** 树叶：点着后火顺着树冠与树干烧过去，烧落的树叶与木头留下草木灰。 */
+    private void igniteLeaves(Level level, BlockPos pos, BlockHitResult hitResult, Player player, ItemStack stack) {
+        BlockPos firePos = findLeafFirePos(level, pos, hitResult);
+
+        VegetationBurningHandler.trackVegetation(level, pos);
+
+        level.setBlock(firePos, Blocks.FIRE.defaultBlockState(), 11);
+        level.playSound(null, firePos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS,
+                1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
+        if (level instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(ParticleTypes.FLAME,
+                    firePos.getX() + 0.5, firePos.getY() + 0.5, firePos.getZ() + 0.5,
+                    8, 0.2, 0.1, 0.2, 0.02);
+        }
+
+        if (!player.isCreative()) {
+            stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(player.getUsedItemHand()));
+        }
+    }
+
+    /** 火先落在树叶上方；上方被挡死就落在点击面外侧；都挡住了就直接把这一格树叶点成火。 */
+    private BlockPos findLeafFirePos(Level level, BlockPos pos, BlockHitResult hitResult) {
+        BlockPos above = pos.above();
+        BlockState aboveState = level.getBlockState(above);
+        if (aboveState.isAir() || aboveState.canBeReplaced()) {
+            return above;
+        }
+        BlockPos side = pos.relative(hitResult.getDirection());
+        BlockState sideState = level.getBlockState(side);
+        if (sideState.isAir() || sideState.canBeReplaced()) {
+            return side;
+        }
+        return pos;
     }
 
     private void igniteFirePit(Level level, BlockPos pos, BlockState state, Player player, ItemStack stack) {
@@ -248,7 +331,9 @@ public class FireDrillItem extends Item {
         if (kiln == null) return;
 
         int stage = kilnState.getValue(PitKilnBlock.STAGE);
-        if (stage != 2) {
+        // Stage2（升温）/ Stage3（高温）都能点火：窑一旦烧到高温就是 Stage3，
+        // 火灭了、门开过、温度还高着的时候重新点火不能拦（以前只认 Stage2，会误报“需要封顶”）
+        if (stage < 2) {
             player.displayClientMessage(
                 Component.translatable("message.forgeborneodyssey.firemouth.seal_first"), true);
             return;
@@ -278,8 +363,12 @@ public class FireDrillItem extends Item {
                 player.getUsedItemHand()));
         }
 
-        player.displayClientMessage(
-            Component.translatable("message.forgeborneodyssey.firemouth.ignited"), true);
+        BlockState lidState = level.getBlockState(kilnPos.above());
+        boolean doorOpen = lidState.is(ModBlocks.KILN_LID.get())
+            && lidState.getValue(KilnLidBlock.BRICK) == 0;
+        ActionBarGate.notify(player, Component.translatable(doorOpen
+            ? "message.forgeborneodyssey.firemouth.ignited_door_open"
+            : "message.forgeborneodyssey.firemouth.ignited"));
     }
 
     private void igniteGreaseTorch(Level level, BlockPos pos, BlockState state, Player player, ItemStack stack) {

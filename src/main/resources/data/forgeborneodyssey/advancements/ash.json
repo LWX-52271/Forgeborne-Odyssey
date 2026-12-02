@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:plant_ash"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.ash.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.ash.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "forgeborneodyssey:light_fire",
+  "criteria": {
+    "get_ash": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:plant_ash"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_ash"
+    ]
+  ]
+}

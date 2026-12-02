@@ -1,8 +1,8 @@
 {
-  "parent": "forgeborneodyssey:first_stone_tool",
+  "parent": "forgeborneodyssey:light_fire",
   "display": {
     "icon": {
-      "item": "minecraft:water_bucket"
+      "item": "forgeborneodyssey:gravel"
     },
     "title": {
       "translate": "advancement.forgeborneodyssey.heat_shock.title"

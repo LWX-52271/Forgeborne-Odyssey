@@ -1,0 +1,22 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "binding",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:fiber_rope",
+      "count": 1
+    },
+    {
+      "item": "forgeborneodyssey:grass_fiber",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "item": "forgeborneodyssey:bone_needle"
+  },
+  "result": {
+    "item": "forgeborneodyssey:bone_arrow",
+    "count": 2
+  },
+  "ticks": 60
+}

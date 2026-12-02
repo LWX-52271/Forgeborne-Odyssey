@@ -1,0 +1,19 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:oak_planks",
+      "count": 1
+    },
+    {
+      "item": "forgeborneodyssey:black_ochre",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:bronze_manual",
+    "count": 1
+  },
+  "ticks": 80
+}

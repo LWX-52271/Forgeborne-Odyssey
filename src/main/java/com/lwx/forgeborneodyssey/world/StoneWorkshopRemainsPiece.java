@@ -4,6 +4,8 @@ import com.lwx.forgeborneodyssey.blocks.StoragePotBlockEntity;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
 import com.lwx.forgeborneodyssey.core.registration.ModStructures;
+import com.lwx.forgeborneodyssey.geology.ModGeoBlocks;
+import com.lwx.forgeborneodyssey.geology.RockClass;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
@@ -43,9 +45,9 @@ public class StoneWorkshopRemainsPiece extends StructurePiece {
             {1, 1}, {-1, -1}, {1, -1}, {-1, 1}
     };
     private static final Block[] RUBBLE_TYPES = {
-            ModBlocks.SHALE_BLOCK.get(),
-            ModBlocks.SANDSTONE_BLOCK.get(),
-            ModBlocks.LIMESTONE_BLOCK.get(),
+            ModGeoBlocks.getBlock(RockClass.SHALE),
+            ModGeoBlocks.getBlock(RockClass.SANDSTONE),
+            ModGeoBlocks.getBlock(RockClass.LIMESTONE),
             Blocks.COBBLESTONE,
             Blocks.STONE
     };
@@ -53,7 +55,7 @@ public class StoneWorkshopRemainsPiece extends StructurePiece {
             ModItems.SHALE_RUBBLE.get(),
             ModItems.SANDSTONE_RUBBLE.get(),
             ModItems.LIMESTONE_RUBBLE.get(),
-            ModItems.MARBLE_RUBBLE.get(),
+            ModItems.CHLORITE_RUBBLE.get(),
             ModItems.QUARTZITE_RUBBLE.get(),
             ModItems.GABBRO_RUBBLE.get()
     };

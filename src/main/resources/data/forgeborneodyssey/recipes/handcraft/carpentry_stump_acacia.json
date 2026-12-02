@@ -1,0 +1,15 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "minecraft:acacia_logs",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:carpentry_stump_acacia",
+    "count": 1
+  },
+  "ticks": 60
+}

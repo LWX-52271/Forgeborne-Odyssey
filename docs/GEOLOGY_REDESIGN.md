@@ -708,7 +708,7 @@ class CachedGeologicalColumn {
 | P1-4 | ChunkGenerator Mixin 注入岩石替换 | Mixin |
 | P1-5 | 垂直偏移（初步倾角 + 简单褶皱） | 新包 `geology.structure` |
 | P1-6 | 岩石纹理（至少 Sandstone/Shale/Limestone/Granite/Basalt 五种） | assets |
-| P1-7 | 移除旧的 StrataComputer 和 rockvariants | ✅ StrataComputer 已移除；旧 `blocks/rockvariants` 的 51 个岩石楼梯/台阶/墙仍注册，属现行建筑方块（保留兼容旧存档，不再作为遗物）；随机矿脉 configured/placed 定义已清理，仅留 boulder/surface_cobblestone/ochre/talus/copper_grass_flower |
+| P1-7 | 移除旧的 StrataComputer 和 rockvariants | ✅ StrataComputer 已移除；旧 `blocks/rockvariants` 仅剩 18 个（6 族 ×3：chlorite_rock、quartz_vein、sericitized_rock、lime_concrete、lime_mortar_cobblestone、lime_mortar_stone_bricks），属现行建筑方块（保留兼容旧存档，不再作为遗物）；其余 11 族的旧 `<rock>_block` 家族（砂岩、板岩、页岩、石灰岩、大理岩、石英岩、辉长岩、砾岩、粉砂岩、泥岩、白云岩，含楼梯/半砖/墙共 44 块）已全部删除，统一由 `geology.ModGeoBlocks` 的 `geo_<rock>` 家族承担，代码与 tag/配方/语言文件引用均已改指；随机矿脉 configured/placed 定义已清理，仅留 boulder/surface_cobblestone/ochre/talus/copper_grass_flower |
 
 **验收：** 不同生物群系下挖，看到不同的多层岩石序列。造山带有倾斜岩层。
 

@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:pit_kiln",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:storage_pot"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.storage_pot.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.storage_pot.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_pot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:storage_pot"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_pot"
+    ]
+  ]
+}

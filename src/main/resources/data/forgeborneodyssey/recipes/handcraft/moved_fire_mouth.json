@@ -1,0 +1,19 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "molding",
+    "ingredients":  [
+                        {
+                            "item":  "forgeborneodyssey:mold_clay",
+                            "count":  3
+                        },
+                        {
+                            "tag":  "forgeborneodyssey:temper_materials",
+                            "count":  1
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:fire_mouth",
+                   "count":  1
+               },
+    "ticks":  80
+}

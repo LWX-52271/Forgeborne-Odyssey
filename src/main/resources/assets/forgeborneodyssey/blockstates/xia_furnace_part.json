@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "part=1": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "part=2": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "part=3": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "part=4": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "part=5": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "part=6": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "part=7": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "part=8": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "part=9": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "part=10": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "part=11": { "model": "forgeborneodyssey:block/xia_furnace" }
+  }
+}

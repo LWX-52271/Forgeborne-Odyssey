@@ -1,0 +1,23 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "handle",
+    "ingredients":  [
+                        {
+                            "item":  "forgeborneodyssey:fiber_rope",
+                            "count":  1
+                        },
+                        {
+                            "item":  "forgeborneodyssey:silver_sword_blade",
+                            "count":  1
+                        },
+                        {
+                            "item":  "minecraft:stick",
+                            "count":  1
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:wrought_silver_sword",
+                   "count":  1
+               },
+    "ticks":  80
+}

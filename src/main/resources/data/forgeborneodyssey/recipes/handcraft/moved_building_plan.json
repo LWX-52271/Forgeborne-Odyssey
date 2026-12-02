@@ -1,0 +1,11 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    { "item": "minecraft:paper", "count": 3 },
+    { "item": "minecraft:charcoal", "count": 1 },
+    { "item": "forgeborneodyssey:raw_clay", "count": 1 }
+  ],
+  "result": { "item": "forgeborneodyssey:building_plan", "count": 1 },
+  "ticks": 100
+}

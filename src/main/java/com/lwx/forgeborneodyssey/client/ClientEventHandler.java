@@ -11,23 +11,34 @@ import com.lwx.forgeborneodyssey.client.model.StoneSpearModel;
 import com.lwx.forgeborneodyssey.client.render.AnvilRenderer;
 import com.lwx.forgeborneodyssey.client.render.BisonRenderer;
 import com.lwx.forgeborneodyssey.client.render.BoneArrowRenderer;
+import com.lwx.forgeborneodyssey.client.render.CarpentryStumpRenderer;
 
 import com.lwx.forgeborneodyssey.client.render.DryingRackRenderer;
 import com.lwx.forgeborneodyssey.client.render.FirePitRenderer;
+import com.lwx.forgeborneodyssey.client.render.GrassBasketRenderer;
+import com.lwx.forgeborneodyssey.client.render.GrindstoneRenderer;
+import com.lwx.forgeborneodyssey.client.render.LimePitRenderer;
 import com.lwx.forgeborneodyssey.client.render.KilnLidRenderer;
 import com.lwx.forgeborneodyssey.client.render.PitKilnRenderer;
 import com.lwx.forgeborneodyssey.client.render.QuernRenderer;
+import com.lwx.forgeborneodyssey.client.render.PotteryWheelRenderer;
+import com.lwx.forgeborneodyssey.client.render.TanneryVatRenderer;
+import com.lwx.forgeborneodyssey.client.render.StoneMortarRenderer;
+import com.lwx.forgeborneodyssey.client.render.SmeltingFurnaceRenderer;
 import com.lwx.forgeborneodyssey.client.render.StoragePotRenderer;
 import com.lwx.forgeborneodyssey.client.render.StoneArrowRenderer;
 import com.lwx.forgeborneodyssey.client.render.CorpseRenderer;
 import com.lwx.forgeborneodyssey.client.render.ThrownCrudeStoneSpearRenderer;
 import com.lwx.forgeborneodyssey.client.render.ThrownStoneSpearRenderer;
+import com.lwx.forgeborneodyssey.client.render.XiaFurnaceRenderer;
 import com.lwx.forgeborneodyssey.client.renderer.StressBlockRenderer;
 import com.lwx.forgeborneodyssey.client.screen.AnvilMetalSelectionScreen;
+import com.lwx.forgeborneodyssey.client.screen.MoldCarvingScreen;
 import com.lwx.forgeborneodyssey.client.screen.GrassBasketScreen;
 import com.lwx.forgeborneodyssey.client.screen.StoragePotScreen;
 import com.lwx.forgeborneodyssey.core.ForgeborneOdyssey;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
+import com.lwx.forgeborneodyssey.core.registration.ModFluids;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
 import com.lwx.forgeborneodyssey.core.registration.ModMenuTypes;
 import net.minecraft.world.entity.player.Player;
@@ -62,7 +73,7 @@ public class ClientEventHandler {
 
     public static final ModelLayerLocation GRASS_LEGGINGS_LAYER =
             new ModelLayerLocation(new ResourceLocation(ForgeborneOdyssey.MOD_ID, "grass_leggings"), "main");
-    
+
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         // 注册方块实体渲染器
@@ -74,16 +85,34 @@ public class ClientEventHandler {
             BlockEntityRenderers.register(ModBlocks.STRESS_BLOCK_ENTITY.get(), StressBlockRenderer::new);
             BlockEntityRenderers.register(ModBlocks.DRYING_RACK_BLOCK_ENTITY.get(), DryingRackRenderer::new);
             BlockEntityRenderers.register(ModBlocks.QUERN_BLOCK_ENTITY.get(), QuernRenderer::new);
+            BlockEntityRenderers.register(ModBlocks.GRINDSTONE_BLOCK_ENTITY.get(), GrindstoneRenderer::new);
             BlockEntityRenderers.register(ModBlocks.STORAGE_POT_BLOCK_ENTITY.get(), StoragePotRenderer::new);
+            BlockEntityRenderers.register(ModBlocks.SMELTING_FURNACE_BLOCK_ENTITY.get(), SmeltingFurnaceRenderer::new);
+            BlockEntityRenderers.register(ModBlocks.XIA_FURNACE_BLOCK_ENTITY.get(), XiaFurnaceRenderer::new);
+            BlockEntityRenderers.register(ModBlocks.CARPENTRY_STUMP_BLOCK_ENTITY.get(), CarpentryStumpRenderer::new);
+            BlockEntityRenderers.register(ModBlocks.POTTERY_WHEEL_BLOCK_ENTITY.get(), PotteryWheelRenderer::new);
+            BlockEntityRenderers.register(ModBlocks.TANNERY_VAT_BLOCK_ENTITY.get(), TanneryVatRenderer::new);
+            BlockEntityRenderers.register(ModBlocks.LIME_PIT_BLOCK_ENTITY.get(), LimePitRenderer::new);
+            BlockEntityRenderers.register(ModBlocks.STONE_MORTAR_BLOCK_ENTITY.get(), StoneMortarRenderer::new);
 
             // 注册透明方块渲染层
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.GREASE_TORCH.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.CHARCOAL_RING.get(), RenderType.cutout());
+            // 火塘的火苗贴图（原版 campfire_fire）四周是 alpha=0，默认的 solid 层会把透明像素涂成黑色
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FIRE_PIT_BLOCK.get(), RenderType.cutout());
+            // 熔炼炉的火苗、坩埚里的铜粒都是透明贴图，要走 cutout 才不会出现黑底
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.SMELTING_FURNACE.get(), RenderType.cutout());
+            // 熔融金属是半透明的液体，得走 translucent
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.MOLTEN_COPPER_BLOCK.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.MOLTEN_TIN_BLOCK.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.MOLTEN_LEAD_BLOCK.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.MOLTEN_BRONZE_BLOCK.get(), RenderType.translucent());
             
             // 注册菜单屏幕
             MenuScreens.register(ModMenuTypes.ANVIL_METAL_SELECTION_MENU.get(), AnvilMetalSelectionScreen::new);
             MenuScreens.register(ModMenuTypes.GRASS_BASKET_MENU.get(), GrassBasketScreen::new);
             MenuScreens.register(ModMenuTypes.STORAGE_POT_MENU.get(), StoragePotScreen::new);
+            MenuScreens.register(ModMenuTypes.MOLD_CARVING_MENU.get(), MoldCarvingScreen::new);
 
             // 注册铜鱼竿的钓鱼状态predicate
             ItemProperties.register(
@@ -197,6 +226,17 @@ public class ClientEventHandler {
                 return com.lwx.forgeborneodyssey.blocks.StoragePotBlockEntity.DEFAULT_COLOR;
             }, ModBlocks.STORAGE_POT_BLOCK.get());
 
+            // 制革槽清水片的群系水色：只给 tintindex 0 的面，木纹那些面没 tintindex 不受影响
+            blockColors.register((state, level, pos, tintIndex) -> {
+                if (tintIndex != 0) {
+                    return -1;
+                }
+                if (level != null && pos != null) {
+                    return net.minecraft.client.renderer.BiomeColors.getAverageWaterColor(level, pos);
+                }
+                return 0x3F76E4;
+            }, ModBlocks.TANNERY_VAT.get());
+
             net.minecraft.client.color.item.ItemColors itemColors = Minecraft.getInstance().getItemColors();
             itemColors.register((stack, tintIndex) -> {
                 net.minecraft.nbt.CompoundTag blockEntityTag = stack.getTagElement("BlockEntityTag");
@@ -263,6 +303,10 @@ public class ClientEventHandler {
                 com.lwx.forgeborneodyssey.core.registration.ModEntities.BISON.get(),
                 BisonRenderer::new
         );
+        event.registerBlockEntityRenderer(
+                com.lwx.forgeborneodyssey.core.registration.ModBlocks.GRASS_BASKET_BLOCK_ENTITY.get(),
+                GrassBasketRenderer::new
+        );
     }
 
     /**
@@ -283,10 +327,13 @@ public class ClientEventHandler {
     @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         event.register(new ResourceLocation(ForgeborneOdyssey.MOD_ID, "item/quern_upper"));
+        // 石臼的杵：不在方块模型里，只在渲染器里单独画，得自己登记才会被烘出来
+        event.register(new ResourceLocation(ForgeborneOdyssey.MOD_ID, "item/mortar_pestle"));
     }
 
     @SubscribeEvent
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(TutorialTaskOverlay.getToggleKey());
+        event.register(ClientHandcraft.getKey());
     }
 }

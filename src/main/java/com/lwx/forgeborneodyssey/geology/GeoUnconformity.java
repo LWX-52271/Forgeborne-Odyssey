@@ -25,7 +25,9 @@ public final class GeoUnconformity {
         float cosA = (float)Math.cos(oldStrike);
         float sinA = (float)Math.sin(oldStrike);
         float dist = x * cosA + z * sinA;
-        float oldPhase = (float)(GeoNoise.seedHash(x / 200, z / 200, worldSeed + 0xABCD, 1) * Math.PI);
+        // 相位用连续噪声：原来是 200 格网格上的哈希，每 200 格整条旧褶皱平移半个波长，
+        // 在不整合面下方形成一道笔直的台阶。
+        float oldPhase = (float)(GeoNoise.perlinNoise(x * 0.005, z * 0.005, worldSeed + 0xABCDL) * Math.PI);
 
         return style.subUnconformityFoldAmplitude()
             * (float)Math.sin(2 * Math.PI * (dist + oldPhase) / (style.foldWavelength1() * 1.5f));

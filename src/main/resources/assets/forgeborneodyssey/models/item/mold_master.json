@@ -1,0 +1,68 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "forgeborneodyssey:item/mold_master"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "forgeborneodyssey:item/mold_master_chisel"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "forgeborneodyssey:item/mold_master_knife"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "forgeborneodyssey:item/mold_master_arrowhead"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "forgeborneodyssey:item/mold_master_awl"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "forgeborneodyssey:item/mold_master_axe"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "forgeborneodyssey:item/mold_master_fired_chisel"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "forgeborneodyssey:item/mold_master_fired_knife"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "forgeborneodyssey:item/mold_master_fired_arrowhead"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 9
+      },
+      "model": "forgeborneodyssey:item/mold_master_fired_awl"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 10
+      },
+      "model": "forgeborneodyssey:item/mold_master_fired_axe"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import com.lwx.forgeborneodyssey.entities.CorpseEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -99,7 +100,14 @@ public class EntityEventHandler {
             }
         }
 
-        DifficultyInstance difficulty = event.getLevel().getCurrentDifficultyAt(mob.blockPosition());
+        // 不要在世界生成期逼出区块：getCurrentDifficultyAt 会走 getChunk(x, z, BIOMES) 同步等生成，
+        // 服务线程停在 EntityJoinLevel 里 park 几十秒（2026-11-03 安卓实机：出生点准备区卡 42%，
+        // watchdog 栈顶就是这行）。区块还没加载完就先跳过——这批怪只是穿不上护甲，不会卡世界。
+        if (!(event.getLevel() instanceof ServerLevel serverLevel)) return;
+        BlockPos mobPos = mob.blockPosition();
+        if (serverLevel.getChunkSource().getChunkNow(mobPos.getX() >> 4, mobPos.getZ() >> 4) == null) return;
+
+        DifficultyInstance difficulty = serverLevel.getCurrentDifficultyAt(mobPos);
         float diffValue = difficulty.getEffectiveDifficulty();
 
         float chance;

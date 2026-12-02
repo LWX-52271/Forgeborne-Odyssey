@@ -2,6 +2,8 @@ package com.lwx.forgeborneodyssey.blocks;
 
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
+import com.lwx.forgeborneodyssey.geology.ModGeoBlocks;
+import com.lwx.forgeborneodyssey.geology.RockClass;
 import com.lwx.forgeborneodyssey.quality.QualityHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -141,10 +143,17 @@ public class QuernBlockEntity extends BlockEntity {
     }
 
     public static ItemStack getGrindResult(ItemStack stack) {
-        if (stack.is(Items.WHEAT)) return new ItemStack(ModItems.FLOUR.get(), 2);
+        // 舂过的净谷才上磨：谷子先去石臼里舂掉壳，磨盘才磨得出面粉（臼杵早于旋转磨盘）
+        if (stack.is(ModItems.HULLED_GRAIN.get())) return new ItemStack(ModItems.FLOUR.get(), 2);
         if (stack.is(Items.BONE)) return new ItemStack(Items.BONE_MEAL, 4);
         if (stack.is(Items.BONE_BLOCK)) return new ItemStack(Items.BONE_MEAL, 9);
-        if (stack.is(Items.FLINT) || stack.is(ModItems.FLINT_PEBBLE.get())) return new ItemStack(ModItems.POLISHED_AXE_HEAD.get(), 1);
+        // 石器不上磨盘：燧石、石斧头都得在注水的磨石上开刃（P8），石磨盘只管碾粉
+        // 粗砂碾成细砂：范料要的是能过筛的细颗粒，粗沙堆直接掺进去会开口子
+        if (stack.is(ModItems.SAND_CHUNK_SMALL.get())) return new ItemStack(ModItems.FINE_SAND.get(), 1);
+        if (stack.is(ModItems.SAND_CHUNK.get())) return new ItemStack(ModItems.FINE_SAND.get(), 2);
+        if (stack.is(ModItems.SAND_CHUNK_LARGE.get())) return new ItemStack(ModItems.FINE_SAND.get(), 8);
+        // 磨光石灰岩：镜面块是磨出来的，不是拼花拼出来的（P5）
+        if (stack.is(ModGeoBlocks.getBlock(RockClass.LIMESTONE).asItem())) return new ItemStack(ModItems.POLISHED_LIMESTONE_BLOCK_ITEM.get(), 1);
         return null;
     }
 

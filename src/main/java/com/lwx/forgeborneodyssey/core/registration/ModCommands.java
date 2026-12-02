@@ -1,16 +1,29 @@
 package com.lwx.forgeborneodyssey.core.registration;
 
+import com.lwx.forgeborneodyssey.blocks.BoulderBlock;
 import com.lwx.forgeborneodyssey.blocks.CopperGrassFlowerBlock;
 import com.lwx.forgeborneodyssey.geology.GeoDebug;
 import com.lwx.forgeborneodyssey.geology.GeoEventHandler;
+import com.lwx.forgeborneodyssey.geology.GeoStrataReplacer;
+import com.lwx.forgeborneodyssey.geology.GeoTour;
+import com.lwx.forgeborneodyssey.geology.RockClass;
+import com.lwx.forgeborneodyssey.world.LandformLocator;
+import com.lwx.forgeborneodyssey.world.TerrainProbe;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.tree.CommandNode;
+import com.mojang.brigadier.tree.LiteralCommandNode;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -51,6 +64,9 @@ public class ModCommands {
                     .then(literal("surface_cobblestone")
                         .executes(ModCommands::generateSurfaceCobblestone)
                     )
+                    .then(literal("boulder")
+                        .executes(ModCommands::generateBoulder)
+                    )
                 )
                 .then(literal("find")
                     .then(literal("nearest_copper")
@@ -62,14 +78,57 @@ public class ModCommands {
                     .then(literal("nearest_gold")
                         .executes(context -> findNearestNaturalMetal((CommandContext<CommandSourceStack>) context, ModBlocks.NATURAL_GOLD_BLOCK.get()))
                     )
+                    .then(literal("nearest_boulder")
+                        .executes(ModCommands::findNearestBoulder)
+                    )
 
                 )
                 .then(literal("geo")
+                    .then(literal("probe")
+                        .executes(context -> TerrainProbe.run(context, 1024, 64))
+                        .then(argument("radius", IntegerArgumentType.integer(64, 8192))
+                            .executes(context -> TerrainProbe.run(context,
+                                IntegerArgumentType.getInteger(context, "radius"), 64))
+                            .then(argument("step", IntegerArgumentType.integer(8, 256))
+                                .executes(context -> TerrainProbe.run(context,
+                                    IntegerArgumentType.getInteger(context, "radius"),
+                                    IntegerArgumentType.getInteger(context, "step"))))
+                        )
+                    )
                     .then(literal("info")
                         .executes(ModCommands::geoInfo)
                     )
                     .then(literal("stats")
                         .executes(ModCommands::geoStats)
+                    )
+                    .then(literal("reveal")
+                        .executes(context -> geoReveal(context, 48, 4, 0))
+                        .then(argument("width", IntegerArgumentType.integer(8, 256))
+                            .executes(context -> geoReveal(context,
+                                IntegerArgumentType.getInteger(context, "width"), 4, 0))
+                            .then(argument("depth", IntegerArgumentType.integer(1, 32))
+                                .executes(context -> geoReveal(context,
+                                    IntegerArgumentType.getInteger(context, "width"),
+                                    IntegerArgumentType.getInteger(context, "depth"), 0))
+                                .then(argument("height", IntegerArgumentType.integer(0, 384))
+                                    .executes(context -> geoReveal(context,
+                                        IntegerArgumentType.getInteger(context, "width"),
+                                        IntegerArgumentType.getInteger(context, "depth"),
+                                        IntegerArgumentType.getInteger(context, "height"))))
+                            )
+                        )
+                    )
+                    .then(literal("tp")
+                        .then(literal("fault").executes(context -> geoTour(context, "fault", false)))
+                        .then(literal("batholith").executes(context -> geoTour(context, "batholith", false)))
+                        .then(literal("dike").executes(context -> geoTour(context, "dike", false)))
+                        .then(literal("sill").executes(context -> geoTour(context, "sill", false)))
+                    )
+                    .then(literal("show")
+                        .then(literal("fault").executes(context -> geoTour(context, "fault", true)))
+                        .then(literal("batholith").executes(context -> geoTour(context, "batholith", true)))
+                        .then(literal("dike").executes(context -> geoTour(context, "dike", true)))
+                        .then(literal("sill").executes(context -> geoTour(context, "sill", true)))
                     )
                 )
                 .then(literal("coppergrass")
@@ -171,6 +230,86 @@ public class ModCommands {
                     )
                 )
         );
+
+        registerLocateLandform(dispatcher);
+    }
+
+    /**
+     * 给原版 /locate 挂一个 landform 分支：/locate landform <type> [radius]
+     * 纯噪声采样，不生成区块（和原版 /locate structure 一样快）。
+     */
+    private static void registerLocateLandform(CommandDispatcher<CommandSourceStack> dispatcher) {
+        CommandNode<CommandSourceStack> locate = dispatcher.getRoot().getChild("locate");
+        if (locate == null) {
+            return;
+        }
+
+        LiteralCommandNode<CommandSourceStack> landform = literal("landform")
+                .requires(source -> source.hasPermission(2))
+                .executes(ModCommands::listLandforms)
+                .then(argument("type", StringArgumentType.word())
+                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                java.util.Arrays.stream(LandformLocator.Landform.values())
+                                        .map(value -> value.id), builder))
+                        .executes(context -> locateLandform(context,
+                                StringArgumentType.getString(context, "type"), 4096))
+                        .then(argument("radius", IntegerArgumentType.integer(256, 16384))
+                                .executes(context -> locateLandform(context,
+                                        StringArgumentType.getString(context, "type"),
+                                        IntegerArgumentType.getInteger(context, "radius")))))
+                .build();
+        locate.addChild(landform);
+    }
+
+    private static int listLandforms(CommandContext<CommandSourceStack> context) {
+        context.getSource().sendSuccess(() -> Component.literal(
+                "§6/locate landform <plain|hills|basin|mountain|plateau> [radius]§r"
+                        + "\n§7找最近的平原 / 丘陵 / 盆地 / 山地 / 高原"
+                        + "（纯噪声搜索，默认半径 4096 格）"), false);
+        return 1;
+    }
+
+    private static int locateLandform(CommandContext<CommandSourceStack> context, String id, int radius) {
+        CommandSourceStack source = context.getSource();
+        LandformLocator.Landform type = LandformLocator.Landform.byId(id);
+        if (type == null) {
+            source.sendFailure(Component.literal("§c未知地形：" + id
+                    + "（可用：plain / hills / basin / mountain / plateau）"));
+            return 0;
+        }
+
+        ServerLevel level = source.getLevel();
+        if (!LandformLocator.isRealTerrain(level)) {
+            source.sendFailure(Component.literal("§c当前维度不是「真实地形」生成器，没有地形省份可找"));
+            return 0;
+        }
+
+        BlockPos from = BlockPos.containing(source.getPosition());
+        long start = System.nanoTime();
+        LandformLocator.Hit hit = LandformLocator.findNear(level, from, type, radius);
+        double millis = (System.nanoTime() - start) / 1_000_000.0;
+
+        if (hit == null) {
+            int wider = Math.min(radius * 2, 16384);
+            source.sendSuccess(() -> Component.literal(String.format(
+                    "§e在 %d 格范围内没找到%s（用时 %.0f ms）§7，可以试试：/locate landform %s %d",
+                    radius, type.zh, millis, type.id, wider)), false);
+            return 0;
+        }
+
+        BlockPos pos = hit.pos();
+        int distance = (int) Math.round(Math.sqrt(
+                (double) (pos.getX() - from.getX()) * (pos.getX() - from.getX())
+                        + (double) (pos.getZ() - from.getZ()) * (pos.getZ() - from.getZ())));
+        String tpCommand = "/tp @s " + pos.getX() + " " + pos.getY() + " " + pos.getZ();
+        Component coords = Component.literal("[" + pos.getX() + ", " + pos.getY() + ", " + pos.getZ() + "]")
+                .withStyle(style -> style.withColor(ChatFormatting.YELLOW)
+                        .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, tpCommand)));
+
+        source.sendSuccess(() -> Component.literal("§a最近的" + type.zh + "：").append(coords)
+                .append(Component.literal(String.format("§a，距离 §e%d§a 格，地表 y=%d（用时 %.0f ms）",
+                        distance, hit.surfaceY(), millis))), false);
+        return 1;
     }
 
     private static int testCommand(CommandContext<CommandSourceStack> context) {
@@ -269,6 +408,108 @@ public class ModCommands {
         level.setBlock(generatePos, ModBlocks.SURFACE_COBBLESTONE_BLOCK.get().defaultBlockState(), 2);
 
         source.sendSuccess(() -> Component.translatable("command.forgeborneodyssey.surface_cobblestone.generated", generatePos), false);
+        return 1;
+    }
+
+    private static int generateBoulder(CommandContext<CommandSourceStack> context) {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayer();
+
+        if (player == null) {
+            source.sendFailure(Component.translatable("command.forgeborneodyssey.player_only"));
+            return 0;
+        }
+
+        ServerLevel level = player.serverLevel();
+        BlockPos base = player.blockPosition();
+        BlockPos placePos = null;
+        for (int dy = 0; dy <= 4 && placePos == null; dy++) {
+            BlockPos candidate = base.above(dy);
+            if (level.getBlockState(candidate).canBeReplaced() && level.getBlockState(candidate.below()).isSolid()) {
+                placePos = candidate;
+            }
+        }
+
+        if (placePos == null) {
+            source.sendFailure(Component.literal("§c脚下四格内没有能放下砾石的空位"));
+            return 0;
+        }
+
+        BlockState state = boulderStateFor(level, placePos);
+        BlockPos target = placePos;
+        level.setBlock(target, state, 3);
+
+        source.sendSuccess(() -> Component.literal(String.format(
+            "§a✓ 在 [%d, %d, %d] 放了一块%s §7（手持石凿右键凿四下就是石砧）",
+            target.getX(), target.getY(), target.getZ(),
+            state.getBlock().getName().getString())), false);
+        return 1;
+    }
+
+    /** 按当前位置的地表岩类选砾石，和世界生成里 getBoulderState 的映射保持一致。 */
+    private static BlockState boulderStateFor(ServerLevel level, BlockPos pos) {
+        RockClass surfaceRock = GeoStrataReplacer.getSurfaceRockClass(
+            pos.getX(), pos.getZ(),
+            level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, pos.getX(), pos.getZ()),
+            level.getSeed());
+
+        Block boulder = switch (surfaceRock.category) {
+            case PLUTONIC, VOLCANIC -> ModBlocks.BASALT_BOULDER.get();
+            case METAMORPHIC -> ModBlocks.QUARTZITE_BOULDER.get();
+            case CHEMICAL -> ModBlocks.QUARTZ_SANDSTONE_BOULDER.get();
+            default -> ModBlocks.COARSE_SANDSTONE_BOULDER.get();
+        };
+
+        return boulder.defaultBlockState().setValue(BoulderBlock.FACING,
+            Direction.Plane.HORIZONTAL.getRandomDirection(level.random));
+    }
+
+    private static int findNearestBoulder(CommandContext<CommandSourceStack> context) {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayer();
+
+        if (player == null) {
+            source.sendFailure(Component.translatable("command.forgeborneodyssey.player_only"));
+            return 0;
+        }
+
+        ServerLevel level = player.serverLevel();
+        BlockPos playerPos = player.blockPosition();
+        int searchRadius = 192;
+
+        Block[] boulders = new Block[] {
+            ModBlocks.BASALT_BOULDER.get(),
+            ModBlocks.QUARTZITE_BOULDER.get(),
+            ModBlocks.QUARTZ_SANDSTONE_BOULDER.get(),
+            ModBlocks.COARSE_SANDSTONE_BOULDER.get()
+        };
+
+        BlockPos nearest = null;
+        Block nearestBlock = null;
+        for (Block boulder : boulders) {
+            BlockPos found = findNearestMetalBlockOptimized(level, playerPos, boulder, searchRadius, 40, 220);
+            if (found != null && (nearest == null || playerPos.distSqr(found) < playerPos.distSqr(nearest))) {
+                nearest = found;
+                nearestBlock = boulder;
+            }
+        }
+
+        if (nearest == null) {
+            source.sendSuccess(() -> Component.literal(String.format(
+                "§c✗ 在 %d 格范围内没找到大砾石\n§7河谷/湖岸最容易出；也可以先 §f/forgeodyssey generate boulder§7 自己放一块来试凿",
+                searchRadius)), false);
+            return 0;
+        }
+
+        BlockPos target = nearest;
+        String name = nearestBlock.getName().getString();
+        double distance = Math.sqrt(playerPos.distSqr(nearest));
+
+        source.sendSuccess(() -> Component.literal(String.format(
+            "§a✓ 最近的大砾石：§f%s §3位置：[%d, %d, %d]，距离：%.1f 格",
+            name, target.getX(), target.getY(), target.getZ(), distance)), false);
+        source.sendSuccess(() -> Component.literal(String.format(
+            "§a导航：向 %s 方向走 %.1f 格", getDirectionText(playerPos, target), distance)), false);
         return 1;
     }
 
@@ -481,12 +722,71 @@ public class ModCommands {
         return 1;
     }
 
-    private static int geoInfo(CommandContext<CommandSourceStack> context) {
-        CommandSourceStack source = context.getSource();
+    private static int geoInfo(CommandContext<CommandSourceStack> context) {        CommandSourceStack source = context.getSource();
         ServerLevel level = source.getLevel();
         BlockPos pos = BlockPos.containing(source.getPosition());
         String text = GeoDebug.describe(level, pos);
         source.sendSuccess(() -> Component.literal(text), false);
+        return 1;
+    }
+
+    // ------------------------------------------------------------------
+    // 地质导览：传送 + 一键切剖面（GeoTour）
+    // ------------------------------------------------------------------
+
+    private static int geoReveal(CommandContext<CommandSourceStack> context,
+                                 int width, int depth, int height) {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("command.forgeborneodyssey.player_only"));
+            return 0;
+        }
+        ServerLevel level = player.serverLevel();
+        int removed = GeoTour.reveal(level, player, width, depth, height);
+        source.sendSuccess(() -> Component.literal(
+            "[geo] 剖面 " + width + "×" + (height > 0 ? String.valueOf(height) : "基岩")
+                + "×" + depth + "，移除 " + removed + " 格"), false);
+        return 1;
+    }
+
+    private static int geoTour(CommandContext<CommandSourceStack> context, String feature, boolean revealAfter) {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("command.forgeborneodyssey.player_only"));
+            return 0;
+        }
+        ServerLevel level = player.serverLevel();
+        BlockPos from = player.blockPosition();
+
+        GeoTour.Site site = switch (feature) {
+            case "fault" -> GeoTour.nearestFault(level, from);
+            case "batholith" -> GeoTour.nearestBatholith(level, player);
+            case "dike" -> GeoTour.nearestIntrusion(level, player, true);
+            case "sill" -> GeoTour.nearestIntrusion(level, player, false);
+            default -> null;
+        };
+
+        if (site == null) {
+            source.sendFailure(Component.literal("[geo] 附近没找到 " + feature + "，换个方向或走远一点再试"));
+            return 0;
+        }
+
+        GeoTour.teleport(level, player, site);
+        source.sendSuccess(() -> Component.literal("[geo] " + site.label()
+            + " @ " + site.pos().getX() + ", " + site.pos().getY() + ", " + site.pos().getZ()), false);
+
+        if (revealAfter) {
+            int width = switch (feature) {
+                case "fault" -> 96;
+                case "dike" -> 24;
+                default -> 64;
+            };
+            int depth = "dike".equals(feature) ? 14 : 5;
+            int removed = GeoTour.reveal(level, player, width, depth, 0);
+            source.sendSuccess(() -> Component.literal("[geo] 已切出剖面，移除 " + removed + " 格"), false);
+        }
         return 1;
     }
 }

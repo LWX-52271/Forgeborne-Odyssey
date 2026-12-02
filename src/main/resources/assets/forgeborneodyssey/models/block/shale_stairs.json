@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "forgeborneodyssey:block/shale_block",
-    "top": "forgeborneodyssey:block/shale_block",
-    "side": "forgeborneodyssey:block/shale_block"
-  }
-}

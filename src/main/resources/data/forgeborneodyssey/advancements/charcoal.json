@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:charcoal"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.charcoal.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.charcoal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "forgeborneodyssey:tar_kiln",
+  "criteria": {
+    "get_charcoal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:charcoal"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_charcoal"
+    ]
+  ]
+}

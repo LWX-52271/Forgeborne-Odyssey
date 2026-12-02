@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:master_potter",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:ceramic_blowpipe"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.blowpipe.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.blowpipe.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_blowpipe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:ceramic_blowpipe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_blowpipe"
+    ]
+  ]
+}

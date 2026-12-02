@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "forgeborneodyssey:block/xia_furnace" },
+    "facing=east": { "model": "forgeborneodyssey:block/xia_furnace", "y": 90 },
+    "facing=south": { "model": "forgeborneodyssey:block/xia_furnace", "y": 180 },
+    "facing=west": { "model": "forgeborneodyssey:block/xia_furnace", "y": 270 }
+  }
+}

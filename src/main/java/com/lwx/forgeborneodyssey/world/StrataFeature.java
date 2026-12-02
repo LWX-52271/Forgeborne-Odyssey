@@ -47,7 +47,7 @@ public class StrataFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
         long t0 = System.nanoTime();
-        GeoStrataReplacer.applyStrata(chunk, level.getSeed());
+        GeoStrataReplacer.applyStrata(chunk, level.getSeed(), level.registryAccess());
         long done = GEO_CHUNKS.incrementAndGet();
         GEO_NANOS.addAndGet(System.nanoTime() - t0);
         chunk.setUnsaved(true);

@@ -1,0 +1,15 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "molding",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:salt",
+      "count": 9
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:rock_salt_block",
+    "count": 1
+  },
+  "ticks": 80
+}

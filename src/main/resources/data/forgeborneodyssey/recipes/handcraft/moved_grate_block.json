@@ -1,0 +1,19 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "molding",
+    "ingredients":  [
+                        {
+                            "item":  "forgeborneodyssey:temper_grog",
+                            "count":  1
+                        },
+                        {
+                            "item":  "forgeborneodyssey:raw_clay",
+                            "count":  3
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:grate_block",
+                   "count":  1
+               },
+    "ticks":  80
+}

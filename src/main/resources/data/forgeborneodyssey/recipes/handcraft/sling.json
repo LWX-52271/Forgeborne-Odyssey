@@ -1,0 +1,15 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "weaving",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:grass_fiber",
+      "count": 3
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:sling",
+    "count": 1
+  },
+  "ticks": 40
+}

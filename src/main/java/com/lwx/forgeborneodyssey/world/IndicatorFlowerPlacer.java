@@ -46,6 +46,10 @@ public final class IndicatorFlowerPlacer {
             int x = deposit.x() + random.nextInt(9) - 4;
             int z = deposit.z() + random.nextInt(9) - 4;
 
+            // 只碰已经加载的区块：否则 getHeightmapPos/getBlockState 会把远处区块顺手生成出来，
+            // 在服务器线程里连锁加载，表现出来就是“跑着跑着整局软卡死、存档卡住”。
+            if (level.getChunkSource().getChunkNow(x >> 4, z >> 4) == null) continue;
+
             BlockPos surfacePos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 new BlockPos(x, 0, z));
             if (surfacePos.getY() < 60 || surfacePos.getY() > 200) continue;

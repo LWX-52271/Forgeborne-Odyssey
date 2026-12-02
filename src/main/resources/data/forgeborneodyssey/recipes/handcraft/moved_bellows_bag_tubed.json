@@ -1,0 +1,23 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "binding",
+    "ingredients":  [
+                        {
+                            "item":  "forgeborneodyssey:bellows_bag",
+                            "count":  1
+                        },
+                        {
+                            "item":  "forgeborneodyssey:ceramic_blowpipe",
+                            "count":  1
+                        },
+                        {
+                            "item":  "forgeborneodyssey:fiber_rope",
+                            "count":  1
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:bellows_bag_tubed",
+                   "count":  1
+               },
+    "ticks":  60
+}

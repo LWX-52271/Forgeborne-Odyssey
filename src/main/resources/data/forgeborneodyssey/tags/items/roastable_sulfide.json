@@ -1,0 +1,53 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "forgeborneodyssey:raw_chalcopyrite"
+    },
+    {
+      "id": "forgeborneodyssey:chalcopyrite_grain"
+    },
+    {
+      "id": "forgeborneodyssey:raw_bornite"
+    },
+    {
+      "id": "forgeborneodyssey:bornite_grain"
+    },
+    {
+      "id": "forgeborneodyssey:raw_chalcocite"
+    },
+    {
+      "id": "forgeborneodyssey:chalcocite_grain"
+    },
+    {
+      "id": "forgeborneodyssey:raw_covellite"
+    },
+    {
+      "id": "forgeborneodyssey:covellite_grain"
+    },
+    {
+      "id": "forgeborneodyssey:raw_cubanite"
+    },
+    {
+      "id": "forgeborneodyssey:cubanite_grain"
+    },
+    {
+      "id": "forgeborneodyssey:raw_tetrahedrite"
+    },
+    {
+      "id": "forgeborneodyssey:tetrahedrite_grain"
+    },
+    {
+      "id": "forgeborneodyssey:raw_tennantite"
+    },
+    {
+      "id": "forgeborneodyssey:tennantite_grain"
+    },
+    {
+      "id": "forgeborneodyssey:raw_galena"
+    },
+    {
+      "id": "forgeborneodyssey:galena_grain"
+    }
+  ]
+}

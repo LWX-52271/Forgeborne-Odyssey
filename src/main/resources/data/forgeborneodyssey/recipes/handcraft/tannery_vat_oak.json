@@ -1,0 +1,19 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:oak_planks",
+      "count": 4
+    },
+    {
+      "item": "forgeborneodyssey:surface_cobblestone_block",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:tannery_vat",
+    "count": 1
+  },
+  "ticks": 100
+}

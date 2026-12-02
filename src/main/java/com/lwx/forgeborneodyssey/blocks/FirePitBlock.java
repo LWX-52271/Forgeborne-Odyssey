@@ -1,5 +1,6 @@
 package com.lwx.forgeborneodyssey.blocks;
 
+import com.lwx.forgeborneodyssey.util.ActionBarGate;
 import com.lwx.forgeborneodyssey.util.FluidHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,6 +37,8 @@ import com.lwx.forgeborneodyssey.core.registration.ModItems;
 import net.minecraft.world.phys.BlockHitResult;
 import javax.annotation.Nullable;
 
+import java.util.List;
+
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -56,19 +59,26 @@ public class FirePitBlock extends Block implements EntityBlock {
             .strength(2.0f, 6.0f)
             .sound(SoundType.STONE)
             .lightLevel((state) -> state.getValue(LIT) ? 15 : 0)
-            .noOcclusion() // 禁止面剔除
-            .pushReaction(PushReaction.DESTROY)
-            .noCollission()); // 允许光线穿透
+            .noOcclusion() // 禁止面剔除（里面是空坑，要能透光）
+            .pushReaction(PushReaction.DESTROY));
+        // 不再 noCollission()：没有碰撞箱时玩家直接穿过坑体，踩不到坑沿、也挡不住东西。
+        // 碰撞箱就用 getShape 那 5.5/16 高的坑沿（Block#getCollisionShape 默认读 getShape）。
         this.registerDefaultState(this.stateDefinition.any()
             .setValue(LIT, Boolean.valueOf(false))
             .setValue(FACING, Direction.NORTH)
             .setValue(HAS_FUEL, Boolean.valueOf(false)));
     }
 
+    /**
+     * 站到坑上就烧：玩家的脚底（minY）落在火塘这一格里，`Entity#checkInsideBlocks` 就会调到这里，
+     * 所以站着不动也会持续烧——原版营火就是这么干活的。
+     * hurt 自带 10 tick 无敌帧，实际约每 0.5 秒 1 点伤害，不会一秒糊死一个人。
+     */
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (state.getValue(LIT) && entity instanceof LivingEntity) {
-            entity.hurt(level.damageSources().inFire(), 1.0F);
+        if (state.getValue(LIT) && entity instanceof LivingEntity living && !living.fireImmune()) {
+            living.hurt(level.damageSources().inFire(), 1.0F);
+            living.setSecondsOnFire(3);
         }
         super.entityInside(state, level, pos, entity);
     }
@@ -169,6 +179,12 @@ public class FirePitBlock extends Block implements EntityBlock {
         return RenderShape.MODEL;
     }
 
+    /** 手上这件东西是「潜行右键才生效」的火塘动作：浇水灭炭，或铁锹拍灭。 */
+    public static boolean caresAboutSneakUse(ItemStack stack) {
+        return FluidHelper.isWaterContainer(stack)
+                || stack.canPerformAction(net.minecraftforge.common.ToolActions.SHOVEL_FLATTEN);
+    }
+
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack heldItem = player.getItemInHand(hand);
@@ -182,9 +198,7 @@ public class FirePitBlock extends Block implements EntityBlock {
                     if (be instanceof FirePitBlockEntity firePitBE && firePitBE.hasFuel()) {
                         ItemStack fuelStack = firePitBE.getFuelItem();
                         if (!fuelStack.isEmpty()
-                                && fuelStack.getItem() != Items.COAL
-                                && fuelStack.getItem() != Items.CHARCOAL
-                                && fuelStack.getItem() != Items.BLAZE_ROD) {
+                                && FirePitBlockEntity.isCharcoalSource(fuelStack)) {
                             int fuelTime = firePitBE.getFuelTime();
                             int potential = fuelTime / 75;
                             int produced = 0;
@@ -197,10 +211,8 @@ public class FirePitBlock extends Block implements EntityBlock {
                                 Containers.dropItemStack(level,
                                         pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
                                         new ItemStack(ModItems.CHARCOAL_CLUMP.get(), produced));
-                                player.displayClientMessage(
-                                        Component.translatable(
-                                                "message.forgeborneodyssey.firepit.water_quench", produced),
-                                        true);
+                                ActionBarGate.notify(player, Component.translatable(
+                                        "message.forgeborneodyssey.firepit.water_quench", produced));
                             }
                         }
                         firePitBE.clearFuel();
@@ -239,6 +251,13 @@ public class FirePitBlock extends Block implements EntityBlock {
             // 检查是否为燃料物品
             int burnTime = FirePitBlockEntity.getBurnTime(heldItem);
             if (burnTime > 0 && !heldItem.isEmpty()) {
+                // 灶膛塞满就整份拒收：不扣物品、不放添柴音效，只报一句「还剩多少 / 上限多少」
+                if (!level.isClientSide && !firePitBE.canAddFuel(burnTime)) {
+                    ActionBarGate.notify(player, Component.translatable(
+                            "message.forgeborneodyssey.firepit.fuel_full",
+                            firePitBE.getFuelTime() / 20, FirePitBlockEntity.MAX_FUEL_TIME / 20));
+                    return InteractionResult.FAIL;
+                }
                 if (!level.isClientSide) {
                     // 添加燃料到方块实体
                     firePitBE.addFuel(heldItem, burnTime);
@@ -259,10 +278,9 @@ public class FirePitBlock extends Block implements EntityBlock {
                     // 通知客户端同步更新
                     level.sendBlockUpdated(pos, state, newState, 3);
                     
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.add_fuel"),
-                            true
-                    );
+                    ActionBarGate.notify(player, Component.translatable(
+                            "message.forgeborneodyssey.firepit.add_fuel",
+                            firePitBE.getFuelTime() / 20, FirePitBlockEntity.MAX_FUEL_TIME / 20));
                 }
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
@@ -277,11 +295,24 @@ public class FirePitBlock extends Block implements EntityBlock {
             
             // 如果手中没有物品且火塘为空，尝试徒手放入（会被烫伤）
             if (heldItem.isEmpty() && firePitBE.getStoredItem().isEmpty()) {
+                // 蹲下空手：把塘里攒着的金银碎料倒出来
+                if (player.isShiftKeyDown()
+                        && (firePitBE.goldGramG() > 0 || firePitBE.silverGramG() > 0)) {
+                    List<ItemStack> dregs = firePitBE.takePreciousStacks();
+                    for (ItemStack dreg : dregs) {
+                        if (!player.getInventory().add(dreg)) {
+                            player.drop(dreg, false);
+                        }
+                    }
+                    level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4f, 1.2f);
+                    level.sendBlockUpdated(pos, state, state, 3);
+                    ActionBarGate.notify(player,
+                            Component.translatable("message.forgeborneodyssey.firepit.precious_taken", dregs.size()));
+                    return InteractionResult.CONSUME;
+                }
                 if (!hasFuel) {
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.no_fuel_cannot_place"),
-                            true
-                    );
+                    ActionBarGate.notify(player,
+                            Component.translatable("message.forgeborneodyssey.firepit.no_fuel_cannot_place"));
                     return InteractionResult.FAIL;
                 }
                 
@@ -290,15 +321,11 @@ public class FirePitBlock extends Block implements EntityBlock {
                 if (isLit) {
                     player.hurt(level.damageSources().inFire(), 1.0F);
                     player.setSecondsOnFire(3);
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.place_item_hot"),
-                            true
-                    );
+                    ActionBarGate.notify(player,
+                            Component.translatable("message.forgeborneodyssey.firepit.place_item_hot"));
                 } else {
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.cannot_place_by_hand"),
-                            true
-                    );
+                    ActionBarGate.notify(player,
+                            Component.translatable("message.forgeborneodyssey.firepit.cannot_place_by_hand"));
                 }
                 return InteractionResult.FAIL;
             }
@@ -306,15 +333,13 @@ public class FirePitBlock extends Block implements EntityBlock {
             else if (!heldItem.isEmpty() && firePitBE.getStoredItem().isEmpty()) {
                 // 空状态不能放置物品，只能填充燃料
                 if (!hasFuel) {
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.no_fuel_cannot_place"),
-                            true
-                    );
+                    ActionBarGate.notify(player,
+                            Component.translatable("message.forgeborneodyssey.firepit.no_fuel_cannot_place"));
                     return InteractionResult.FAIL;
                 }
                 
                 // 木钳不能用于放置物品到火塘
-                if (heldItem.getItem() == com.lwx.forgeborneodyssey.core.registration.ModItems.WOODEN_CLAMP.get()) {
+                if (com.lwx.forgeborneodyssey.items.tools.WoodenTongsItem.isTongs(heldItem)) {
                     return InteractionResult.PASS;
                 }
                 
@@ -322,12 +347,36 @@ public class FirePitBlock extends Block implements EntityBlock {
                 if (heldItem.getItem() == com.lwx.forgeborneodyssey.core.registration.ModItems.FIRE_DRILL.get()) {
                     return InteractionResult.PASS;
                 }
+
+                // 金银碎片：不进熔炼炉，丢进塘里按克攒着，攒够一块坯料就化。
+                // 碎渣太小，不占塘里那个位置、不磨钳子，也不用探手进去——所以放在烫伤判定之前。
+                if (FirePitBlockEntity.isPreciousFragment(heldItem)) {
+                    boolean isGold = heldItem.is(ModItems.GOLD_FRAGMENT.get());
+                    if (!firePitBE.addPreciousFragment(heldItem)) {
+                        ActionBarGate.notify(player,
+                                Component.translatable("message.forgeborneodyssey.firepit.precious_full"));
+                        return InteractionResult.FAIL;
+                    }
+                    level.playSound(null, pos, net.minecraft.sounds.SoundEvents.SAND_PLACE,
+                            SoundSource.BLOCKS, 0.4f, 1.5f);
+                    if (!player.isCreative()) {
+                        heldItem.shrink(1);
+                    }
+                    int grams = isGold ? firePitBE.goldGramG() : firePitBE.silverGramG();
+                    ActionBarGate.notify(player, Component.translatable(
+                            isGold ? "message.forgeborneodyssey.firepit.precious_gold"
+                                   : "message.forgeborneodyssey.firepit.precious_silver",
+                            grams, FirePitBlockEntity.PRECIOUS_BILLET_G));
+                    level.sendBlockUpdated(pos, state, state, 3);
+                    level.blockEntityChanged(pos);
+                    return InteractionResult.CONSUME;
+                }
                 
                 // 检查玩家是否持有木钳（主手或副手）- 用于消耗耐久
                 ItemStack mainHandItem = player.getMainHandItem();
                 ItemStack offHandItem = player.getOffhandItem();
-                boolean hasTongsInMainHand = mainHandItem.getItem() == com.lwx.forgeborneodyssey.core.registration.ModItems.WOODEN_CLAMP.get();
-                boolean hasTongsInOffHand = offHandItem.getItem() == com.lwx.forgeborneodyssey.core.registration.ModItems.WOODEN_CLAMP.get();
+                boolean hasTongsInMainHand = com.lwx.forgeborneodyssey.items.tools.WoodenTongsItem.isTongs(mainHandItem);
+                boolean hasTongsInOffHand = com.lwx.forgeborneodyssey.items.tools.WoodenTongsItem.isTongs(offHandItem);
                 boolean hasTongs = hasTongsInMainHand || hasTongsInOffHand;
                 
                 // 检查火塘是否正在燃烧
@@ -337,10 +386,8 @@ public class FirePitBlock extends Block implements EntityBlock {
                 if (isLit && !hasTongs) {
                     player.hurt(level.damageSources().inFire(), 1.0F);
                     player.setSecondsOnFire(3);
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.place_item_hot"),
-                            true
-                    );
+                    ActionBarGate.notify(player,
+                            Component.translatable("message.forgeborneodyssey.firepit.place_item_hot"));
                 }
                 
                 if (firePitBE.canPlaceItem(heldItem)) {
@@ -351,7 +398,6 @@ public class FirePitBlock extends Block implements EntityBlock {
                     // 播放放置物品的音效 - 使用物品放置声音
                     level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_FRAME_ADD_ITEM, 
                         SoundSource.BLOCKS, 0.6f, 1.0f);
-
                     if (!player.isCreative()) {
                         heldItem.shrink(1);
                     }
@@ -373,17 +419,17 @@ public class FirePitBlock extends Block implements EntityBlock {
                     level.sendBlockUpdated(pos, state, state, 3);
                     level.blockEntityChanged(pos);
 
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.place_item"),
-                            true
-                    );
+                    // 空手被烫时上面已经报了「太烫」，这里不再补一句「已放好」——
+                    // 同一条 actionbar 一秒内收两条，玩家只会看见后一条，等于把警告吃掉。
+                    if (!isLit || hasTongs) {
+                        ActionBarGate.notify(player,
+                                Component.translatable("message.forgeborneodyssey.firepit.place_item"));
+                    }
                     return InteractionResult.CONSUME;
                 } else {
                     // 物品不符合放置条件
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.invalid_item"),
-                            true
-                    );
+                    ActionBarGate.notify(player,
+                            Component.translatable("message.forgeborneodyssey.firepit.invalid_item"));
                     return InteractionResult.FAIL;
                 }
             }
@@ -395,8 +441,8 @@ public class FirePitBlock extends Block implements EntityBlock {
                 // 检查玩家是否持有木钳（主手或副手）
                 ItemStack mainHandItem = player.getMainHandItem();
                 ItemStack offHandItem = player.getOffhandItem();
-                boolean hasTongsInMainHand = mainHandItem.getItem() == com.lwx.forgeborneodyssey.core.registration.ModItems.WOODEN_CLAMP.get();
-                boolean hasTongsInOffHand = offHandItem.getItem() == com.lwx.forgeborneodyssey.core.registration.ModItems.WOODEN_CLAMP.get();
+                boolean hasTongsInMainHand = com.lwx.forgeborneodyssey.items.tools.WoodenTongsItem.isTongs(mainHandItem);
+                boolean hasTongsInOffHand = com.lwx.forgeborneodyssey.items.tools.WoodenTongsItem.isTongs(offHandItem);
                 boolean hasTongs = hasTongsInMainHand || hasTongsInOffHand;
                 
                 // 检查是否是软化铜
@@ -430,10 +476,8 @@ public class FirePitBlock extends Block implements EntityBlock {
                     level.sendBlockUpdated(pos, state, state, 3);
                     level.blockEntityChanged(pos);
                     
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.take_item"),
-                            true
-                    );
+                    ActionBarGate.notify(player,
+                            Component.translatable("message.forgeborneodyssey.firepit.take_item"));
                     return InteractionResult.CONSUME;
                 }
                 
@@ -443,10 +487,8 @@ public class FirePitBlock extends Block implements EntityBlock {
                     player.hurt(level.damageSources().inFire(), 2.0F);
                     player.setSecondsOnFire(5);
                     // 显示提示消息
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.take_item_hot"),
-                            true
-                    );
+                    ActionBarGate.notify(player,
+                            Component.translatable("message.forgeborneodyssey.firepit.take_item_hot"));
                 }
                 
                 ItemStack itemToGive = firePitBE.getStoredItem().copy();
@@ -462,10 +504,8 @@ public class FirePitBlock extends Block implements EntityBlock {
                 level.blockEntityChanged(pos);
 
                 if (!isLit) {
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.take_item"),
-                            true
-                    );
+                    ActionBarGate.notify(player,
+                            Component.translatable("message.forgeborneodyssey.firepit.take_item"));
                 }
                 return InteractionResult.CONSUME;
             }
@@ -473,10 +513,8 @@ public class FirePitBlock extends Block implements EntityBlock {
             else if (!heldItem.isEmpty() && !firePitBE.getStoredItem().isEmpty()) {
                 // 空状态不能交换物品
                 if (!hasFuel) {
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.no_fuel_cannot_place"),
-                            true
-                    );
+                    ActionBarGate.notify(player,
+                            Component.translatable("message.forgeborneodyssey.firepit.no_fuel_cannot_place"));
                     return InteractionResult.FAIL;
                 }
                 
@@ -488,12 +526,12 @@ public class FirePitBlock extends Block implements EntityBlock {
                 // 检查玩家是否持有木钳（主手或副手）- 用于消耗耐久
                 ItemStack mainHandItem = player.getMainHandItem();
                 ItemStack offHandItem = player.getOffhandItem();
-                boolean hasTongsInMainHand = mainHandItem.getItem() == com.lwx.forgeborneodyssey.core.registration.ModItems.WOODEN_CLAMP.get();
-                boolean hasTongsInOffHand = offHandItem.getItem() == com.lwx.forgeborneodyssey.core.registration.ModItems.WOODEN_CLAMP.get();
+                boolean hasTongsInMainHand = com.lwx.forgeborneodyssey.items.tools.WoodenTongsItem.isTongs(mainHandItem);
+                boolean hasTongsInOffHand = com.lwx.forgeborneodyssey.items.tools.WoodenTongsItem.isTongs(offHandItem);
                 boolean hasTongs = hasTongsInMainHand || hasTongsInOffHand;
 
                 // 如果主手持有木钳，执行取出物品逻辑（与空手+木钳相同）
-                if (heldItem.getItem() == com.lwx.forgeborneodyssey.core.registration.ModItems.WOODEN_CLAMP.get()) {
+                if (com.lwx.forgeborneodyssey.items.tools.WoodenTongsItem.isTongs(heldItem)) {
                     ItemStack itemToGive = firePitBE.getStoredItem().copy();
                     player.getInventory().placeItemBackInInventory(itemToGive);
                     firePitBE.setStoredItem(ItemStack.EMPTY);
@@ -512,10 +550,8 @@ public class FirePitBlock extends Block implements EntityBlock {
                     level.sendBlockUpdated(pos, state, state, 3);
                     level.blockEntityChanged(pos);
 
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.take_item"),
-                            true
-                    );
+                    ActionBarGate.notify(player,
+                            Component.translatable("message.forgeborneodyssey.firepit.take_item"));
                     return InteractionResult.CONSUME;
                 }
 
@@ -526,10 +562,8 @@ public class FirePitBlock extends Block implements EntityBlock {
                 if (isLit && !hasTongs) {
                     player.hurt(level.damageSources().inFire(), 1.0F);
                     player.setSecondsOnFire(3);
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.place_item_hot"),
-                            true
-                    );
+                    ActionBarGate.notify(player,
+                            Component.translatable("message.forgeborneodyssey.firepit.place_item_hot"));
                 }
                 
                 if (firePitBE.canPlaceItem(heldItem)) {
@@ -568,10 +602,11 @@ public class FirePitBlock extends Block implements EntityBlock {
                     level.sendBlockUpdated(pos, state, state, 3);
                     level.blockEntityChanged(pos);
 
-                    player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.firepit.swap_item"),
-                            true
-                    );
+                    // 同上：空手换物已经报了烫伤警告，就别再盖一句「已交换」。
+                    if (!isLit || hasTongs) {
+                        ActionBarGate.notify(player,
+                                Component.translatable("message.forgeborneodyssey.firepit.swap_item"));
+                    }
                     return InteractionResult.CONSUME;
                 }
             }
@@ -588,6 +623,10 @@ public class FirePitBlock extends Block implements EntityBlock {
                 // 掉落存储的物品
                 if (!firePitBE.getStoredItem().isEmpty()) {
                     net.minecraft.world.Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), firePitBE.getStoredItem());
+                }
+                // 塘里攒着的金银碎料也得倒出来
+                for (ItemStack dreg : firePitBE.takePreciousStacks()) {
+                    net.minecraft.world.Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), dreg);
                 }
             }
             super.onRemove(state, level, pos, newState, isMoving);

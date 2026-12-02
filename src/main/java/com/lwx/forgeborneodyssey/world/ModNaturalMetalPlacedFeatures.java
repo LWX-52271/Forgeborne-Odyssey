@@ -42,7 +42,7 @@ public class ModNaturalMetalPlacedFeatures {
         
         context.register(NATURAL_COPPER_PLACED, new PlacedFeature(
             configuredFeatures.getOrThrow(ModNaturalMetalConfiguredFeatures.NATURAL_COPPER),
-            surfacePlacement(5)));
+            surfacePlacement(8))); // 铜：约每 8 区块 1 次，前期走几分钟能捡到
 
         context.register(NATURAL_SILVER_PLACED, new PlacedFeature(
             configuredFeatures.getOrThrow(ModNaturalMetalConfiguredFeatures.NATURAL_SILVER),

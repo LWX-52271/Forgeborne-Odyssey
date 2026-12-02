@@ -1,0 +1,11 @@
+{
+    "type": "forgeborneodyssey:handcraft",
+    "category": "binding",
+    "ingredients": [
+        { "item": "forgeborneodyssey:animal_fat", "count": 1 },
+        { "item": "minecraft:stick", "count": 1 },
+        { "item": "forgeborneodyssey:fiber_rope", "count": 1 }
+    ],
+    "result": { "item": "forgeborneodyssey:grease_torch", "count": 2 },
+    "ticks": 40
+}

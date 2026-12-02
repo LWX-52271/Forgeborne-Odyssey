@@ -1,6 +1,6 @@
 {
-  "name": "基础入门",
-  "description": "生存基础、石器工具与模组概述",
+  "name": "入门",
+  "description": "从捡石头到第一把工具。",
   "icon": "forgeborneodyssey:tutorial_guide_book",
   "sortnum": 0
 }

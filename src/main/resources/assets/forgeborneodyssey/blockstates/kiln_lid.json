@@ -1,13 +1,94 @@
 {
   "variants": {
-    "smoke_hole=0": {
-      "model": "forgeborneodyssey:block/kiln_lid_open"
+    "facing=north,brick=0,smoke_hole=0": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_out_open"
     },
-    "smoke_hole=1": {
-      "model": "forgeborneodyssey:block/kiln_lid_half"
+    "facing=north,brick=1,smoke_hole=0": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_in_open"
     },
-    "smoke_hole=2": {
-      "model": "forgeborneodyssey:block/kiln_lid_closed"
+    "facing=north,brick=0,smoke_hole=1": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_out_half"
+    },
+    "facing=north,brick=1,smoke_hole=1": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_in_half"
+    },
+    "facing=north,brick=0,smoke_hole=2": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_out_closed"
+    },
+    "facing=north,brick=1,smoke_hole=2": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_in_closed"
+    },
+    "facing=east,brick=0,smoke_hole=0": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_out_open",
+      "y": 90
+    },
+    "facing=east,brick=1,smoke_hole=0": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_in_open",
+      "y": 90
+    },
+    "facing=east,brick=0,smoke_hole=1": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_out_half",
+      "y": 90
+    },
+    "facing=east,brick=1,smoke_hole=1": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_in_half",
+      "y": 90
+    },
+    "facing=east,brick=0,smoke_hole=2": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_out_closed",
+      "y": 90
+    },
+    "facing=east,brick=1,smoke_hole=2": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_in_closed",
+      "y": 90
+    },
+    "facing=south,brick=0,smoke_hole=0": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_out_open",
+      "y": 180
+    },
+    "facing=south,brick=1,smoke_hole=0": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_in_open",
+      "y": 180
+    },
+    "facing=south,brick=0,smoke_hole=1": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_out_half",
+      "y": 180
+    },
+    "facing=south,brick=1,smoke_hole=1": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_in_half",
+      "y": 180
+    },
+    "facing=south,brick=0,smoke_hole=2": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_out_closed",
+      "y": 180
+    },
+    "facing=south,brick=1,smoke_hole=2": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_in_closed",
+      "y": 180
+    },
+    "facing=west,brick=0,smoke_hole=0": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_out_open",
+      "y": 270
+    },
+    "facing=west,brick=1,smoke_hole=0": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_in_open",
+      "y": 270
+    },
+    "facing=west,brick=0,smoke_hole=1": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_out_half",
+      "y": 270
+    },
+    "facing=west,brick=1,smoke_hole=1": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_in_half",
+      "y": 270
+    },
+    "facing=west,brick=0,smoke_hole=2": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_out_closed",
+      "y": 270
+    },
+    "facing=west,brick=1,smoke_hole=2": {
+      "model": "forgeborneodyssey:block/kiln_lid_brick_in_closed",
+      "y": 270
     }
   }
 }

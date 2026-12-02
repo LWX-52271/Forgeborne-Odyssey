@@ -6,53 +6,63 @@
     {
       "type": "patchouli:text",
       "title": "Pit Kiln",
-      "text": "§3Pit Kiln§r is the core facility for ancient pottery firing. It uses a dirt-walled pit structure, burning fuel through the fire mouth to produce high temperatures, combined with vents to control the kiln atmosphere, transforming greenware into different ceramic products.$(br2)This guide will walk you step by step through the construction and firing process of the pit kiln."
+      "text": "There is one kiln for pottery. Load shaped greenware, cover it with a lid, burn fuel in the fire mouth, and let the vents set how much air and oxygen get in - that is what turns soft clay into pottery.$(br2)It is not a dug pit but a §5single crafted kiln block§r made from mold loam: place it and it works."
     },
     {
       "type": "patchouli:text",
       "title": "Firing Process",
-      "text": "The pit kiln operates in five stages:$(br)$(li)§5Build the Kiln§r — Place pit kiln block, surround with dirt in a U-shape$(br)$(li)§5Install Grate & Load§r — Install grate, place greenware inside$(br)$(li)§5Seal & Heat§r — Add fuel, seal with kiln lid, ignite$(br)$(li)§5High-Temp Firing§r — Temperature exceeds 100℃, formal firing begins$(br)$(li)§5Cooling & Collect§r — Fuel depletes, temperature drops, products auto-drop on completion"
+      "text": "Five steps in total:$(br2)$(li)§5Place the kiln§r — its front faces you$(br)$(li)§5Install grate, load greenware§r — grate on top, four slots for four items$(br)$(li)§5Cover with kiln lid§r — heating begins once covered$(br)$(li)§5Fuel the fire mouth, ignite with fire drill§r — the door must be open to add fuel$(br)$(li)§5Cool and collect§r — when fuel burns out and cooling finishes, take the products by hand"
     },
     {
       "type": "patchouli:text",
       "title": "Key Concepts",
-      "text": "$(li)§3Temperature§r: Determined by fuel, grate efficiency, and insulation grade, max 900℃ (1200℃ with blowpipe)$(br)$(li)§3Oxygen Content§r: Controlled by fire mouth and vent states$(br)$(li)§3Oxidizing Atmosphere§r: High oxygen, suitable for §4redware$(br)$(li)§3Reducing Atmosphere§r: Low oxygen, suitable for §3gray ware§0 and §8black ware$(br)$(li)§3Insulation Grade§r: Determined by surrounding dirt blocks (0-4 sides)"
+      "text": "$(li)§3Temperature§r: set by fuel, grate efficiency and insulation, up to 900℃ (1200℃ for blowpipe products)$(br)$(li)§3Oxygen§r: set by the fire mouth door and vent states$(br)$(li)§2§lOxidizing atmosphere§r: high oxygen, for §4redware§r (mold, brick)$(br)$(li)§c§lReducing atmosphere§r: low oxygen, for §3gray ware and blowpipe$(br)$(li)§3Insulation§r: number of earth blocks around the kiln (0-4 sides, more = faster heat-up)$(br)$(li)§3Four slots§r: up to four pieces per firing; click different spots on the top face to target different slots"
     },
     {
       "type": "patchouli:text",
       "title": "Step 1: Gather Raw Materials",
-      "text": "$(li)Use §4Flint Shovel§r on sand/gravel to get §4Raw Clay§r$(br)$(li)Use §4Flint Knife§r on grass to get §4Grass Fiber§r$(br)$(li)Harvest wheat for §4Rice Husk§r (30% chance)$(br2)These are the basic materials for pottery."
+      "text": "$(li)Use a §4Flint Shovel§r (or crude flint shovel) on clay, mud, claystone or mudstone for §4Raw Clay§r ×1-2$(br)$(li)Sneak + use a §4Flint Knife§r on grass for §4Grass Fiber§r (a stone sickle harvests a 3×3 area)$(br)$(li)Use a §4knife§r on a mature crop for §4Rice Husk§r (30% chance)$(br)$(li)§4Temper§r: grog, sand, or red sand$(br2)Raw Clay + Fine Sand + Plant Ash = §4Mold Loam§r, and everything you knead starts here."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "forgeborneodyssey:mixed_clay_crafting",
-      "text": "§3Mixed Clay Recipe§r$(br2)Craft: §4Raw Clay + Any Temper (Grog/Sand/Red Sand) + Grass Fiber§r$(br2)Mixed clay is the foundation for all pottery greenware items."
+      "type": "patchouli:text",
+      "title": "Mixing Mold Loam",
+      "text": "§3Mold Loam§r$(br2)Raw Clay + Fine Sand + Plant Ash. Sand holds it against the fire, ash lets the gas out.$(br2)$(li)Press §4V§r for the §4Handwork§r panel, open the §4Molding§r tab and pick Mold Loam; yields 2"
     },
     {
       "type": "patchouli:text",
       "title": "Step 2: Make Greenware",
-      "text": "Shape mixed clay into greenware:$(br2)$(li)§4Crucible§r — for melting metals$(br)$(li)§4Mold§r — for casting shapes$(br)$(li)§4Brick§r — for construction$(br)$(li)§4Blowpipe§r — for metalworking$(br2)§4Tip:§r The temper material in the mixed clay recipe can be substituted with §3Sand§r or §3Red Sand§r — no need for specialized temper grog. Greenware must be fired in a kiln to become usable."
+      "text": "Mold loam kneads into eight kinds of greenware: hold the loam in your main hand with the off hand empty, right-click, and pick one from the right-hand column. Spend scales with size (sling bullets 1, whorl 2, brick 2, pot 4, water jug 4, ladle 4, crucible 5, blowpipe 6):$(br2)$(li)§4Crucible Greenware§r - fires into a gray crucible, needs reducing, 900 C$(br)$(li)§4Brick Greenware§r - two fired bricks, needs 1000 C and time$(br)$(li)§4Blowpipe Greenware§r - fires into a ceramic blowpipe, needs strong reducing, 950 C$(br)$(li)§4Pot Greenware§r - a 9-slot pot$(br)$(li)§4Water Jug Greenware§r - a jug you can carry$(br)$(li)§4Spinning Whorl Greenware§r - a whorl for twisting cordage$(br)$(li)§4Sling Bullet Greenware§r - eight per knead, ammunition for a sling$(br)$(li)§4Ladle Greenware§r - fires into a ceramic ladle for scooping molten bronze$(br2)The last five fire at just 600 C.$(br2)§8A master mold never goes in the kiln: kneading it out of loam already fires it.$(br)$(li)§4Mold blanks§r: pulled off a model, cut in two, seams fitted, dried, then fired into §6fired molds§r."
     },
     {
       "type": "patchouli:text",
-      "title": "Step 3: Build and Fire Kiln",
-      "text": "Building a complete pit kiln requires:$(br2)$(li)Pit kiln block ×1$(br)$(li)Dirt blocks ×8 (for kiln body)$(br)$(li)Fire mouth block ×1$(br)$(li)Grate block ×1$(br)$(li)Kiln lid ×1$(br)$(li)Fire drill ×1 (ignition tool)$(br)$(li)Fuel (firewood, straw, rice husk char, etc.)$(br)$(li)Greenware items$(br2)Procedure: Use §4Flint Shovel§r on dirt to dig kiln pit → load greenware → add fuel through fire mouth → seal with kiln lid & ignite → control temp and atmosphere → wait for firing to complete."
+      "title": "Step 3: Prepare the Kiln Parts",
+      "text": "A full kiln needs:$(br2)$(li)§5Kiln body§r ×1 — mold loam ×7 + grog$(br)$(li)§5Grate§r ×1 — raw clay ×3 + grog, installs on top$(br)$(li)§5Kiln lid§r ×1 — mold loam ×6 + temper$(br)$(li)§5Fire mouth§r ×1 — mold loam ×3 + temper, installs on the front$(br)$(li)§5Fire drill§r ×1 — for ignition$(br)$(li)§5Fuel§r — firewood, charcoal, charcoal ring, etc.$(br2)A full set costs roughly thirty mold loam, so batch-craft them."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "forgeborneodyssey:pit_kiln",
+      "text": "§6§lKiln Body§r$(br2)Place it directly; the front (fire mouth side) faces away from you.$(br2)The grate goes on the top face; contents drop out when you break the kiln, while the fire mouth is destroyed with it."
     },
     {
       "type": "patchouli:text",
-      "title": "Firing Conditions",
-      "text": "Different products need different firing conditions:$(br2)$(li)§4Redware§r (oxidizing atmosphere): Red Mold, Red Brick$(br)$(li)§3Gray Ware§r (reducing atmosphere): Gray Crucible$(br)$(li)§8Black Ware§r (strong reducing atmosphere): Advanced ceramics$(br2)§4Tip:§r Vents control oxygen levels inside the kiln. Close the fire mouth tightly to create a reducing atmosphere."
+      "title": "Step 4: Load and Ignite",
+      "text": "$(li)§51§r Place the kiln, attach a §5fire mouth§r to its front$(br)$(li)§52§r Right-click the top face with a §5grate§r (stage 0 only accepts the grate)$(br)$(li)§53§r Right-click with greenware to fill the four slots; empty-hand click takes it back$(br)$(li)§54§r Right-click with the §5kiln lid§r to cover and start heating$(br)$(li)§55§r Open the fire mouth and right-click with fuel (repeatable, up to a cap)$(br)$(li)§56§r Ignite with a §5fire drill§r$(br)$(li)§57§r Once burning, empty-hand right-click the kiln to cycle the §5vent§r: open / half / closed (the lid's smoke hole follows)$(br2)Shift + empty-hand right-click shows stage, temperature, fuel, oxygen and insulation."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Step 5: Firing and Collecting",
+      "text": "After the fuel burns out the kiln cools down. When it reaches room temperature, empty-hand right-click to collect.$(br2)$(li)§5Speeding up cooling§r: right-click with a water bucket or water jug to dump water in — the temperature drops at once and saves a lot of waiting$(br)$(li)§5Failures§r: greenware that was not dried has a 15% chance to become a §4kiln waste shard§r$(br)$(li)§5Atmosphere§r: shut the fire mouth and vent for reducing; keep the vent fully open for oxidizing$(br2)Items cannot be taken out mid-firing — water is the only shortcut."
     },
     {
       "type": "patchouli:spotlight",
       "item": "forgeborneodyssey:gray_crucible",
-      "text": "§3Gray Crucible§r is one of the key successful products. Fired in a reducing atmosphere, it has high temperature resistance and is the basic tool for metal smelting."
+      "text": "§3§lGray Crucible§r$(br2)Fired above 900℃ in a reducing atmosphere.$(br2)It is the vessel the §4smelting furnace§r needs: load copper concentrate, charcoal and flux into it and the fire can pull the copper out of the ore."
     },
     {
       "type": "patchouli:spotlight",
-      "item": "forgeborneodyssey:red_mold",
-      "text": "§4Red Mold§r is fired in an oxidizing atmosphere, used for casting metal ingots and tools."
+      "item": "forgeborneodyssey:mold_core",
+      "text": "§4§lClay Core§r$(br2)Fired above 850 C in an oxidizing atmosphere. It holds a socket open when you pour a socketed piece - an axe - so the bronze cannot fill it.$(br2)An uncut core, or one pressed from another pattern, will not seat in the mold."
     }
   ],
-  "sortnum": 4
+  "sortnum": 6
 }

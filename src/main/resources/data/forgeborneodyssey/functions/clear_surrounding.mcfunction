@@ -10,6 +10,6 @@ fill ~-15 ~-16 ~-15 ~15 ~16 ~15 air replace gravel
 fill ~-15 ~-16 ~-15 ~15 ~16 ~15 air replace water
 fill ~-15 ~-16 ~-15 ~15 ~16 ~15 air replace lava
 fill ~-15 ~-16 ~-15 ~15 ~16 ~15 air replace calcite
-fill ~-15 ~-16 ~-15 ~15 ~16 ~15 air replace forgeborneodyssey:limestone_block
-fill ~-15 ~-16 ~-15 ~15 ~16 ~15 air replace forgeborneodyssey:marble_block
-fill ~-15 ~-16 ~-15 ~15 ~16 ~15 air replace forgeborneodyssey:gabbro_block
+fill ~-15 ~-16 ~-15 ~15 ~16 ~15 air replace forgeborneodyssey:geo_limestone
+fill ~-15 ~-16 ~-15 ~15 ~16 ~15 air replace forgeborneodyssey:geo_marble
+fill ~-15 ~-16 ~-15 ~15 ~16 ~15 air replace forgeborneodyssey:geo_gabbro

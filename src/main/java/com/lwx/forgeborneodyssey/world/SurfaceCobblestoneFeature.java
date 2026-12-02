@@ -2,11 +2,15 @@ package com.lwx.forgeborneodyssey.world;
 
 import com.lwx.forgeborneodyssey.geology.WorldFeatureProfiler;
 
+import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
+import com.lwx.forgeborneodyssey.blocks.SurfaceCobblestoneBlock;
 import com.lwx.forgeborneodyssey.geology.GeoStrataReplacer;
 import com.lwx.forgeborneodyssey.geology.ModGeoBlocks;
 import com.lwx.forgeborneodyssey.geology.RockClass;
+import com.lwx.forgeborneodyssey.geology.WeatheringProfile;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
@@ -63,19 +67,28 @@ public class SurfaceCobblestoneFeature extends Feature<NoneFeatureConfiguration>
             return false;
         }
 
+        // 野外散石：草坡、山坡上随手可捡的小石块（玩家石器链的起点）。
+        // 露头只在风化薄处出现，光靠露头边缘那几块，平原/厚风化区要走很久才有石头。
+        boolean scattered = scatterLooseStones(level, origin, random);
+
         int surfaceY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, origin.getX(), origin.getZ());
         if (surfaceY < MIN_Y || surfaceY > MAX_Y) {
-            return false;
+            return scattered;
         }
 
         // Phase 5（P5-3）：只有风化剖面薄的地方才露出基岩；风化厚的地方由土壤覆盖。
-        if (GeoStrataReplacer.weatheringAt(level, origin.getX(), origin.getZ()).totalDepth() > 4) {
-            return false;
+        // 温带放宽到 7 格：原先 >4 几乎只在陡坡/干旱/极地露头，平原玩家见不到圆石。
+        var climateSettings = level.getBiome(origin).value().getModifiedClimateSettings();
+        WeatheringProfile.Climate climate = WeatheringProfile.climate(
+            climateSettings.temperature(), climateSettings.downfall());
+        int maxWeatheringDepth = climate == WeatheringProfile.Climate.TROPICAL ? 4 : 7;
+        if (GeoStrataReplacer.weatheringAt(level, origin.getX(), origin.getZ()).totalDepth() > maxWeatheringDepth) {
+            return scattered;
         }
 
         // 降低出现频率：约四分之一的放置尝试会真正生成
         if (random.nextFloat() > 0.25f) {
-            return false;
+            return scattered;
         }
 
         long worldSeed = ((ServerLevel) level.getLevel()).getSeed();
@@ -134,7 +147,63 @@ public class SurfaceCobblestoneFeature extends Feature<NoneFeatureConfiguration>
             }
         }
 
-        return placed;
+        if (!placed) {
+            return scattered;
+        }
+
+        // 风化崩落：露头边缘散落 1-3 块地表圆石。玩家可右键捡起，
+        // 用于打制石锤/石凿、点火塘——这是新档石器链的起点。
+        int scatter = 1 + random.nextInt(3);
+        for (int i = 0; i < scatter; i++) {
+            double angle = random.nextDouble() * Math.PI * 2;
+            double dist = radius * (0.6 + random.nextDouble() * 0.5);
+            int x = origin.getX() + (int)Math.round(Math.cos(angle) * dist);
+            int z = origin.getZ() + (int)Math.round(Math.sin(angle) * dist);
+            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            if (y < MIN_Y || y > MAX_Y) continue;
+
+            BlockPos cobblePos = new BlockPos(x, y, z);
+            BlockState current = level.getBlockState(cobblePos);
+            if (!current.isAir() && !current.canBeReplaced()) continue;
+            if (level.getFluidState(cobblePos).is(Fluids.WATER)) continue;
+            if (level.getBlockState(cobblePos.below()).isAir()) continue;
+
+            level.setBlock(cobblePos, randomCobbleState(random), 2);
+        }
+
+        return true;
+    }
+
+    /**
+     * 在原点附近撒 1–3 块可右键捡起的小石块，风化厚、没露头的地方也有。
+     * <p>小石块是石器链的第一步（石锤/石凿/火塘），不能只靠稀少的露头边缘掉落。
+     */
+    private boolean scatterLooseStones(WorldGenLevel level, BlockPos origin, RandomSource random) {
+        int count = 1 + random.nextInt(3);
+        int placed = 0;
+        for (int i = 0; i < count; i++) {
+            int x = origin.getX() + random.nextInt(7) - 3;
+            int z = origin.getZ() + random.nextInt(7) - 3;
+            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            if (y < MIN_Y || y > MAX_Y) continue;
+
+            BlockPos pos = new BlockPos(x, y, z);
+            BlockState current = level.getBlockState(pos);
+            if (!current.isAir() && !current.canBeReplaced()) continue;
+            if (level.getFluidState(pos).is(Fluids.WATER)) continue;
+            if (!isNaturalGround(level.getBlockState(pos.below()))) continue;
+
+            level.setBlock(pos, randomCobbleState(random), 2);
+            placed++;
+        }
+        return placed > 0;
+    }
+
+    /** 随机形状 + 随机朝向的地表圆石块，避免满地图同一堆石头。 */
+    private BlockState randomCobbleState(RandomSource random) {
+        return ModBlocks.SURFACE_COBBLESTONE_BLOCK.get().defaultBlockState()
+            .setValue(SurfaceCobblestoneBlock.VARIANT, random.nextInt(4))
+            .setValue(SurfaceCobblestoneBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(random));
     }
 
     private BlockState rockStateAt(int x, int z, int floorY, long seed) {
@@ -148,6 +217,8 @@ public class SurfaceCobblestoneFeature extends Feature<NoneFeatureConfiguration>
             || state.is(BlockTags.BASE_STONE_OVERWORLD)
             || state.is(Blocks.GRAVEL)
             || state.is(Blocks.CLAY)
-            || state.is(Blocks.MOSS_BLOCK);
+            || state.is(Blocks.MOSS_BLOCK)
+            // 地层铺完后地表常是本模组岩石（裸岩区），裸岩上也会落碎石。
+            || state.getBlock() instanceof com.lwx.forgeborneodyssey.blocks.geology.GeoRockBlock;
     }
 }

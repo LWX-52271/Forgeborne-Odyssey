@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "forgeborneodyssey:mesa_top_clean_placed",
+  "step": "top_layer_modification"
+}

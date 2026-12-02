@@ -84,7 +84,7 @@ public class FirePitSmeltingRecipeCategory implements IRecipeCategory<FirePitSme
                 net.minecraft.client.Minecraft.getInstance().font,
                 Component.translatable("jei.forgeborneodyssey.fire_pit_smelting.requires_fuel").getString(),
                 5, 2,
-                0xFFFFAA00,
+                JeiDrawHelper.TEXT_ACCENT,
                 false
         );
     }

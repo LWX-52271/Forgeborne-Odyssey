@@ -1,0 +1,23 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "binding",
+    "ingredients":  [
+                        {
+                            "item":  "forgeborneodyssey:flint_arrowhead",
+                            "count":  1
+                        },
+                        {
+                            "item":  "forgeborneodyssey:fiber_rope",
+                            "count":  1
+                        },
+                        {
+                            "item":  "forgeborneodyssey:grass_fiber",
+                            "count":  1
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:stone_arrow",
+                   "count":  4
+               },
+    "ticks":  60
+}

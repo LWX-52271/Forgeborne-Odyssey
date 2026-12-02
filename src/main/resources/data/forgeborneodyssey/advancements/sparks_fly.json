@@ -1,8 +1,8 @@
 {
-  "parent": "forgeborneodyssey:light_fire",
+  "parent": "forgeborneodyssey:purification",
   "display": {
     "icon": {
-      "item": "forgeborneodyssey:fire_drill"
+      "item": "forgeborneodyssey:copper_sheet"
     },
     "title": {
       "translate": "advancement.forgeborneodyssey.sparks_fly.title"

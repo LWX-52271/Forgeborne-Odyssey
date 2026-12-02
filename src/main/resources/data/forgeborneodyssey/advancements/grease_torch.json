@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:fiber_rope",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:grease_torch"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.grease_torch.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.grease_torch.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_torch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:grease_torch"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_torch"
+    ]
+  ]
+}

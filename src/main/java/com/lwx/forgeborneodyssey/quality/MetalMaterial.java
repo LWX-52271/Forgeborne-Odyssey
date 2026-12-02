@@ -19,6 +19,7 @@ public enum MetalMaterial {
     TIN("tin", 7.31f),
     IRON("iron", 7.87f),
     LEAD("lead", 11.34f),
+    BRONZE("bronze", 8.80f),
     NETHERITE("netherite", 7.50f),
     DIAMOND("diamond", 3.51f),
     EMERALD("emerald", 2.76f),
@@ -34,6 +35,7 @@ public enum MetalMaterial {
     SAND("sand", 1.60f),
     LIMESTONE("limestone", 2.71f),
     DIRT("dirt", 1.20f),
+    LOESS("loess", 1.35f),
     GRAVEL("gravel", 1.80f),
 
     // ========== 粘土 / 陶 ==========
@@ -101,6 +103,8 @@ public enum MetalMaterial {
         String key = itemKey.toLowerCase();
 
         // —— 金属（含原版金属工具/锭/矿石/粗矿） ——
+        // 青铜必须先于 lead/copper 判定：铅青铜、脆青铜的名字里带着 lead/copper 词根
+        if (contains(key, "bronze")) return BRONZE;
         if (contains(key, "gold")) return GOLD;
         if (contains(key, "silver")) return SILVER;
         if (contains(key, "copper") || contains(key, "cuprite") || contains(key, "malachite")
@@ -128,9 +132,13 @@ public enum MetalMaterial {
         if (contains(key, "limestone") || contains(key, "marble")) return LIMESTONE;
         if (contains(key, "gravel") || contains(key, "debitage")) return GRAVEL;
         if (contains(key, "sand")) return SAND;
+        if (contains(key, "loess")) return LOESS;
+        // 高粉砂就是黄土淘出来的细粒，密度同黄土
+        if (contains(key, "silt")) return LOESS;
         if (contains(key, "dirt") || contains(key, "mud")) return DIRT;
         if (contains(key, "stone") || contains(key, "shale") || contains(key, "granite")
                 || contains(key, "gabbro") || contains(key, "cobblestone") || contains(key, "quartzite")
+                || contains(key, "basalt")
                 || contains(key, "boulder") || contains(key, "sericitized") || contains(key, "chlorite")
                 || contains(key, "quartz") || contains(key, "brick")) return STONE;
 
@@ -138,7 +146,8 @@ public enum MetalMaterial {
         if (contains(key, "clay") || contains(key, "greenware") || contains(key, "crucible")
                 || contains(key, "mold") || contains(key, "ceramic")
                 || contains(key, "jug") || contains(key, "blowpipe")
-                || contains(key, "kiln_waste") || contains(key, "shard") || contains(key, "grog")) return CLAY;
+                || contains(key, "kiln_waste") || contains(key, "shard") || contains(key, "grog")
+                || contains(key, "mud")) return CLAY;
 
         // —— 生物 / 有机质 ——
         if (contains(key, "bone")) return BONE;
@@ -182,7 +191,23 @@ public enum MetalMaterial {
         if (contains(key, "_ingot")) return 90.0;
         if (contains(key, "_nugget")) return 10.0;
         if (contains(key, "_gem")) return 2.0;
-        if (contains(key, "_dust") || contains(key, "_powder")) return 1.0;
+
+        // —— 原版粉末 / 宝石 / 小件（必须排在下面的 "stone"/"wood" 通用词根之前，
+        //    否则 redstone 会被 "stone" 命中、coal 会被当成整块，质量放大上千倍） ——
+        if (contains(key, "torch") || contains(key, "lantern")) return 15.0;
+        if (contains(key, "_dust") || contains(key, "_powder") || contains(key, "redstone")
+                || contains(key, "gunpowder") || contains(key, "blaze_powder")
+                || key.equals("sugar")) return 1.0;
+        if (contains(key, "coal")) return 8.0;
+        if (key.equals("diamond") || key.equals("emerald") || key.equals("lapis_lazuli")
+                || key.equals("amethyst_shard") || key.equals("quartz")) return 2.0;
+        if (contains(key, "seed")) return 0.3;
+        if (key.equals("string") || key.equals("feather") || key.equals("paper")
+                || contains(key, "sapling")) return 1.0;
+        if (contains(key, "_button")) return 5.0;
+        if (contains(key, "_pressure_plate")) return 10.0;
+        if (contains(key, "_carpet")) return 20.0;
+        if (contains(key, "_rail")) return 30.0;
 
         // —— 本 mod 矿碎块 / 岩石碎屑 ——
         if (contains(key, "raw_") || contains(key, "rubble")) return 5.0;
@@ -249,7 +274,6 @@ public enum MetalMaterial {
         if (contains(key, "_sign")) return 80.0;
         if (contains(key, "ladder")) return 50.0;
         if (contains(key, "_bed")) return 400.0;
-        if (contains(key, "torch") || contains(key, "lantern")) return 15.0;
         if (contains(key, "cauldron") || contains(key, "composter")) return 400.0;
         if (contains(key, "jukebox")) return 500.0;
         if (contains(key, "enchanting_table")) return 300.0;

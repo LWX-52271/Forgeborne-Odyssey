@@ -1,0 +1,102 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "done": "false",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/roasting_pile"
+      }
+    },
+    {
+      "when": {
+        "done": "false",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/roasting_pile_hot"
+      }
+    },
+    {
+      "when": {
+        "done": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/roasting_pile_done"
+      }
+    },
+    {
+      "when": {
+        "ore": "1",
+        "done": "false"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/roasting_pile_ore_raw_1"
+      }
+    },
+    {
+      "when": {
+        "ore": "2",
+        "done": "false"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/roasting_pile_ore_raw_2"
+      }
+    },
+    {
+      "when": {
+        "ore": "3",
+        "done": "false"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/roasting_pile_ore_raw_3"
+      }
+    },
+    {
+      "when": {
+        "ore": "4",
+        "done": "false"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/roasting_pile_ore_raw_4"
+      }
+    },
+    {
+      "when": {
+        "ore": "1",
+        "done": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/roasting_pile_ore_roasted_1"
+      }
+    },
+    {
+      "when": {
+        "ore": "2",
+        "done": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/roasting_pile_ore_roasted_2"
+      }
+    },
+    {
+      "when": {
+        "ore": "3",
+        "done": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/roasting_pile_ore_roasted_3"
+      }
+    },
+    {
+      "when": {
+        "ore": "4",
+        "done": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/roasting_pile_ore_roasted_4"
+      }
+    }
+  ]
+}

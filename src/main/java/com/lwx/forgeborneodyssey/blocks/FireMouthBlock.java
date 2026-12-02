@@ -2,7 +2,10 @@ package com.lwx.forgeborneodyssey.blocks;
 
 import com.lwx.forgeborneodyssey.core.ForgeborneOdyssey;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
+import com.lwx.forgeborneodyssey.core.FuelTimes;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
+import com.lwx.forgeborneodyssey.util.ActionBarGate;
+import com.lwx.forgeborneodyssey.util.FluidHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -136,6 +139,8 @@ public class FireMouthBlock extends HorizontalDirectionalBlock {
         if (level.isClientSide) {
             // 客户端只判断是否应该消费事件
             if (isOpen && held.is(Items.DIRT)) return InteractionResult.SUCCESS;
+            if (isOpen && hasKiln && FluidHelper.isWaterContainer(held)
+                    && PitKilnBlock.canQuench(kilnState, kiln)) return InteractionResult.SUCCESS;
             if (!isOpen && player.isShiftKeyDown() && held.isEmpty()) return InteractionResult.SUCCESS;
             if (isOpen && hasKiln && isFuel(held)) return InteractionResult.SUCCESS;
             if (isOpen && hasKiln && held.is(ModItems.FIRE_DRILL.get())) return InteractionResult.PASS;
@@ -145,12 +150,20 @@ public class FireMouthBlock extends HorizontalDirectionalBlock {
 
         // ===== 服务端逻辑 =====
 
+        // 火门：拿水容器右击 → 灭火（中途后悔、急着降温取件都行）
+        if (isOpen && hasKiln && FluidHelper.isWaterContainer(held)
+                && PitKilnBlock.canQuench(kilnState, kiln)) {
+            if (PitKilnBlock.quench(level, kilnPos, kilnState, kiln, player, held, hand)) {
+                return InteractionResult.SUCCESS;
+            }
+        }
+
         // 手持泥土 → 封堵火门
         if (isOpen && held.is(Items.DIRT)) {
             level.setBlock(pos, state.setValue(OPEN, false), 3);
             held.shrink(1);
             level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 0.8F, 0.8F);
-            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.firemouth.blocked"), true);
+            ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.firemouth.blocked"));
             return InteractionResult.SUCCESS;
         }
 
@@ -158,7 +171,7 @@ public class FireMouthBlock extends HorizontalDirectionalBlock {
         if (!isOpen && player.isShiftKeyDown() && held.isEmpty()) {
             level.setBlock(pos, state.setValue(OPEN, true), 3);
             level.playSound(null, pos, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 0.8F, 1.0F);
-            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.firemouth.opened"), true);
+            ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.firemouth.opened"));
             return InteractionResult.SUCCESS;
         }
 
@@ -166,24 +179,24 @@ public class FireMouthBlock extends HorizontalDirectionalBlock {
         if (isOpen && hasKiln && isFuel(held)) {
             int stage = kilnState.getValue(PitKilnBlock.STAGE);
             if (stage != 1 && stage != 2 && stage != 3) {
-                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.firemouth.not_fuel_stage"), true);
+                ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.firemouth.not_fuel_stage"));
                 return InteractionResult.SUCCESS;
             }
             int fuelValue = getFuelValue(held);
             if (kiln.fuelStack >= PitKilnBlockEntity.MAX_FUEL_STACK) {
-                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.firemouth.fuel_full"), true);
+                ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.firemouth.fuel_full"));
                 return InteractionResult.SUCCESS;
             }
             kiln.fuelStack += fuelValue;
             kiln.fuelItem = new ItemStack(held.getItem());
             if (kiln.fuelBurnTicks <= 0) {
-                kiln.fuelBurnTicks = 1800;
+                kiln.fuelBurnTicks = FuelTimes.KILN_UNIT;
             }
             held.shrink(1);
             kiln.setChanged();
             level.sendBlockUpdated(kilnPos, kilnState, kilnState, 3);
             level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
-            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.firemouth.fuel_added", kiln.fuelStack), true);
+            ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.firemouth.fuel_added", kiln.fuelStack));
             return InteractionResult.SUCCESS;
         }
 
@@ -191,7 +204,7 @@ public class FireMouthBlock extends HorizontalDirectionalBlock {
         if (isOpen && hasKiln && player.isShiftKeyDown() && held.isEmpty() && kiln.fuelStack > 0) {
             int fuelValue = getFuelValue(kiln.fuelItem);
             if (kiln.fuelStack < fuelValue) {
-                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.firemouth.fuel_insufficient"), true);
+                ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.firemouth.fuel_insufficient"));
                 return InteractionResult.SUCCESS;
             }
             ItemStack fuelCopy = kiln.fuelItem.copy();
@@ -206,7 +219,7 @@ public class FireMouthBlock extends HorizontalDirectionalBlock {
                 player.drop(fuelCopy, false);
             }
             level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.8F, 1.0F);
-            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.firemouth.fuel_removed", kiln.fuelStack), true);
+            ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.firemouth.fuel_removed", kiln.fuelStack));
             return InteractionResult.SUCCESS;
         }
 
@@ -217,20 +230,12 @@ public class FireMouthBlock extends HorizontalDirectionalBlock {
         return stack.is(KILN_FUEL_TAG);
     }
 
+    /**
+     * 这一件在窑膛里折几份燃料。一份 = 一块木炭（FuelTimes.KILN_UNIT）：
+     * 以前一捆柴折四份、稻壳炭折六份，等于同一捆柴在窑里比在炉子里多烧四倍。
+     */
     private int getFuelValue(ItemStack stack) {
-        if (stack.is(ModItems.FIREWOOD.get())) return 4;
-        if (stack.is(ModItems.STRAW_BALE.get())) return 1;
-        if (stack.is(ModItems.RICE_HUSK_CHAR.get())) return 6;
-        if (stack.is(ModItems.CHARCOAL_CLUMP.get())) return 1;
-        if (stack.is(ModItems.RICE_HUSK.get())) return 1;
-        if (stack.is(ModItems.GRASS_FIBER.get())) return 1;
-        if (stack.is(ModItems.FIBER_ROPE.get())) return 1;
-        if (stack.is(ModItems.GRASS_BASKET.get())) return 1;
-        if (stack.is(ModItems.WOODEN_CLAMP.get())) return 1;
-        if (stack.is(ModItems.SIMPLE_BOW.get())) return 2;
-        if (stack.is(ModItems.SIMPLE_FISHING_ROD.get())) return 1;
-        if (stack.is(ModItems.COPPER_FISHING_ROD.get())) return 1;
-        return 0;
+        return FuelTimes.kilnUnits(stack);
     }
 
     @Override
@@ -254,25 +259,20 @@ public class FireMouthBlock extends HorizontalDirectionalBlock {
         return super.getDrops(state, builder);
     }
 
+    /**
+     * 窑门靠相邻的窑体支撑：窑体没了就自己掉下来（带掉落物）。
+     * 不再连带销毁窑体与窑盖——一座窑不该「破坏一处、整座一起消失」。
+     */
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (!isMoving && !newState.is(this)) {
-            for (Direction dir : Direction.Plane.HORIZONTAL) {
-                BlockPos candidatePos = pos.relative(dir);
-                BlockState candidateState = level.getBlockState(candidatePos);
-                if (candidateState.is(ModBlocks.PIT_KILN.get()) && candidateState.getValue(PitKilnBlock.STAGE) >= 2) {
-                    Direction kilnFacing = candidateState.getValue(PitKilnBlock.FACING);
-                    if (dir == kilnFacing.getOpposite()) {
-                        BlockPos lidPos = candidatePos.above();
-                        if (level.getBlockState(lidPos).is(ModBlocks.KILN_LID.get())) {
-                            level.destroyBlock(lidPos, false);
-                        }
-                        level.destroyBlock(candidatePos, false);
-                        break;
-                    }
-                }
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
+                                BlockPos fromPos, boolean isMoving) {
+        super.neighborChanged(state, level, pos, block, fromPos, isMoving);
+        if (level.isClientSide) return;
+        for (Direction dir : Direction.Plane.HORIZONTAL) {
+            if (level.getBlockState(pos.relative(dir)).is(ModBlocks.PIT_KILN.get())) {
+                return;
             }
         }
-        super.onRemove(state, level, pos, newState, isMoving);
+        level.destroyBlock(pos, true);
     }
 }

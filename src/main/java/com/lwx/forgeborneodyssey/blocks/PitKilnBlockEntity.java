@@ -1,7 +1,11 @@
 package com.lwx.forgeborneodyssey.blocks;
 
+import com.lwx.forgeborneodyssey.core.FuelTimes;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
+import com.lwx.forgeborneodyssey.items.BronzeCasting;
+import com.lwx.forgeborneodyssey.items.HotItemState;
+import com.lwx.forgeborneodyssey.util.ActionBarGate;
 import com.lwx.forgeborneodyssey.quality.QualityHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -9,11 +13,15 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.ChatFormatting;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -53,7 +61,6 @@ public class PitKilnBlockEntity extends BlockEntity {
     public int fuelBurnTicks = 0;
     public boolean ignited = false;
     public int highTempTicks = 0;
-    public int coolDownTicks = 0;
     public ItemStack fuelItem = ItemStack.EMPTY;
 
     public static final float MAX_TEMPERATURE = 900.0F;
@@ -61,10 +68,15 @@ public class PitKilnBlockEntity extends BlockEntity {
     public static final float ROOM_TEMPERATURE = 20.0F;
     public static final int OXYGEN_MIN = -100;
     public static final int OXYGEN_MAX = 100;
-    public static final int COOL_DOWN_REQUIRED = 1200;
     public static final int MAX_FUEL_STACK = 24;
 
     public int blowBoostTicks = 0;
+
+    /** 窑门洞里那块生坯被火烤了多少 tick（塞着且在烧/保温阶段才累加） */
+    public int doorBrickTicks = 0;
+
+    /** 门里的生坯烤够这么多 tick 就烧成耐火砖 */
+    public static final int DOOR_BRICK_FIRE_TICKS = 400;
 
     private static final Set<Block> EARTH_BLOCKS = Set.of(
             Blocks.DIRT,
@@ -176,19 +188,22 @@ public class PitKilnBlockEntity extends BlockEntity {
 
     public boolean isGreenware(ItemStack stack) {
         return stack.is(ModItems.GREENWARE_CRUCIBLE.get()) ||
-                stack.is(ModItems.GREENWARE_MOLD.get()) ||
                 stack.is(ModItems.GREENWARE_BRICK.get()) ||
                 stack.is(ModItems.GREENWARE_BLOWPIPE.get()) ||
                 stack.is(ModItems.GREENWARE_STORAGE_POT.get()) ||
                 stack.is(ModItems.GREENWARE_WATER_JUG.get()) ||
                 stack.is(ModItems.GREENWARE_SPINNING_WHORL.get()) ||
-                stack.is(ModItems.GREENWARE_SLING_BULLET.get());
+                stack.is(ModItems.GREENWARE_SLING_BULLET.get()) ||
+                stack.is(ModItems.GREENWARE_LADLE.get()) ||
+                stack.is(ModItems.GREENWARE_INGOT_MOLD.get());
     }
 
     public boolean isKilnLoadable(ItemStack stack) {
-        return isGreenware(stack) || stack.is(ModItems.LIMESTONE_RUBBLE.get())
+        return isGreenware(stack) || stack.is(ModItems.JOINED_MOLD.get()) || stack.is(ModItems.LIMESTONE_RUBBLE.get())
                 || stack.is(ModItems.YELLOW_OCHRE.get())
-                || stack.is(ModItems.RED_OCHRE.get());
+                || stack.is(ModItems.RED_OCHRE.get())
+                || stack.is(ModItems.MOLD_MASTER.get())
+                || stack.is(ModItems.MOLD_BLANK.get());
     }
 
     public ItemStack getResultForSlot(ItemStack greenware, RandomSource random) {
@@ -209,16 +224,44 @@ public class PitKilnBlockEntity extends BlockEntity {
             return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 2);
         }
 
-        if (greenware.is(ModItems.GREENWARE_MOLD.get())) {
-            if (oxy > 30 && temp > 850) {
-                if (!isDried && random.nextFloat() > 0.15F) {
-                    return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 1);
-                }
-                ItemStack result = new ItemStack(ModItems.RED_MOLD.get());
-                transferOchreColor(greenware, result);
-                return result;
+        if (greenware.is(ModItems.JOINED_MOLD.get())) {
+            // 合范进窑不是要烧成别的东西，是把范烧热：出窑 850 ℃，挂炉口正好浇
+            ItemStack hot = greenware.copy();
+            hot.setCount(1);
+            if (level != null) {
+                // 预热只要把范烘到三四百摄氏度，不用烧到窑温：史实里温和 200、常见 200~300、较高 400~500
+                BronzeCasting.setMoldHeat(hot, 400.0F, level.getGameTime());
             }
-            return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 1);
+            return hot;
+        }
+
+        if (greenware.is(ModItems.MOLD_BLANK.get())) {
+            // 外范生坯进窑烧成陶范：同样氧化气氛、850 ℃ 以上。没晾干直接炸
+            if (oxy > 30 && temp > 850) {
+                if (!isDried) {
+                    return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 2);
+                }
+                ItemStack fired = new ItemStack(ModItems.FIRED_MOLD.get());
+                transferOchreColor(greenware, fired);
+                transferMoldForm(greenware, fired);
+                return fired;
+            }
+            return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 2);
+        }
+
+        if (greenware.is(ModItems.MOLD_MASTER.get())) {
+            // 母模进窑是烧陶模：氧化气氛、850 ℃ 以上。没晒干就入窑，泥里的水一沸就炸开
+            if (oxy > 30 && temp > 850) {
+                if (!isDried) {
+                    return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 2);
+                }
+                ItemStack master = greenware.copy();
+                master.setCount(1);
+                BronzeCasting.markFired(master);
+                transferOchreColor(greenware, master);
+                return master;
+            }
+            return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 2);
         }
 
         if (greenware.is(ModItems.GREENWARE_BRICK.get())) {
@@ -234,7 +277,8 @@ public class PitKilnBlockEntity extends BlockEntity {
         }
 
         if (greenware.is(ModItems.GREENWARE_BLOWPIPE.get())) {
-            if (oxy < -50 && temp > 950) {
+            // 第一根吹管就是在这里烧出来的：门槛必须能在 900℃ 内达成，否则玩家人卡在“没吹管→到不了 950℃→烧不出吹管”
+            if (oxy < -50 && temp > 880) {
                 if (!isDried && random.nextFloat() > 0.15F) {
                     return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 1);
                 }
@@ -300,6 +344,30 @@ public class PitKilnBlockEntity extends BlockEntity {
             return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 1);
         }
 
+        if (greenware.is(ModItems.GREENWARE_LADLE.get())) {
+            // 浇勺壁厚、肚子薄，跟陶罐一路：600℃ 就能烧成
+            if (temp > 600) {
+                if (!isDried && random.nextFloat() > 0.15F) {
+                    return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 2);
+                }
+                ItemStack result = new ItemStack(ModItems.CERAMIC_LADLE.get());
+                transferOchreColor(greenware, result);
+                return result;
+            }
+            return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 2);
+        }
+
+        if (greenware.is(ModItems.GREENWARE_INGOT_MOLD.get())) {
+            // 锭模就是一块厚陶板，只要烧透就能装铜水：600℃ 够
+            if (temp > 600) {
+                if (!isDried && random.nextFloat() > 0.15F) {
+                    return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 2);
+                }
+                return new ItemStack(ModItems.CERAMIC_INGOT_MOLD.get());
+            }
+            return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 2);
+        }
+
         if (greenware.is(ModItems.LIMESTONE_RUBBLE.get())) {
             if (temp > 900) {
                 return new ItemStack(ModItems.QUICKLIME.get(), greenware.getCount());
@@ -344,6 +412,22 @@ public class PitKilnBlockEntity extends BlockEntity {
         }
     }
 
+    /** 芯上纹好的器形要跟着烧过去：生坯烧成陶芯，器形不能丢。 */
+    private static void transferMoldForm(ItemStack greenware, ItemStack result) {
+        String form = BronzeCasting.formOf(greenware);
+        if (form != null) {
+            BronzeCasting.markForm(result, form);
+        }
+        // 范片还得带着块号和榫卯走，不然出窑两片长得一样、分不出哪半
+        int part = BronzeCasting.partOf(greenware);
+        if (part >= 0) {
+            BronzeCasting.markPart(result, part);
+        }
+        if (BronzeCasting.isFitted(greenware)) {
+            BronzeCasting.markFitted(result);
+        }
+    }
+
     public static void tick(Level level, BlockPos pos, BlockState state, PitKilnBlockEntity entity) {
         if (level.isClientSide) return;
 
@@ -351,14 +435,47 @@ public class PitKilnBlockEntity extends BlockEntity {
         PitKilnBlock.VentState vent = state.getValue(PitKilnBlock.VENT);
         boolean hasGrate = state.getValue(PitKilnBlock.HAS_GRATE);
 
+        // 窑况不再自动刷屏：玩家潜行右键窑顶/窑盖时才发一行（见 showStatus）
+
+        // 窑门洞空着 = 漏气：窑温掉得快、氧气回升（所以取完件得把砖塞回去）
+        BlockState aboveState = level.getBlockState(pos.above());
+        boolean doorOpen = aboveState.is(ModBlocks.KILN_LID.get())
+                && aboveState.getValue(KilnLidBlock.BRICK) == 0;
+        boolean brickIn = aboveState.is(ModBlocks.KILN_LID.get())
+                && aboveState.getValue(KilnLidBlock.BRICK) == 1;
+
+        // 门里塞的耐火砖生坯跟着一起烧：窑在升温/高温/冷却（都还热着）时累加，烤够就成成品
+        if (brickIn && stage >= 2 && stage <= 3) {
+            if (entity.doorBrickTicks < DOOR_BRICK_FIRE_TICKS) {
+                entity.doorBrickTicks++;
+                if (entity.doorBrickTicks == DOOR_BRICK_FIRE_TICKS) {
+                    entity.setChanged();
+                    notifyNearby(level, pos, "message.forgeborneodyssey.kiln.brick_fired");
+                }
+            }
+        } else if (!brickIn && entity.doorBrickTicks != 0) {
+            entity.doorBrickTicks = 0;   // 砖被拿走了，重新塞进来的又是新的一块
+            entity.setChanged();
+        }
+        // 窑门敞着也能烧：完全不降温，但升温慢一半；没点火时敞着门才算漏热
+        if (doorOpen && (stage == 2 || stage == 3)) {
+            entity.oxygenAccumulator = (int) Mth.clamp(entity.oxygenAccumulator + 1, OXYGEN_MIN, OXYGEN_MAX);
+            if (!entity.ignited) {
+                entity.coolDown(2.0F);
+            }
+        }
+
         // ========== Stage 2: 升温中（点火后，温度 < 100 时） ==========
         if (stage == 2 && entity.ignited) {
             if (entity.fuelStack > 0) {
                 entity.fuelBurnTicks--;
                 if (entity.fuelBurnTicks <= 0) {
                     entity.fuelStack--;
-                    if (entity.fuelStack <= 0) entity.fuelItem = ItemStack.EMPTY;
-                    entity.fuelBurnTicks = 1800;
+                    if (entity.fuelStack <= 0) {
+                        entity.fuelItem = ItemStack.EMPTY;
+                        notifyNearby(level, pos, "message.forgeborneodyssey.pit_kiln.fuel_out");
+                    }
+                    entity.fuelBurnTicks = FuelTimes.KILN_UNIT;
                 }
 
                 // 吹管助推衰减
@@ -379,7 +496,9 @@ public class PitKilnBlockEntity extends BlockEntity {
 
                     float efficiency = hasGrate ? 1.0F : 0.3F;
                     float ventBonus = (vent == PitKilnBlock.VentState.CLOSED) ? 1.2F : 0.8F;
-                    float addedTemp = 1.0F * efficiency * ventBonus * insulationFactor * blowpipeBonus;
+                    // 窑门开着：热气从门洞跑掉一半，升温速度减半（但还是能烧到目标温度）
+                    float doorPenalty = doorOpen ? 0.5F : 1.0F;
+                    float addedTemp = 1.0F * efficiency * ventBonus * insulationFactor * blowpipeBonus * doorPenalty;
                     entity.temperature = Math.min(entity.temperature + addedTemp, effectiveMaxTemp);
                     if (entity.temperature > entity.peakTemperature) {
                         entity.peakTemperature = entity.temperature;
@@ -435,8 +554,11 @@ public class PitKilnBlockEntity extends BlockEntity {
                 entity.fuelBurnTicks--;
                 if (entity.fuelBurnTicks <= 0) {
                     entity.fuelStack--;
-                    if (entity.fuelStack <= 0) entity.fuelItem = ItemStack.EMPTY;
-                    entity.fuelBurnTicks = 1800;
+                    if (entity.fuelStack <= 0) {
+                        entity.fuelItem = ItemStack.EMPTY;
+                        notifyNearby(level, pos, "message.forgeborneodyssey.pit_kiln.fuel_out");
+                    }
+                    entity.fuelBurnTicks = FuelTimes.KILN_UNIT;
 
                     // 30%几率产生灰烬
                     if (level.getRandom().nextFloat() < 0.3F) {
@@ -462,7 +584,8 @@ public class PitKilnBlockEntity extends BlockEntity {
 
                     float efficiency = hasGrate ? 1.0F : 0.3F;
                     float ventBonus = (vent == PitKilnBlock.VentState.CLOSED) ? 1.2F : 0.8F;
-                    float addedTemp = 1.0F * efficiency * ventBonus * insulationFactor * blowpipeBonus;
+                    float doorPenalty = doorOpen ? 0.5F : 1.0F;
+                    float addedTemp = 1.0F * efficiency * ventBonus * insulationFactor * blowpipeBonus * doorPenalty;
 
                     if (entity.temperature < currentMaxTemp) {
                         entity.temperature = Math.min(entity.temperature + addedTemp, currentMaxTemp);
@@ -503,50 +626,11 @@ public class PitKilnBlockEntity extends BlockEntity {
                 entity.coolDown(0.5F);
             }
 
-            // 燃料耗尽 + 温度降到50以下 → 进入冷却
-            if (entity.fuelStack <= 0 && entity.temperature < 50) {
-                level.setBlock(pos, state.setValue(PitKilnBlock.STAGE, 4), 3);
-                entity.coolDownTicks = 0;
+            // 没有冷却阶段：火灭、凉下后仍留在 stage 3，由玩家开窑门夹出；窑里取空且火灭后就地复位成空窑
+            if (entity.fuelStack <= 0 && entity.temperature < 50 && entity.getGreenwareCount() <= 0) {
+                entity.resetForReload(level, pos, state);
             }
 
-            entity.setChanged();
-            return;
-        }
-
-        // ========== Stage 4: 冷却中 ==========
-        if (stage == 4) {
-            entity.coolDownTicks++;
-            entity.coolDown(1.0F);
-
-            if (level.getRandom().nextInt(4) == 0) {
-                spawnSteamParticles(level, pos);
-            }
-
-            if (entity.temperature < 50 && entity.coolDownTicks > COOL_DOWN_REQUIRED) {
-                for (int i = 0; i < 4; i++) {
-                    ItemStack greenware = entity.getInventory().getStackInSlot(i);
-                    if (!greenware.isEmpty()) {
-                        ItemStack result = entity.getResultForSlot(greenware, level.getRandom());
-                        if (!result.isEmpty() && !result.is(ModItems.KILN_WASTE_SHARD.get())) {
-                            if (QualityHelper.hasWeight(greenware)) {
-                                QualityHelper.inheritWithLoss(result, greenware, 0.05f);
-                            } else {
-                                QualityHelper.ensurePhysicalWeight(result);
-                            }
-                        }
-                        Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, result);
-                        entity.getInventory().setStackInSlot(i, ItemStack.EMPTY);
-                    }
-                }
-                ItemStack ash = new ItemStack(ModItems.PLANT_ASH.get(), 2 + level.getRandom().nextInt(3));
-                Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, ash);
-                if (level.getBlockState(pos.above()).is(ModBlocks.KILN_LID.get())) {
-                    level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), 3);
-                }
-                level.setBlock(pos, ModBlocks.KILN_ASH_PILE.get().defaultBlockState()
-                        .setValue(PitKilnBlock.FACING, state.getValue(PitKilnBlock.FACING)), 3);
-                level.playSound(null, pos, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 1.0F, 0.8F);
-            }
             entity.setChanged();
             return;
         }
@@ -554,6 +638,154 @@ public class PitKilnBlockEntity extends BlockEntity {
 
     public void coolDown(float factor) {
         temperature = Math.max(ROOM_TEMPERATURE, temperature - (0.5F * factor));
+    }
+
+    /** 门里那块生坯烤透了没有（烤透 = 拿出来是成品耐火砖） */
+    public boolean isDoorBrickFired() {
+        return doorBrickTicks >= DOOR_BRICK_FIRE_TICKS;
+    }
+
+    /** 砖被拿走/换新的一块：烘烤进度清零 */
+    public void resetDoorBrick() {
+        if (doorBrickTicks != 0) {
+            doorBrickTicks = 0;
+            setChanged();
+        }
+    }
+
+    /** 直接塞的是一块已经烧好的耐火砖：不必再烤，取回就是成品 */
+    public void markDoorBrickFired() {
+        if (doorBrickTicks != DOOR_BRICK_FIRE_TICKS) {
+            doorBrickTicks = DOOR_BRICK_FIRE_TICKS;
+            setChanged();
+        }
+    }
+
+    /**
+     * 单件结算：按当前峰值温度与气氛出成品，并带上品质与器形。
+     * 窑内白冷却与开窑门夹出都走这一个入口，保证两种出窑方式结果一致。
+     */
+    public ItemStack fireOne(ItemStack greenware, RandomSource random) {
+        ItemStack result = getResultForSlot(greenware, random);
+        if (!result.isEmpty() && !result.is(ModItems.KILN_WASTE_SHARD.get())) {
+            if (QualityHelper.hasWeight(greenware)) {
+                QualityHelper.inheritWithLoss(result, greenware, 0.05f);
+            } else {
+                QualityHelper.ensurePhysicalWeight(result);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * 开窑门夹出一件：当场结算成成品，并标上“烫手”（背包里 30 秒自然凉）。
+     * 取的是指定槽位，所以玩家能按窑门里看到的位置挑哪件先出。
+     */
+    public ItemStack takeOutFiredOne(int slot, RandomSource random) {
+        if (slot < 0 || slot >= 4) return ItemStack.EMPTY;
+        ItemStack greenware = getInventory().getStackInSlot(slot);
+        if (greenware.isEmpty()) return ItemStack.EMPTY;
+        ItemStack result = fireOne(greenware, random);
+        getInventory().setStackInSlot(slot, ItemStack.EMPTY);
+        if (level != null) {
+            HotItemState.markHot(result, level.getGameTime(), HotItemState.DEFAULT_SECONDS);
+        }
+        setChanged();
+        return result;
+    }
+
+    /**
+     * 一整窑取完：把窑就地复位成空窑（不再变成灰烬堆）。
+     * 窑箅留着、窑盖拆下来退给玩家、温度/气氛/峰值全部归零，可以直接再装下一窑。
+     */
+    private void resetForReload(Level level, BlockPos pos, BlockState state) {
+        // 灰从火门那侧倒出来（没有火门时才落回窑口）
+        Direction facing = state.getValue(PitKilnBlock.FACING);
+        BlockPos mouthPos = pos.relative(facing);
+        BlockPos ashPos = level.getBlockState(mouthPos).is(ModBlocks.FIRE_MOUTH.get()) ? mouthPos : pos;
+        ItemStack ash = new ItemStack(ModItems.PLANT_ASH.get(), 2 + level.getRandom().nextInt(3));
+        Containers.dropItemStack(level, ashPos.getX() + 0.5, ashPos.getY() + 0.2, ashPos.getZ() + 0.5, ash);
+
+        BlockState lidState = level.getBlockState(pos.above());
+        if (lidState.is(ModBlocks.KILN_LID.get())) {
+            if (lidState.getValue(KilnLidBlock.BRICK) == 1) {
+                Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
+                        new ItemStack(ModItems.FIRED_BRICK.get()));
+            }
+            Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
+                    new ItemStack(ModItems.KILN_LID_ITEM.get()));
+            level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), 3);
+        }
+
+        // 复位可燃状态与环境参数，窑体本身保留（窑箅还在就回到 STAGE 1，否则回 STAGE 0）
+        fuelStack = 0;
+        fuelBurnTicks = 0;
+        fuelItem = ItemStack.EMPTY;
+        ignited = false;
+        temperature = ROOM_TEMPERATURE;
+        peakTemperature = 0.0F;
+        highTempTicks = 0;
+        oxygenAccumulator = 0;
+        blowBoostTicks = 0;
+        doorBrickTicks = 0;
+        setChanged();
+
+        int baseStage = state.getValue(PitKilnBlock.HAS_GRATE) ? 1 : 0;
+        level.setBlock(pos, state.setValue(PitKilnBlock.STAGE, baseStage), 3);
+        level.playSound(null, pos, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 1.0F, 0.8F);
+    }
+
+    /** 潜行右键时给单个玩家发一行窑况（actionbar），替代原来每秒自动刷屏 */
+    public static void showStatus(Level level, BlockPos pos, BlockState state,
+                                  PitKilnBlockEntity entity, Player player) {
+        int stage = state.getValue(PitKilnBlock.STAGE);
+        Direction facing = state.getValue(PitKilnBlock.FACING);
+        float maxTemp = getInsulatedMaxTemp(getInsulationCount(level, pos, facing));
+
+        // 窑门砖拿走了：窑况换成窑内四格清单（前左/前右/后左/后右，对应点击窑顶的四个象限）
+        BlockState above = level.getBlockState(pos.above());
+        boolean doorOpen = above.is(ModBlocks.KILN_LID.get()) && above.getValue(KilnLidBlock.BRICK) == 0;
+        if (doorOpen) {
+            Component slots = Component.translatable("message.forgeborneodyssey.pit_kiln.hud_slots",
+                    slotName(entity.getInventory().getStackInSlot(0)),
+                    slotName(entity.getInventory().getStackInSlot(1)),
+                    slotName(entity.getInventory().getStackInSlot(2)),
+                    slotName(entity.getInventory().getStackInSlot(3)));
+            ActionBarGate.notify(player, slots);
+            return;
+        }
+
+        Component msg = switch (stage) {
+            case 1 -> Component.translatable("message.forgeborneodyssey.pit_kiln.hud_loaded",
+                    entity.getGreenwareCount());
+            case 2 -> entity.ignited
+                    ? Component.translatable("message.forgeborneodyssey.pit_kiln.hud_heating",
+                            Math.round(entity.temperature), Math.round(maxTemp),
+                            entity.fuelStack, MAX_FUEL_STACK, entity.oxygenAccumulator)
+                    : Component.translatable("message.forgeborneodyssey.pit_kiln.hud_sealed",
+                            entity.fuelStack, MAX_FUEL_STACK);
+            case 3 -> Component.translatable("message.forgeborneodyssey.pit_kiln.hud_hightemp",
+                    Math.round(entity.temperature), Math.round(maxTemp),
+                    entity.fuelStack, MAX_FUEL_STACK, entity.highTempTicks / 20);
+            default -> null;
+        };
+        if (msg == null) return;
+        ActionBarGate.notify(player, msg);
+    }
+
+    /** 窑内格子名字：空槽给一个短横，免得整行太长 */
+    private static Component slotName(ItemStack stack) {
+        return stack.isEmpty()
+                ? Component.literal("·").withStyle(ChatFormatting.DARK_GRAY)
+                : stack.getHoverName();
+    }
+
+    /** 一次性提醒：只报一句，不刷屏 */
+    private static void notifyNearby(Level level, BlockPos pos, String key) {
+        Component msg = Component.translatable(key);
+        for (Player player : level.getEntitiesOfClass(Player.class, new AABB(pos).inflate(8.0D))) {
+            ActionBarGate.notify(player, msg);
+        }
     }
 
     static void explodeKiln(Level level, BlockPos pos, PitKilnBlockEntity entity) {
@@ -682,8 +914,8 @@ public class PitKilnBlockEntity extends BlockEntity {
         tag.putInt("FuelBurnTicks", fuelBurnTicks);
         tag.putBoolean("Ignited", ignited);
         tag.putInt("HighTempTicks", highTempTicks);
-        tag.putInt("CoolDownTicks", coolDownTicks);
         tag.putInt("BlowBoostTicks", blowBoostTicks);
+        tag.putInt("DoorBrickTicks", doorBrickTicks);
         if (!fuelItem.isEmpty()) {
             tag.put("FuelItem", fuelItem.save(new CompoundTag()));
         }
@@ -700,8 +932,8 @@ public class PitKilnBlockEntity extends BlockEntity {
         fuelBurnTicks = tag.getInt("FuelBurnTicks");
         ignited = tag.getBoolean("Ignited");
         highTempTicks = tag.getInt("HighTempTicks");
-        coolDownTicks = tag.getInt("CoolDownTicks");
         blowBoostTicks = tag.getInt("BlowBoostTicks");
+        doorBrickTicks = tag.getInt("DoorBrickTicks");
         if (tag.contains("FuelItem")) {
             fuelItem = ItemStack.of(tag.getCompound("FuelItem"));
         } else {

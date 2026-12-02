@@ -60,7 +60,13 @@ public class FoodCookingRecipes {
      */
     public static boolean canBeCooked(ItemStack itemStack) {
         if (itemStack.isEmpty()) return false;
+        if (isDough(itemStack)) return true;
         return COOKING_RECIPES.containsKey(itemStack.getItem());
+    }
+
+    /** 面团在火塘石板上烙成饼（面团不可生吃，所以走特判而不是 recipe 表）。 */
+    private static boolean isDough(ItemStack stack) {
+        return stack.is(com.lwx.forgeborneodyssey.core.registration.ModItems.DOUGH.get());
     }
     
     /**
@@ -71,6 +77,10 @@ public class FoodCookingRecipes {
     public static ItemStack getCookedResult(ItemStack rawItem) {
         if (rawItem.isEmpty()) return ItemStack.EMPTY;
         
+        if (isDough(rawItem)) {
+            return new ItemStack(com.lwx.forgeborneodyssey.core.registration.ModItems.FLATBREAD.get(),
+                    rawItem.getCount());
+        }
         Item cookedItem = COOKING_RECIPES.get(rawItem.getItem());
         if (cookedItem != null) {
             return new ItemStack(cookedItem, rawItem.getCount());
@@ -86,6 +96,7 @@ public class FoodCookingRecipes {
     public static int getCookingTime(ItemStack rawItem) {
         if (rawItem.isEmpty()) return 200;
         
+        if (isDough(rawItem)) return 240;
         Integer time = COOKING_TIMES.get(rawItem.getItem());
         return time != null ? time : 200; // 默认烹饪时间10秒
     }

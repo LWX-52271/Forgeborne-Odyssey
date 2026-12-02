@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "got_bronze": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:bronze_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "forgeborneodyssey:first_melt",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:bronze_ingot"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.bronze_age.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.bronze_age.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

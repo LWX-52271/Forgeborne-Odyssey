@@ -2,6 +2,7 @@ package com.lwx.forgeborneodyssey.core.registration;
 
 import com.lwx.forgeborneodyssey.blocks.PitKilnBlock;
 import com.lwx.forgeborneodyssey.blocks.PitKilnBlockEntity;
+import com.lwx.forgeborneodyssey.core.FuelTimes;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -88,7 +89,7 @@ public class KilnCommands {
 
             int val = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "count");
             kiln.fuelStack = val;
-            kiln.fuelBurnTicks = val > 0 ? 1800 : 0;
+            kiln.fuelBurnTicks = val > 0 ? FuelTimes.KILN_UNIT : 0;
             kiln.setChanged();
             source.sendSuccess(() -> Component.literal(String.format("§a燃料已设为 §e%d 单位", val)), true);
             return 1;
@@ -105,7 +106,7 @@ public class KilnCommands {
             if (kiln == null) { source.sendFailure(Component.literal("§c请对准窑坑或火门")); return 0; }
 
             kiln.ignited = true;
-            if (kiln.fuelStack <= 0) { kiln.fuelStack = 4; kiln.fuelBurnTicks = 1800; }
+            if (kiln.fuelStack <= 0) { kiln.fuelStack = 4; kiln.fuelBurnTicks = FuelTimes.KILN_UNIT; }
             kiln.setChanged();
             source.sendSuccess(() -> Component.literal("§a窑坑已强制点火"), true);
             return 1;
@@ -123,13 +124,13 @@ public class KilnCommands {
 
             BlockPos pos = kiln.getBlockPos();
             BlockState state = player.serverLevel().getBlockState(pos);
-            if (state.is(ModBlocks.PIT_KILN.get())) {
-                player.serverLevel().setBlock(pos, state.setValue(PitKilnBlock.STAGE, 4), 3);
-            }
-            kiln.coolDownTicks = 0;
+            // 没有冷却阶段了：命令只负责“当场搅火降温”
             kiln.fuelStack = 0;
+            kiln.fuelBurnTicks = 0;
+            kiln.ignited = false;
+            kiln.temperature = PitKilnBlockEntity.ROOM_TEMPERATURE;
             kiln.setChanged();
-            source.sendSuccess(() -> Component.literal("§a窑坑已强制进入冷却阶段 (Stage 4)"), true);
+            source.sendSuccess(() -> Component.literal("§a窑坑已搅火降温，现在可以直接开窑门用夹钳取件"), true);
             return 1;
         };
     }
@@ -144,9 +145,9 @@ public class KilnCommands {
             if (kiln == null) { source.sendFailure(Component.literal("§c请对准窑坑或火门")); return 0; }
 
             kiln.temperature = 20.0F;
-            kiln.coolDownTicks = PitKilnBlockEntity.COOL_DOWN_REQUIRED + 1;
+            kiln.peakTemperature = Math.max(kiln.peakTemperature, 900.0F);
             kiln.setChanged();
-            source.sendSuccess(() -> Component.literal("§a冷却条件已满足，下一 tick 将完成冷却并产出"), true);
+            source.sendSuccess(() -> Component.literal("§a窑温已降到 20℃，峰值保留；开窑门用夹钳夹出即结算成品"), true);
             return 1;
         };
     }
@@ -224,7 +225,6 @@ public class KilnCommands {
                 case 1 -> "已装填";
                 case 2 -> "升温中";
                 case 3 -> "高温期";
-                case 4 -> "冷却中";
                 default -> "未知";
             };
 
@@ -241,7 +241,6 @@ public class KilnCommands {
                     "§e吹管助推: §f%d ticks 剩余\n" +
                     "§e氧气累积: §f%d §7(%s)\n" +
                     "§e高温计时: §f%d ticks §7(>300 红砖)\n" +
-                    "§e冷却计时: §f%d §7/ %d\n" +
                     "§e炉栅: §f%s\n" +
                     "§e通风口: §f%s\n" +
                     "§e保温等级: §f%d §7(%s)\n" +
@@ -253,7 +252,6 @@ public class KilnCommands {
                     kiln.blowBoostTicks,
                     kiln.oxygenAccumulator, oxyDesc,
                     kiln.highTempTicks,
-                    kiln.coolDownTicks, PitKilnBlockEntity.COOL_DOWN_REQUIRED,
                     hasGrate ? "已安装" : "未安装",
                     vent.name(),
                     insulation, insulationDesc[Math.min(insulation, 4)]

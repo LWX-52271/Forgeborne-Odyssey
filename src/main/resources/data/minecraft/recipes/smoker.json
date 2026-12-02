@@ -1,0 +1,32 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "forgeborneodyssey_no_vanilla_furnace"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          " X ",
+          "XYX",
+          " X "
+        ],
+        "key": {
+          "X": {
+            "item": "minecraft:oak_log"
+          },
+          "Y": {
+            "item": "minecraft:furnace"
+          }
+        },
+        "result": {
+          "item": "minecraft:smoker"
+        }
+      }
+    }
+  ]
+}

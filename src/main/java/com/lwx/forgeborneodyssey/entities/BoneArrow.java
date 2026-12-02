@@ -11,6 +11,7 @@ public class BoneArrow extends ModArrow {
 
     private static final float BASE_DAMAGE = 2.5F;
     private static final float RECOVERY_CHANCE = 0.8F;
+    /** 拾取物。 */
     private static final ItemStack PICKUP_ITEM = new ItemStack(ModItems.BONE_ARROW.get());
 
     public BoneArrow(EntityType<? extends BoneArrow> entityType, Level level) {

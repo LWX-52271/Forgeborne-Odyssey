@@ -1,0 +1,22 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "handle",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:flexible_branch",
+      "count": 2
+    },
+    {
+      "item": "forgeborneodyssey:fiber_rope",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "forge:tools/knives"
+  },
+  "result": {
+    "item": "forgeborneodyssey:long_wooden_tongs",
+    "count": 1
+  },
+  "ticks": 80
+}

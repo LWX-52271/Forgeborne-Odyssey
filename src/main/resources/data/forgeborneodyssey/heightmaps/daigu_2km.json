@@ -1,0 +1,17 @@
+{
+  "center": [
+    118.091,
+    36.0144
+  ],
+  "size_px": 2048,
+  "meters_per_block": 1.0,
+  "vertical_scale": 0.85,
+  "y_min": 90,
+  "y_max": 676,
+  "elev_min": 386.0,
+  "elev_max": 726.4,
+  "cliff_mask_mean": 0.041,
+  "mesa_count": 14,
+  "slope_gt45_pct": 0.51,
+  "slope_gt60_pct": 0.51
+}

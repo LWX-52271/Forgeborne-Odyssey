@@ -1,0 +1,15 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "minecraft:dark_oak_logs",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:carpentry_stump_dark_oak",
+    "count": 1
+  },
+  "ticks": 60
+}

@@ -102,7 +102,7 @@ public class ForgingRecipeCategory implements IRecipeCategory<ForgingRecipe> {
                     progress + "%",
                     ox + 9 - tw / 2,
                     oy + 20,
-                    0xFF888888,
+                    JeiDrawHelper.TEXT_MUTED,
                     false
             );
         }

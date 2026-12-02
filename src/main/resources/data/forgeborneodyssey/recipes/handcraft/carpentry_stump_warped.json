@@ -1,0 +1,15 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "minecraft:warped_stems",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:carpentry_stump_warped",
+    "count": 1
+  },
+  "ticks": 60
+}

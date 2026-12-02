@@ -1,0 +1,23 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "molding",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:raw_clay",
+      "count": 1
+    },
+    {
+      "tag": "forgeborneodyssey:fine_sand",
+      "count": 1
+    },
+    {
+      "item": "forgeborneodyssey:plant_ash",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:mold_clay",
+    "count": 2
+  },
+  "ticks": 80
+}

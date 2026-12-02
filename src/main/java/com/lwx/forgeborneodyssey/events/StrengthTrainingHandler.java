@@ -74,11 +74,6 @@ public class StrengthTrainingHandler {
         double maxCapacity = PlayerStrengthManager.getMaxCarryCapacity(player);
         double activationThreshold = maxCapacity * PlayerStrengthManager.getTrainingActivationRatio();
 
-        int weightLevel = PlayerStrengthManager.getEffectiveWeightLevel(player);
-        if (weightLevel > 0) {
-            applyWeightHunger(player, weightLevel);
-        }
-
         if (totalWeight < activationThreshold) {
             return;
         }
@@ -112,26 +107,6 @@ public class StrengthTrainingHandler {
         float levelDecay = 1.0f / (1.0f + currentLevel * 0.1f);
 
         return PlayerStrengthManager.getBaseTrainingRate() * overloadFactor * movementFactor * levelDecay;
-    }
-
-    private static void applyWeightHunger(Player player, int weightLevel) {
-        float activityFactor;
-        if (player.isSprinting()) {
-            activityFactor = 6.0f;
-        } else if (player.isSwimming()) {
-            activityFactor = 4.0f;
-        } else if (player.walkDist != player.walkDistO) {
-            activityFactor = 3.0f;
-        } else {
-            activityFactor = 1.0f;
-        }
-
-        if (!player.onGround()) {
-            activityFactor += 2.0f;
-        }
-
-        float extraExhaustion = weightLevel * activityFactor * 0.001f;
-        player.getFoodData().addExhaustion(extraExhaustion);
     }
 
     private static void onLevelUp(ServerPlayer player, int newLevel) {

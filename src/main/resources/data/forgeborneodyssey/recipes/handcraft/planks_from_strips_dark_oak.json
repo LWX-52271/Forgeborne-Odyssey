@@ -1,0 +1,15 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:plank_strip_dark_oak",
+      "count": 3
+    }
+  ],
+  "result": {
+    "item": "minecraft:dark_oak_planks",
+    "count": 2
+  },
+  "ticks": 40
+}

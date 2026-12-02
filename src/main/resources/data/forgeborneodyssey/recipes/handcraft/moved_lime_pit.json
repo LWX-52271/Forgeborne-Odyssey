@@ -1,0 +1,19 @@
+{
+    "type":  "forgeborneodyssey:handcraft",
+    "category":  "building",
+    "ingredients":  [
+                        {
+                            "item":  "minecraft:cobblestone",
+                            "count":  8
+                        },
+                        {
+                            "item":  "minecraft:dirt",
+                            "count":  1
+                        }
+                    ],
+    "result":  {
+                   "item":  "forgeborneodyssey:lime_pit",
+                   "count":  1
+               },
+    "ticks":  60
+}

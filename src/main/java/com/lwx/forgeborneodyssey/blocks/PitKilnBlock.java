@@ -2,6 +2,8 @@ package com.lwx.forgeborneodyssey.blocks;
 
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
+import com.lwx.forgeborneodyssey.items.tools.WoodenTongsItem;
+import com.lwx.forgeborneodyssey.util.ActionBarGate;
 import com.lwx.forgeborneodyssey.util.FluidHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -164,6 +166,18 @@ public class PitKilnBlock extends HorizontalDirectionalBlock implements EntityBl
     }
 
     @Override
+    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
+        // 火光只由 STAGE 决定：BE 里的 temperature/ignited 要靠数据包同步到客户端，
+        // 中途丢了就会出现「服务端在烧、客户端不亮」；方块状态两边一致，最稳。
+        return switch (state.getValue(STAGE)) {
+            case 2 -> 7;   // 已点火、升温中
+            case 3 -> 13;  // 高温期，火门和窑口透出橙光
+            case 4 -> 3;   // 浇水/自然冷却，只剩余烬
+            default -> 0;
+        };
+    }
+
+    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new PitKilnBlockEntity(pos, state);
     }
@@ -197,27 +211,51 @@ public class PitKilnBlock extends HorizontalDirectionalBlock implements EntityBl
                 if (isTop && held.is(ModItems.GRATE_BLOCK_ITEM.get())) valid = true;
                 return valid ? InteractionResult.SUCCESS : InteractionResult.FAIL;
             }
-            if (stage >= 2 && stage <= 4 && FluidHelper.isWaterContainer(held)) valid = true;
+            if (stage >= 2 && stage <= 3 && FluidHelper.isWaterContainer(held)) valid = true;
             if (stage == 1 && hasGrate && isTop && kiln.isKilnLoadable(held)) valid = true;
             if (stage == 1 && hasGrate && isTop && held.isEmpty() && !player.isShiftKeyDown() && kiln.getGreenwareCount() > 0) valid = true;
             if (stage == 1 && hasGrate && isTop && held.is(ModItems.KILN_LID_ITEM.get())) valid = true;
             if (stage == 1 && !hasGrate && isTop && held.is(ModItems.GRATE_BLOCK_ITEM.get())) valid = true;
             if (stage == 3 && isTop && held.isEmpty() && !player.isShiftKeyDown()) valid = true;
-            if ((stage >= 2 && stage <= 4) && player.isShiftKeyDown() && held.isEmpty()) valid = true;
+            if (isTop && player.isShiftKeyDown() && held.isEmpty() && stage >= 1) valid = true;
+            BlockState lidAbove = level.getBlockState(pos.above());
+            if (KilnLidBlock.isAnyBrick(held) && lidAbove.is(ModBlocks.KILN_LID.get())
+                    && lidAbove.getValue(KilnLidBlock.BRICK) == 0) valid = true;
+            if (WoodenTongsItem.isTongs(held) && lidAbove.is(ModBlocks.KILN_LID.get())
+                    && lidAbove.getValue(KilnLidBlock.BRICK) == 0
+                    && stage >= 2 && stage <= 3) valid = true;
             return valid ? InteractionResult.SUCCESS : InteractionResult.PASS;
         }
 
-        // ========== 浇水冷却（优先级高于放置水方块） ==========
-        if (stage >= 2 && stage <= 4 && kiln.ignited && FluidHelper.isWaterContainer(held)) {
-            if (stage < 4) {
-                level.setBlock(pos, state.setValue(STAGE, 4), 3);
+        // ========== 手持砖点窑体：等价于点盖子塞窑门 ==========
+        // 窑门那条窄沿不好瞄准，直接点窑侧壁/正面更顺手。
+        if (KilnLidBlock.isAnyBrick(held)) {
+            BlockPos lidPos = pos.above();
+            BlockState lidState = level.getBlockState(lidPos);
+            if (lidState.is(ModBlocks.KILN_LID.get()) && lidState.getValue(KilnLidBlock.BRICK) == 0) {
+                return KilnLidBlock.plugBrick(level, lidPos, lidState, player, held);
             }
-            kiln.coolDownTicks = Math.max(kiln.coolDownTicks, PitKilnBlockEntity.COOL_DOWN_REQUIRED - 200);
-            kiln.temperature = Math.max(PitKilnBlockEntity.ROOM_TEMPERATURE, kiln.temperature - 300);
-            FluidHelper.drainWaterAndReturnContainer(held, player, hand);
-            level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
-            level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.8F, 1.2F);
-            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.water_cooled"), true);
+        }
+
+        // ========== 手持夹钳点窑体：等价于点窑门夹成品 ==========
+        // 窑门在盖子前沿，命中面太小；夹钳直接点窑体就能伸进去夹。
+        if (WoodenTongsItem.isTongs(held) && stage >= 2 && stage <= 3) {
+            BlockPos lidPos = pos.above();
+            BlockState lidState = level.getBlockState(lidPos);
+            if (lidState.is(ModBlocks.KILN_LID.get()) && lidState.getValue(KilnLidBlock.BRICK) == 0) {
+                return KilnLidBlock.takeFiredFromDoor(level, lidPos, kiln, player,
+                        hit.getLocation().x - pos.getX(), hit.getLocation().z - pos.getZ());
+            }
+        }
+
+        // ========== 浇水灭火/降温（窑顶或火门都行）==========
+        if (canQuench(state, kiln) && FluidHelper.isWaterContainer(held)) {
+            return quench(level, pos, state, kiln, player, held, hand) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+        }
+
+        // ========== 潜行 + 空手：只看窑况（不发任何命令）==========
+        if (isTop && player.isShiftKeyDown() && held.isEmpty() && stage >= 1) {
+            PitKilnBlockEntity.showStatus(level, pos, state, kiln, player);
             return InteractionResult.SUCCESS;
         }
 
@@ -226,7 +264,7 @@ public class PitKilnBlock extends HorizontalDirectionalBlock implements EntityBl
             if (isTop && held.is(ModItems.GRATE_BLOCK_ITEM.get())) {
                 // 允许安装窑箅，继续执行下方逻辑
             } else {
-                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.grate_required"), true);
+                ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.kiln.grate_required"));
                 return InteractionResult.FAIL;
             }
         }
@@ -236,7 +274,7 @@ public class PitKilnBlock extends HorizontalDirectionalBlock implements EntityBl
             level.setBlock(pos, state.setValue(HAS_GRATE, true).setValue(STAGE, 1), 3);
             held.shrink(1);
             level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
-            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.grate_installed"), true);
+            ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.kiln.grate_installed"));
             return InteractionResult.SUCCESS;
         }
 
@@ -245,47 +283,52 @@ public class PitKilnBlock extends HorizontalDirectionalBlock implements EntityBl
             level.setBlock(pos, state.setValue(HAS_GRATE, true), 3);
             held.shrink(1);
             level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
-            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.grate_installed"), true);
+            ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.kiln.grate_installed"));
             return InteractionResult.SUCCESS;
         }
 
-        // ========== Stage 1: 装填陶坯/石灰岩 ==========
+        // ========== Stage 1: 装填陶坯/石灰岩（一次点满空槽，Shift 只放 1 个） ==========
         if (stage == 1 && isTop && kiln.isKilnLoadable(held)) {
             if (!hasGrate) {
-                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.grate_required"), true);
+                ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.kiln.grate_required"));
                 return InteractionResult.FAIL;
             }
-            int slot = getHitSlot(hit.getLocation().x - pos.getX(), hit.getLocation().z - pos.getZ());
-            if (kiln.getInventory().getStackInSlot(slot).isEmpty()) {
-                kiln.getInventory().setStackInSlot(slot, held.split(1));
-                level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
-                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.greenware_placed", kiln.getGreenwareCount()), true);
-                return InteractionResult.SUCCESS;
+            int target = getHitSlot(hit.getLocation().x - pos.getX(), hit.getLocation().z - pos.getZ());
+            if (!kiln.getInventory().getStackInSlot(target).isEmpty()) {
+                target = kiln.getEmptySlot();
             }
-            // 目标槽已有物品，尝试其他空槽
-            int fallback = kiln.getEmptySlot();
-            if (fallback >= 0) {
-                kiln.getInventory().setStackInSlot(fallback, held.split(1));
-                level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
-                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.greenware_placed", kiln.getGreenwareCount()), true);
-                return InteractionResult.SUCCESS;
+            int limit = player.isShiftKeyDown() ? 1 : 4;
+            int placed = 0;
+            while (placed < limit && !held.isEmpty()) {
+                if (target < 0 || !kiln.getInventory().getStackInSlot(target).isEmpty()) {
+                    target = kiln.getEmptySlot();
+                }
+                if (target < 0) break;
+                kiln.getInventory().setStackInSlot(target, held.split(1));
+                placed++;
+                target = -1;
             }
-            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.kiln_full"), true);
+            if (placed > 0) {
+                level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
+                ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.kiln.greenware_placed", kiln.getGreenwareCount()));
+            } else {
+                ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.kiln.kiln_full"));
+            }
             return InteractionResult.SUCCESS;
         }
 
         // ========== Stage 1: 取出陶坯 ==========
         if (stage == 1 && isTop && held.isEmpty() && !player.isShiftKeyDown() && kiln.getGreenwareCount() > 0) {
             if (!hasGrate) {
-                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.grate_required"), true);
+                ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.kiln.grate_required"));
                 return InteractionResult.FAIL;
             }
             int slot = getHitSlot(hit.getLocation().x - pos.getX(), hit.getLocation().z - pos.getZ());
             ItemStack removed = kiln.getInventory().extractItem(slot, 1, false);
             if (!removed.isEmpty()) {
-                Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, removed);
+                player.getInventory().placeItemBackInInventory(removed);
                 level.playSound(null, pos, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 0.8F, 1.0F);
-                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.greenware_removed", kiln.getGreenwareCount()), true);
+                ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.kiln.greenware_removed", kiln.getGreenwareCount()));
                 return InteractionResult.SUCCESS;
             }
         }
@@ -293,15 +336,33 @@ public class PitKilnBlock extends HorizontalDirectionalBlock implements EntityBl
         // ========== Stage 1: 封顶 ==========
         if (stage == 1 && isTop && held.is(ModItems.KILN_LID_ITEM.get())) {
             if (!hasGrate) {
-                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.grate_required"), true);
+                ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.kiln.grate_required"));
                 return InteractionResult.FAIL;
             }
             level.setBlock(pos, state.setValue(STAGE, 2), 3);
             held.shrink(1);
             BlockPos above = pos.above();
-            level.setBlock(above, ModBlocks.KILN_LID.get().defaultBlockState(), 3);
+            // 封顶时窑门是开着的；另一只手/主手还揿着耐火砖生坯就顺手把门塞上
+            BlockState lidState = ModBlocks.KILN_LID.get().defaultBlockState()
+                    .setValue(KilnLidBlock.FACING, state.getValue(FACING));
+            ItemStack doorBrick = KilnLidBlock.isAnyBrick(player.getOffhandItem())
+                    ? player.getOffhandItem()
+                    : (KilnLidBlock.isAnyBrick(player.getMainHandItem()) ? player.getMainHandItem() : ItemStack.EMPTY);
+            boolean doorBrickFired = doorBrick.is(ModItems.FIRED_BRICK.get());
+            if (!doorBrick.isEmpty()) {
+                if (!player.getAbilities().instabuild) {
+                    doorBrick.shrink(1);
+                }
+                lidState = lidState.setValue(KilnLidBlock.BRICK, 1);
+            }
+            level.setBlock(above, lidState, 3);
+            if (doorBrickFired && level.getBlockEntity(pos) instanceof PitKilnBlockEntity lidEntity) {
+                lidEntity.markDoorBrickFired();
+            }
             level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 0.8F, 0.8F);
-            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.sealed"), true);
+            ActionBarGate.notify(player, Component.translatable(doorBrick.isEmpty()
+                    ? "message.forgeborneodyssey.kiln.sealed_door_open"
+                    : "message.forgeborneodyssey.kiln.sealed"));
             return InteractionResult.SUCCESS;
         }
 
@@ -330,52 +391,7 @@ public class PitKilnBlock extends HorizontalDirectionalBlock implements EntityBl
                 case HALF -> "message.forgeborneodyssey.kiln.vent_half_closed";
                 case CLOSED -> "message.forgeborneodyssey.kiln.vent_fully_closed";
             };
-            player.displayClientMessage(Component.translatable(ventKey), true);
-            return InteractionResult.SUCCESS;
-        }
-
-        // ========== Stage 2/3/4: Shift+空手查看窑内状态 ==========
-        if ((stage >= 2 && stage <= 4) && player.isShiftKeyDown() && held.isEmpty()) {
-            String stageName = switch (stage) {
-                case 2 -> Component.translatable("message.forgeborneodyssey.kiln.stage_heating").getString();
-                case 3 -> Component.translatable("message.forgeborneodyssey.kiln.stage_high_temp").getString();
-                case 4 -> Component.translatable("message.forgeborneodyssey.kiln.stage_cooling").getString();
-                default -> Component.translatable("message.forgeborneodyssey.kiln.stage_unknown").getString();
-            };
-            int insulation = PitKilnBlockEntity.getInsulationCount(level, pos, state.getValue(FACING));
-            float insulationFactor = PitKilnBlockEntity.getInsulationFactor(insulation);
-            float effectiveMax = PitKilnBlockEntity.getInsulatedMaxTemp(insulation);
-            String insulationDesc = switch (insulation) {
-                case 4 -> Component.translatable("message.forgeborneodyssey.kiln.insulation_excellent").getString();
-                case 3 -> Component.translatable("message.forgeborneodyssey.kiln.insulation_good").getString();
-                case 2 -> Component.translatable("message.forgeborneodyssey.kiln.insulation_poor").getString();
-                case 1 -> Component.translatable("message.forgeborneodyssey.kiln.insulation_bad").getString();
-                default -> Component.translatable("message.forgeborneodyssey.kiln.insulation_terrible").getString();
-            };
-            boolean fmOpen = level.getBlockState(pos.relative(state.getValue(FACING))).is(ModBlocks.FIRE_MOUTH.get())
-                    && level.getBlockState(pos.relative(state.getValue(FACING))).getValue(FireMouthBlock.OPEN);
-            String fmDesc = fmOpen ? Component.translatable("message.forgeborneodyssey.kiln.firemouth_open").getString() : Component.translatable("message.forgeborneodyssey.kiln.firemouth_closed").getString();
-            String ventDesc = switch (vent) {
-                case OPEN -> Component.translatable("message.forgeborneodyssey.kiln.vent_full_open").getString();
-                case HALF -> Component.translatable("message.forgeborneodyssey.kiln.vent_half_closed").getString();
-                case CLOSED -> Component.translatable("message.forgeborneodyssey.kiln.vent_fully_closed").getString();
-            };
-            float oxyDelta = PitKilnBlockEntity.getOxygenDelta(vent, fmOpen);
-            String oxyTrend = oxyDelta > 0 ? "§a↑+" + String.format("%.1f", oxyDelta) : oxyDelta < 0 ? "§c↓" + String.format("%.1f", oxyDelta) : "§7→0";
-            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.status_header"), false);
-            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.status_line1",
-                    stageName,
-                    String.format("%.0f", kiln.temperature),
-                    String.format("%.0f", kiln.peakTemperature)), false);
-            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.status_line2",
-                    kiln.fuelStack, kiln.oxygenAccumulator, oxyTrend, kiln.highTempTicks), false);
-            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.status_line3",
-                    fmDesc, ventDesc, insulation, insulationDesc,
-                    String.format("%.0f", insulationFactor * 100),
-                    String.format("%.0f", effectiveMax)), false);
-            if (stage == 4) {
-                player.displayClientMessage(Component.translatable("message.forgeborneodyssey.kiln.status_cooling_progress", kiln.coolDownTicks, PitKilnBlockEntity.COOL_DOWN_REQUIRED), false);
-            }
+            ActionBarGate.notify(player, Component.translatable(ventKey));
             return InteractionResult.SUCCESS;
         }
 
@@ -383,15 +399,50 @@ public class PitKilnBlock extends HorizontalDirectionalBlock implements EntityBl
     }
 
     /**
+     * 高温期取件已改到窑顶盖的窑门上（KilnLidBlock），这里不再处理。
+     */
+
+    /**
      * 根据点击位置计算槽位索引（与渲染器 GREENWARE_POSITIONS 布局一致）
      */
-    private static int getHitSlot(double hitX, double hitZ) {
+    public static int getHitSlot(double hitX, double hitZ) {
         boolean right = hitX >= 0.5D;
         boolean back = hitZ >= 0.5D;
         if (right && back) return 3;
         if (right) return 1;
         if (back) return 2;
         return 0;
+    }
+
+    /**
+     * 能不能沏：窑已封顶（STAGE2/3）且还有火或还热着。
+     * 允许「火已灭但窑还烫」时沏，这样中途反悔、想赶紧降温取件也有路。
+     */
+    public static boolean canQuench(BlockState state, PitKilnBlockEntity kiln) {
+        if (kiln == null) return false;
+        int stage = state.getValue(STAGE);
+        if (stage != 2 && stage != 3) return false;
+        return kiln.ignited || kiln.temperature > 150.0F;
+    }
+
+    /**
+     * 沏水灭火：燃料清零、火头熄掉、温度降 300℃（不低于室温）。
+     * 窑顶和火门共用这一个入口，免得两处各写一套。
+     * @return 是否真的沏了（手里不是水容器时返回 false，不消耗物品）
+     */
+    public static boolean quench(Level level, BlockPos pos, BlockState state, PitKilnBlockEntity kiln,
+                                 Player player, ItemStack held, InteractionHand hand) {
+        if (kiln == null || !FluidHelper.isWaterContainer(held)) return false;
+        kiln.fuelStack = 0;
+        kiln.fuelBurnTicks = 0;
+        kiln.ignited = false;
+        kiln.temperature = Math.max(PitKilnBlockEntity.ROOM_TEMPERATURE, kiln.temperature - 300);
+        kiln.setChanged();
+        FluidHelper.drainWaterAndReturnContainer(held, player, hand);
+        level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.8F, 1.2F);
+        ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.kiln.water_cooled"));
+        return true;
     }
 
     @Override
@@ -412,18 +463,8 @@ public class PitKilnBlock extends HorizontalDirectionalBlock implements EntityBl
                     }
                 }
             }
-            int stage = state.getValue(STAGE);
-            if (stage >= 2) {
-                Direction facing = state.getValue(FACING);
-                BlockPos fireMouthPos = pos.relative(facing);
-                if (level.getBlockState(fireMouthPos).is(ModBlocks.FIRE_MOUTH.get())) {
-                    level.destroyBlock(fireMouthPos, false);
-                }
-                BlockPos lidPos = pos.above();
-                if (level.getBlockState(lidPos).is(ModBlocks.KILN_LID.get())) {
-                    level.destroyBlock(lidPos, false);
-                }
-            }
+            // 窑体被拆时不再连带销毁窑门与窑盖：它们各自检查支撑、自己掉落成物品
+            // （以前是 destroyBlock(..., false)，整座窑一起消失、一样东西都不掉）。
         }
         super.onRemove(state, level, pos, newState, isMoving);
     }

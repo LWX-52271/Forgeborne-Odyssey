@@ -29,24 +29,11 @@ public class NaturalMetalBiomeModifiers {
     }
     
     public static void bootstrap(BootstapContext<BiomeModifier> context) {
-        // Phase 4：自然金属散矿已下线，金/银改由石英脉矿床产出
-        if (true) return;
+        // Phase 4：金/银散矿已下线，改由石英脉矿床产出。
+        // 自然铜保留稀疏地表生成：它是新档"捡到第一块金属 → 水里淘洗成坯料"的前期入口。
         var placedFeatures = context.lookup(Registries.PLACED_FEATURE);
         var biomes = context.lookup(Registries.BIOME);
-        
-        // 为草原、森林、山地生物群系添加自然金属生成
-        context.register(ADD_NATURAL_GOLD, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
-            biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
-            HolderSet.direct(placedFeatures.getOrThrow(ModNaturalMetalPlacedFeatures.NATURAL_GOLD_PLACED)),
-            GenerationStep.Decoration.SURFACE_STRUCTURES
-        ));
-        
-        context.register(ADD_NATURAL_SILVER, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
-            biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
-            HolderSet.direct(placedFeatures.getOrThrow(ModNaturalMetalPlacedFeatures.NATURAL_SILVER_PLACED)),
-            GenerationStep.Decoration.SURFACE_STRUCTURES
-        ));
-        
+
         context.register(ADD_NATURAL_COPPER, new ForgeBiomeModifiers.AddFeaturesBiomeModifier(
             biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
             HolderSet.direct(placedFeatures.getOrThrow(ModNaturalMetalPlacedFeatures.NATURAL_COPPER_PLACED)),

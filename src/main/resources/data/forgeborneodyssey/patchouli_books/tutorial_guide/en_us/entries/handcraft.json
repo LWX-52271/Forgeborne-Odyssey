@@ -1,0 +1,32 @@
+{
+  "category": "forgeborneodyssey:basics",
+  "name": "Handcraft Panel",
+  "icon": "forgeborneodyssey:flint_knife",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "No more crafting table",
+      "text": "The crafting table is gone: you cannot place it and cannot use it. All handwork lives in the §4Handcraft§r panel.$(br2)Press §4V§r, or click the §4Handcraft§r button at the top-right of your inventory.$(br2)Nine tabs: Hafting, Binding, Sewing, Twisting, Weaving, Molding, Dividing, Washing, Building. Recipes with missing materials are sorted first."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Scroll the ingredient column",
+      "text": "Ingredients that do not fit are cut off until you drag the bar under the list left or right. The number on the right of each row is how long that step takes. A required tool is listed after the ingredients and is never consumed."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Stone mortar",
+      "text": "Pounding jobs:$(br)$(li)Grain 4x -> hulled grain + husk$(br)$(li)2 grass fiber + 1 flower 5x -> herb poultice$(br)$(li)Bone 6x -> 3 bone meal$(br)$(li)Pottery shard 4x -> grog$(br2)Several of the same item at once multiply both pounds and output. Sneak + empty hand takes the charge back."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lime pit mortar",
+      "text": "Beyond soaking hides:$(br)$(li)water + quicklime -> limewater$(br)$(li)+ sand chunk -> mortar, up to eight portions$(br)$(li)right-click with 4 rubble -> 8 paving blocks$(br)$(li)9 cobblestone coated -> 8 mortar-bound gravel blocks$(br)$(li)9 limestone rubble + 2 mortar -> one limestone block$(br2)Empty hand reports how much mortar is left."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Quern and fragments",
+      "text": "Quern and upper stone are now chiselled out on the §4Molding§r tab: seven surface cobblestone plus a stone chisel for the base, two for the upper stone.$(br2)Do not throw away metal fragments: four of the same kind plus a §4hafted stone hammer§r cold-weld back into one sheet on the Molding tab. Copper fragments can also go straight into the §4smelting furnace§r, 120 g to one charge."
+    }
+  ]
+}

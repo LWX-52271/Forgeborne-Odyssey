@@ -2,6 +2,7 @@ package com.lwx.forgeborneodyssey.entities;
 
 import com.lwx.forgeborneodyssey.core.ForgeborneOdyssey;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
+import com.lwx.forgeborneodyssey.util.ActionBarGate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -22,6 +23,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Fox;
@@ -58,12 +60,16 @@ public class CorpseEntity extends Entity {
             SynchedEntityData.defineId(CorpseEntity.class, EntityDataSerializers.FLOAT);
 
     private static final int MAX_AGE = 6000;
+    /** 空手撕尸要撕三次：第一下拿到肉与随身物品，第二下骨头，第三下脂。皮永远撕不下来。 */
+    private static final int TEAR_STAGES = 3;
     public static final int FALL_TICKS_PER_BLOCK = 2;
     private static final TagKey<Item> KNIFE_TAG = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "tools/knives"));
     public static final int FALL_DURATION_TICKS = 20;
 
     private CompoundTag cachedNbt = null;
     private int age = 0;
+    /** 已被徒手撕开几道（0=完整，3=掏空）。带在身上存档，读档后不会白送一次整皮。 */
+    private int tearStage = 0;
 
     public CorpseEntity(EntityType<? extends CorpseEntity> entityType, Level level) {
         super(entityType, level);
@@ -167,6 +173,7 @@ public class CorpseEntity extends Entity {
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         this.age = tag.getInt("Age");
+        this.tearStage = tag.getInt("TearStage");
         if (tag.contains("EntityTypeId")) {
             this.entityData.set(DATA_ENTITY_TYPE_ID, tag.getString("EntityTypeId"));
         }
@@ -191,6 +198,7 @@ public class CorpseEntity extends Entity {
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         tag.putInt("Age", age);
+        tag.putInt("TearStage", tearStage);
         tag.putString("EntityTypeId", this.entityData.get(DATA_ENTITY_TYPE_ID));
         tag.putString("EntityNbt", this.entityData.get(DATA_ENTITY_NBT));
         tag.putFloat("SpawnDeathYRot", this.entityData.get(DATA_SPAWN_DEATH_YROT));
@@ -261,7 +269,7 @@ public class CorpseEntity extends Entity {
 
         if (heldItem.isEmpty()) {
             if (!this.level().isClientSide) {
-                harvestWithBareHands(player);
+                tearWithBareHands(player);
             }
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
@@ -269,10 +277,18 @@ public class CorpseEntity extends Entity {
         return InteractionResult.PASS;
     }
 
-    private void dropLootTableItems(Player player, boolean reduceDrops) {
+    /**
+     * 只 roll 原版战利品表（肉、羽毛……），并且用 Raw 版本绕开 Forge 全局战利品修改器：
+     * 生皮与脂由本类按部位单独给，否则修改器与本类各发一份，同一具尸体收两遍。
+     * 皮革（minecraft:leather）始终不给——模组的皮革链路是 生皮→刮皮→浸灰→鞣制。
+     *
+     * @return 掉出的物品堆数
+     */
+    @SuppressWarnings("deprecation")
+    private int dropLootTableItems(Player player, boolean reduceDrops) {
         EntityType<?> entityType = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(getDeadEntityTypeId()));
         if (entityType == null) {
-            return;
+            return 0;
         }
 
         CompoundTag nbt = getEntityNbt();
@@ -284,67 +300,73 @@ public class CorpseEntity extends Entity {
             lootTableId = entityType.getDefaultLootTable();
         }
         if (lootTableId == null) {
-            return;
+            return 0;
         }
 
         LootTable lootTable = this.level().getServer().getLootData().getLootTable(lootTableId);
 
         Entity dummy = entityType.create(this.level());
-        if (dummy != null) {
-            CompoundTag cleanedNbt = nbt.copy();
-            String[] keysToRemove = {"Pos", "Motion", "Rotation", "FallDistance", "Fire",
-                "OnGround", "UUID", "Air", "Passengers", "Leash",
-                "HurtTime", "HurtByTimestamp", "DeathTime", "Health",
-                "DeathLootTable", "DeathLootTableSeed"};
-            for (String key : keysToRemove) {
-                cleanedNbt.remove(key);
-            }
-            try {
-                dummy.load(cleanedNbt);
-            } catch (Exception e) {
-                ForgeborneOdyssey.LOGGER.warn("Failed to load NBT into corpse dummy entity", e);
-            }
-
-            dummy.setPos(this.getX(), this.getY(), this.getZ());
-            LootParams params = new LootParams.Builder((ServerLevel) this.level())
-                    .withParameter(LootContextParams.THIS_ENTITY, dummy)
-                    .withParameter(LootContextParams.ORIGIN, this.position())
-                    .withParameter(LootContextParams.DAMAGE_SOURCE, this.damageSources().playerAttack(player))
-                    .withOptionalParameter(LootContextParams.KILLER_ENTITY, player)
-                    .withOptionalParameter(LootContextParams.DIRECT_KILLER_ENTITY, player)
-                    .withOptionalParameter(LootContextParams.LAST_DAMAGE_PLAYER, player)
-                    .withLuck(player.getLuck())
-                    .create(LootContextParamSets.ENTITY);
-
-            for (ItemStack drop : lootTable.getRandomItems(params)) {
-                if (drop.is(Items.LEATHER)) {
-                    continue;
-                }
-                if (reduceDrops) {
-                    // 空手处理：约一半的掉落不会出现
-                    if (this.random.nextInt(2) == 0) {
-                        continue;
-                    }
-                    if (drop.getCount() > 1) {
-                        drop.setCount(Math.max(1, drop.getCount() / 2));
-                    }
-                }
-                this.spawnAtLocation(drop);
-            }
-            dummy.discard();
+        if (dummy == null) {
+            return 0;
         }
+
+        CompoundTag cleanedNbt = nbt.copy();
+        String[] keysToRemove = {"Pos", "Motion", "Rotation", "FallDistance", "Fire",
+            "OnGround", "UUID", "Air", "Passengers", "Leash",
+            "HurtTime", "HurtByTimestamp", "DeathTime", "Health",
+            "DeathLootTable", "DeathLootTableSeed"};
+        for (String key : keysToRemove) {
+            cleanedNbt.remove(key);
+        }
+        try {
+            dummy.load(cleanedNbt);
+        } catch (Exception e) {
+            ForgeborneOdyssey.LOGGER.warn("Failed to load NBT into corpse dummy entity", e);
+        }
+
+        dummy.setPos(this.getX(), this.getY(), this.getZ());
+        LootParams params = new LootParams.Builder((ServerLevel) this.level())
+                .withParameter(LootContextParams.THIS_ENTITY, dummy)
+                .withParameter(LootContextParams.ORIGIN, this.position())
+                .withParameter(LootContextParams.DAMAGE_SOURCE, this.damageSources().playerAttack(player))
+                .withOptionalParameter(LootContextParams.KILLER_ENTITY, player)
+                .withOptionalParameter(LootContextParams.DIRECT_KILLER_ENTITY, player)
+                .withOptionalParameter(LootContextParams.LAST_DAMAGE_PLAYER, player)
+                .withLuck(player.getLuck())
+                .create(LootContextParamSets.ENTITY);
+
+        int[] dropped = {0};
+        lootTable.getRandomItemsRaw(params, drop -> {
+            if (drop.is(Items.LEATHER)) {
+                return;
+            }
+            if (reduceDrops) {
+                // 空手撕：约一半的东西拽不下来，整堆的再减半
+                if (this.random.nextInt(2) == 0) {
+                    return;
+                }
+                if (drop.getCount() > 1) {
+                    drop.setCount(Math.max(1, drop.getCount() / 2));
+                }
+            }
+            this.spawnAtLocation(drop);
+            dropped[0]++;
+        });
+        dummy.discard();
+        return dropped[0];
     }
 
-    private void dropEquipment(boolean reduceDrops) {
+    private int dropEquipment(boolean reduceDrops) {
         CompoundTag nbt = getEntityNbt();
 
-        dropInventoryList(nbt, "HandItems", reduceDrops);
-        dropInventoryList(nbt, "ArmorItems", reduceDrops);
+        return dropInventoryList(nbt, "HandItems", reduceDrops)
+                + dropInventoryList(nbt, "ArmorItems", reduceDrops);
     }
 
-    private void dropInventoryList(CompoundTag nbt, String key, boolean reduceDrops) {
-        if (!nbt.contains(key, 9)) return;
+    private int dropInventoryList(CompoundTag nbt, String key, boolean reduceDrops) {
+        if (!nbt.contains(key, 9)) return 0;
         ListTag list = nbt.getList(key, 10);
+        int dropped = 0;
         for (int i = 0; i < list.size(); i++) {
             CompoundTag itemTag = list.getCompound(i);
             ItemStack stack = ItemStack.of(itemTag);
@@ -352,7 +374,7 @@ public class CorpseEntity extends Entity {
                 continue;
             }
             if (reduceDrops) {
-                // 空手处理：装备约一半的概率不会掉落
+                // 空手搜身：装备约一半的概率不会掉落
                 if (this.random.nextInt(2) == 0) {
                     continue;
                 }
@@ -365,59 +387,116 @@ public class CorpseEntity extends Entity {
                 stack.setDamageValue(randomDamage);
             }
             this.spawnAtLocation(stack);
+            dropped++;
         }
+        return dropped;
     }
 
+    private void playHarvestSound() {
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
+                SoundEvents.PUMPKIN_CARVE, SoundSource.PLAYERS, 1.0F, 1.0F);
+    }
+
+    /**
+     * 持刀：完整一次取净。尸体要是已经被徒手撕过，生皮就取不下来了——那层皮早就烂在肉里。
+     */
     private void harvestWithKnife(Player player, ItemStack knife, InteractionHand hand) {
-        harvestCorpse(player, false);
+        playHarvestSound();
+
+        if (this.tearStage <= 0) {
+            dropLootTableItems(player, false);
+            dropEquipment(false);
+            dropHide();
+        } else {
+            ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.corpse.torn_hide"));
+        }
+
+        if (this.tearStage < 2) {
+            dropBones(false);
+        }
+        if (this.tearStage < TEAR_STAGES) {
+            dropFat(false);
+        }
+        dropExperience();
+
         knife.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
         this.discard();
     }
 
-    private void harvestWithBareHands(Player player) {
-        harvestCorpse(player, true);
-        this.discard();
+    /**
+     * 徒手：得撕三次，一次只拆一拨，而且皮永远是碎的。
+     * 第一下：战利品表（肉、羽毛……）与随身装备，各自减半；第二下：骨头；第三下：脂与经验。
+     */
+    private void tearWithBareHands(Player player) {
+        playHarvestSound();
+        this.tearStage++;
+
+        if (this.tearStage == 1) {
+            int things = dropLootTableItems(player, true) + dropEquipment(true);
+            ActionBarGate.notify(player, Component.translatable(
+                    "message.forgeborneodyssey.corpse.tear_meat", things, this.tearStage, TEAR_STAGES));
+        } else if (this.tearStage == 2) {
+            int things = dropBones(true);
+            ActionBarGate.notify(player, Component.translatable(
+                    "message.forgeborneodyssey.corpse.tear_bone", things, this.tearStage, TEAR_STAGES));
+        } else {
+            int things = dropFat(true);
+            dropExperience();
+            ActionBarGate.notify(player, Component.translatable(
+                    "message.forgeborneodyssey.corpse.tear_fat", things, this.tearStage, TEAR_STAGES));
+            this.discard();
+        }
     }
 
-    private void harvestCorpse(Player player, boolean reduceDrops) {
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PUMPKIN_CARVE, SoundSource.PLAYERS, 1.0F, 1.0F);
-        dropLootTableItems(player, reduceDrops);
-        dropEquipment(reduceDrops);
-
+    /** 经验按杀死时存下的灵魂算，用什么工具取都是全额。 */
+    private void dropExperience() {
         CompoundTag nbt = getEntityNbt();
-        if (nbt.contains("CorpseStoredXp", 3)) {
-            int xp = nbt.getInt("CorpseStoredXp");
-            if (xp > 0) {
-                if (reduceDrops) {
-                    xp = Math.max(1, xp / 2);
-                }
-                net.minecraft.world.entity.ExperienceOrb.award((ServerLevel) this.level(), this.position(), xp);
-            }
+        if (!nbt.contains("CorpseStoredXp", 3)) {
+            return;
         }
-
-        String typeId = getDeadEntityTypeId();
-
-        if (isMeatAnimal(typeId)) {
-            int fatCount = this.random.nextInt(2) + 1;
-            if (reduceDrops) {
-                fatCount = (fatCount + 1) / 2;
-            }
-            this.spawnAtLocation(new ItemStack(ModItems.ANIMAL_FAT.get(), fatCount));
-
-            int boneCount = this.random.nextInt(3) + 1;
-            if (reduceDrops) {
-                boneCount = (boneCount + 1) / 2;
-            }
-            this.spawnAtLocation(new ItemStack(Items.BONE, boneCount));
+        int xp = nbt.getInt("CorpseStoredXp");
+        if (xp > 0) {
+            ExperienceOrb.award((ServerLevel) this.level(), this.position(), xp);
         }
+    }
 
-        if (isHideAnimal(typeId)) {
-            int count = this.random.nextInt(3) + 1;
-            if (reduceDrops) {
-                count = (count + 1) / 2;
-            }
-            this.spawnAtLocation(new ItemStack(ModItems.RAWHIDE.get(), count));
+    /** 生皮的唯一来源：只有完整尸体上的那层皮能整张剥下。 */
+    private void dropHide() {
+        if (!isHideAnimal(getDeadEntityTypeId())) {
+            return;
         }
+        int count = this.random.nextInt(3) + 1;
+        this.spawnAtLocation(new ItemStack(ModItems.RAWHIDE.get(), count));
+    }
+
+    private int dropBones(boolean reduceDrops) {
+        if (!isMeatAnimal(getDeadEntityTypeId())) {
+            return 0;
+        }
+        int count = this.random.nextInt(3) + 1;
+        if (reduceDrops) {
+            count /= 2;
+        }
+        if (count <= 0) {
+            return 0;
+        }
+        this.spawnAtLocation(new ItemStack(Items.BONE, count));
+        return 1;
+    }
+
+    private int dropFat(boolean reduceDrops) {
+        if (!isMeatAnimal(getDeadEntityTypeId())) {
+            return 0;
+        }
+        int count = this.random.nextInt(2) + 1;
+        if (reduceDrops) {
+            count /= 2;
+        }
+        if (count <= 0) {
+            return 0;
+        }
+        this.spawnAtLocation(new ItemStack(ModItems.ANIMAL_FAT.get(), count));
+        return 1;
     }
 
     private boolean isHideAnimal(String typeId) {

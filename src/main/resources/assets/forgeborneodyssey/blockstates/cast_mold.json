@@ -1,0 +1,16 @@
+{
+	"variants": {
+		"casting=false,ready=false": {
+			"model": "forgeborneodyssey:block/cast_mold"
+		},
+		"casting=false,ready=true": {
+			"model": "forgeborneodyssey:block/cast_mold_cooled"
+		},
+		"casting=true,ready=false": {
+			"model": "forgeborneodyssey:block/cast_mold_filled"
+		},
+		"casting=true,ready=true": {
+			"model": "forgeborneodyssey:block/cast_mold_cooled"
+		}
+	}
+}

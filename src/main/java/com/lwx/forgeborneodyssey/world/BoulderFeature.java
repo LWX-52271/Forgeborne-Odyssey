@@ -88,10 +88,11 @@ public class BoulderFeature extends Feature<NoneFeatureConfiguration> {
             BlockState aboveState = level.getBlockState(abovePos);
             BlockState groundState = level.getBlockState(surfacePos);
 
-            // Phase 5（P5-3）：地表漂砾只出现在风化剖面较厚（>=5 格）的地方，
-            // 风化薄的裸岩区由露头/坡积表现，不再撒漂砾。
+            // Phase 5（P5-3）：地表漂砾只出现在有风化壳的地方，风化薄的裸岩区由露头/坡积表现。
+            // 门槛原为 5 格，后降到 3 格；玩家仍反馈「砾石难找」，现降到 2 格，
+            // 让坡脚、河滩和贫瘠平地都有机会出整块砾石（石砧的唯一来源）。
             boolean thickWeathering = GeoStrataReplacer.weatheringAt(level,
-                surfacePos.getX(), surfacePos.getZ()).totalDepth() >= 5;
+                surfacePos.getX(), surfacePos.getZ()).totalDepth() >= 2;
 
             if (surfacePos.getY() >= 60 && thickWeathering &&
                 (aboveState.isAir() || aboveState.canBeReplaced()) &&
@@ -99,7 +100,8 @@ public class BoulderFeature extends Feature<NoneFeatureConfiguration> {
                 !groundState.is(Blocks.WATER) && !groundState.is(Blocks.LAVA)) {
 
                 boolean nearWater = hasNearbyWater(level, surfacePos);
-                if (nearWater || random.nextFloat() < 0.25f) {
+                // 水边几乎必出（河滩/湖岸的漂砾），平地 60%。
+                if (nearWater || random.nextFloat() < 0.60f) {
                     targetPos = abovePos;
                     underwater = false;
                 }
@@ -122,7 +124,42 @@ public class BoulderFeature extends Feature<NoneFeatureConfiguration> {
         }
 
         level.setBlock(targetPos, boulderState, 2);
+
+        // 三成概率在附近补一两块，形成一眼能认出的「砾石滩」，而不是孤零零一块。
+        if (!underwater && random.nextFloat() < 0.30f) {
+            placeCluster(level, targetPos, random);
+        }
         return true;
+    }
+
+    /** 在主砾石周围 3 格内补放 1-2 块同类砾石（同一片风化壳上，形态与主块一致）。 */
+    private void placeCluster(WorldGenLevel level, BlockPos center, RandomSource random) {
+        int extra = 1 + random.nextInt(2);
+        for (int i = 0; i < extra; i++) {
+            int dx = random.nextInt(7) - 3;
+            int dz = random.nextInt(7) - 3;
+            if (dx == 0 && dz == 0) {
+                continue;
+            }
+            BlockPos surfacePos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                center.offset(dx, 0, dz));
+            if (Math.abs(surfacePos.getY() - center.getY()) > 2) {
+                continue;
+            }
+            BlockPos placePos = surfacePos.above();
+            BlockState aboveState = level.getBlockState(placePos);
+            BlockState groundState = level.getBlockState(surfacePos);
+            if (!(aboveState.isAir() || aboveState.canBeReplaced())) {
+                continue;
+            }
+            if (!groundState.isSolid() || groundState.is(Blocks.WATER) || groundState.is(Blocks.LAVA)) {
+                continue;
+            }
+            BlockState state = getBoulderState(level, surfacePos, random).setValue(
+                com.lwx.forgeborneodyssey.blocks.BoulderBlock.FACING,
+                Direction.Plane.HORIZONTAL.getRandomDirection(random));
+            level.setBlock(placePos, state, 2);
+        }
     }
 
     private boolean hasNearbyWater(WorldGenLevel level, BlockPos pos) {

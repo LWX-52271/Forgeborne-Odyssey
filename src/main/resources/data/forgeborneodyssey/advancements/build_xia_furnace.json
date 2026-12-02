@@ -1,0 +1,28 @@
+{
+  "parent": "forgeborneodyssey:bronze_age",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:xia_furnace"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.build_xia_furnace.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.build_xia_furnace.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "build": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "build"
+    ]
+  ]
+}

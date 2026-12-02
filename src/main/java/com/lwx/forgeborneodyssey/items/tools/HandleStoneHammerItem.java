@@ -62,14 +62,8 @@ public class HandleStoneHammerItem extends SwordItem {
         
         // 检查是否即将损坏
         if (attacker instanceof Player player && stack.getDamageValue() >= stack.getMaxDamage() - 1) {
-            // 给玩家碎石（带柄石锤给更多碎石）
-            ItemStack gravel = new ItemStack(ModItems.GRAVEL.get(), 3);
-            if (!player.getInventory().add(gravel)) {
-                player.drop(gravel, false);
-            }
-            
-            // 显示提示消息
-            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.hammer_broken_to_gravel"), true);
+            // 碎石那件物品已经删了（石头碎了掉的是各种碎片），这里只报一句锤子快散架了
+            player.displayClientMessage(Component.translatable("message.forgeborneodyssey.hammer_worn_out"), true);
             
             // 重置耐久度，防止完全损坏
             stack.setDamageValue(stack.getMaxDamage() - 2);

@@ -1,6 +1,8 @@
 package com.lwx.forgeborneodyssey.events;
 
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
+import com.lwx.forgeborneodyssey.geology.ModGeoBlocks;
+import com.lwx.forgeborneodyssey.geology.RockClass;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -59,12 +61,12 @@ public class ContactMetamorphismHandler {
         INTRUSIVE_ROCKS.add(Blocks.POLISHED_GRANITE);
         INTRUSIVE_ROCKS.add(Blocks.POLISHED_DIORITE);
         INTRUSIVE_ROCKS.add(Blocks.POLISHED_ANDESITE);
-        INTRUSIVE_ROCKS.add(ModBlocks.GABBRO_BLOCK.get());
+        INTRUSIVE_ROCKS.add(ModGeoBlocks.getBlock(RockClass.GABBRO));
 
         // 碳酸盐岩
-        CARBONATE_ROCKS.add(ModBlocks.LIMESTONE_BLOCK.get());
+        CARBONATE_ROCKS.add(ModGeoBlocks.getBlock(RockClass.LIMESTONE));
         CARBONATE_ROCKS.add(ModBlocks.POLISHED_LIMESTONE_BLOCK.get());
-        CARBONATE_ROCKS.add(ModBlocks.MARBLE_BLOCK.get());
+        CARBONATE_ROCKS.add(ModGeoBlocks.getBlock(RockClass.MARBLE));
     }
 
     /**

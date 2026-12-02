@@ -69,6 +69,7 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -100,7 +101,7 @@ public class ClientForgeEventHandler {
         if (!mc.player.isShiftKeyDown()) return;
 
         ItemStack held = mc.player.getMainHandItem();
-        if (!(held.is(ModItems.FLINT_SHOVEL.get()) || held.is(ModItems.CRUDE_FLINT_SHOVEL.get()))) return;
+        if (!isShovel(held)) return;
 
         HitResult hit = mc.hitResult;
         if (hit == null || hit.getType() != HitResult.Type.BLOCK) return;
@@ -161,7 +162,7 @@ public class ClientForgeEventHandler {
         BlockPos pos = event.getHitVec().getBlockPos();
         BlockState state = event.getLevel().getBlockState(pos);
 
-        if ((held.is(ModItems.FLINT_SHOVEL.get()) || held.is(ModItems.CRUDE_FLINT_SHOVEL.get()))
+        if (isShovel(held)
                 && player.isShiftKeyDown()
                 && isDirtLike(state)) {
             if (pitDigStartTime == 0) {
@@ -170,6 +171,13 @@ public class ClientForgeEventHandler {
         } else {
             pitDigStartTime = 0;
         }
+    }
+
+    /** 客户端提示与服务端同口径：三把模组铲都算，原版铁铲不算。 */
+    private static boolean isShovel(ItemStack stack) {
+        return stack.is(ModItems.FLINT_SHOVEL.get())
+                || stack.is(ModItems.CRUDE_FLINT_SHOVEL.get())
+                || stack.is(ModItems.POLISHED_STONE_SHOVEL.get());
     }
 
     private static boolean isDirtLike(BlockState state) {
@@ -247,6 +255,17 @@ public class ClientForgeEventHandler {
         }
     }
 
+    /** 应力/火裂覆盖层的扫描半径（格）。 */
+    private static final int STRESS_SCAN_RADIUS = 16;
+    /** 扫描间隔（tick）：覆盖层只是视觉提示，1 秒重扫一次就够。 */
+    private static final int STRESS_SCAN_INTERVAL_TICKS = 20;
+    /** 玩家走出这个距离就立刻重扫。 */
+    private static final int STRESS_SCAN_MOVE_RESET = 8;
+    private static long stressScanGameTime = Long.MIN_VALUE;
+    private static BlockPos stressScanCenter = null;
+    private static final List<BlockPos> stressRockHits = new ArrayList<>();
+    private static final List<BlockPos> stressBlockHits = new ArrayList<>();
+
     private static void renderStressOverlays(RenderLevelStageEvent event) {
         Minecraft mc = Minecraft.getInstance();
         Level level = mc.level;
@@ -255,53 +274,67 @@ public class ClientForgeEventHandler {
             return;
         }
 
-        BlockPos playerPos = mc.player.blockPosition();
-        int renderDistance = 16;
+        refreshStressScan(level, mc.player.blockPosition());
 
-        Set<BlockPos> positionsToRender = new HashSet<>();
+        PoseStack poseStack = event.getPoseStack();
 
-        for (int x = -renderDistance; x <= renderDistance; x++) {
-            for (int y = -renderDistance; y <= renderDistance; y++) {
-                for (int z = -renderDistance; z <= renderDistance; z++) {
-                    BlockPos pos = playerPos.offset(x, y, z);
-                    Block block = level.getBlockState(pos).getBlock();
+        for (BlockPos pos : stressRockHits) {
+            float heat = FireCrackMiningHandler.getClientHeat(pos);
+            float stress = VanillaBlockStressManager.getStress(level, pos);
+            renderHeatOverlay(poseStack, pos, heat, stress, level);
+        }
 
+        for (BlockPos pos : stressBlockHits) {
+            if (level.getBlockEntity(pos) instanceof StressBlockEntity stressEntity) {
+                float heat = FireCrackMiningHandler.getClientHeat(pos);
+                renderStressBlockCrack(poseStack, pos, stressEntity, heat, level);
+            }
+        }
+
+        renderPlasterOverlay(poseStack, level);
+    }
+
+    /**
+     * 重扫附近的应力/火裂目标。
+     *
+     * <p>以前是每帧两趟 33×33×33 的全量扫描：约 7.2 万次 {@code getBlockState}
+     * 加 7.2 万个 {@link BlockPos} 分配，手机上直接把帧率吃掉。改成每 20 tick 扫一趟、
+     * 两趟合并成一趟、用可变坐标不再分配。</p>
+     */
+    private static void refreshStressScan(Level level, BlockPos center) {
+        long gameTime = level.getGameTime();
+        boolean due = stressScanGameTime == Long.MIN_VALUE
+            || gameTime - stressScanGameTime >= STRESS_SCAN_INTERVAL_TICKS;
+        if (!due && stressScanCenter != null && stressScanCenter.distManhattan(center) < STRESS_SCAN_MOVE_RESET) {
+            return;
+        }
+
+        stressScanGameTime = gameTime;
+        stressScanCenter = center.immutable();
+        stressRockHits.clear();
+        stressBlockHits.clear();
+
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int x = -STRESS_SCAN_RADIUS; x <= STRESS_SCAN_RADIUS; x++) {
+            for (int y = -STRESS_SCAN_RADIUS; y <= STRESS_SCAN_RADIUS; y++) {
+                for (int z = -STRESS_SCAN_RADIUS; z <= STRESS_SCAN_RADIUS; z++) {
+                    cursor.setWithOffset(center, x, y, z);
+                    Block block = level.getBlockState(cursor).getBlock();
+
+                    if (block instanceof StressBlock) {
+                        stressBlockHits.add(cursor.immutable());
+                        continue;
+                    }
                     if (!VanillaBlockStressManager.isVanillaRockOrOre(block)) {
                         continue;
                     }
-
-                    float heat = FireCrackMiningHandler.getClientHeat(pos);
-                    float stress = VanillaBlockStressManager.getStress(level, pos);
-
-                    if (heat >= 30f || stress > 0f) {
-                        positionsToRender.add(pos);
+                    if (FireCrackMiningHandler.getClientHeat(cursor) >= 30f
+                            || VanillaBlockStressManager.getStress(level, cursor) > 0f) {
+                        stressRockHits.add(cursor.immutable());
                     }
                 }
             }
         }
-
-        for (BlockPos pos : positionsToRender) {
-            float heat = FireCrackMiningHandler.getClientHeat(pos);
-            float stress = VanillaBlockStressManager.getStress(level, pos);
-            renderHeatOverlay(event.getPoseStack(), pos, heat, stress, level);
-        }
-
-        for (int x = -renderDistance; x <= renderDistance; x++) {
-            for (int y = -renderDistance; y <= renderDistance; y++) {
-                for (int z = -renderDistance; z <= renderDistance; z++) {
-                    BlockPos pos = playerPos.offset(x, y, z);
-                    if (!(level.getBlockState(pos).getBlock() instanceof StressBlock)) {
-                        continue;
-                    }
-                    if (level.getBlockEntity(pos) instanceof StressBlockEntity stressEntity) {
-                        float heat = FireCrackMiningHandler.getClientHeat(pos);
-                        renderStressBlockCrack(event.getPoseStack(), pos, stressEntity, heat, level);
-                    }
-                }
-            }
-        }
-
-        renderPlasterOverlay(event.getPoseStack(), level);
     }
 
     private static void renderSlingOrbit(RenderLevelStageEvent event) {

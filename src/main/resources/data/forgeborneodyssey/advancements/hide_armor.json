@@ -1,0 +1,41 @@
+{
+  "parent": "forgeborneodyssey:hide_tanning",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:hide_chestplate"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.hide_armor.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.hide_armor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_hide_armor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:hide_helmet",
+              "forgeborneodyssey:hide_chestplate",
+              "forgeborneodyssey:hide_leggings",
+              "forgeborneodyssey:hide_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_hide_armor"
+    ]
+  ]
+}

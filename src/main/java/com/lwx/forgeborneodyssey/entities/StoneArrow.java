@@ -11,6 +11,7 @@ public class StoneArrow extends ModArrow {
 
     private static final float BASE_DAMAGE = 2.0F;
     private static final float RECOVERY_CHANCE = 0.8F;
+    /** 拾取物。 */
     private static final ItemStack PICKUP_ITEM = new ItemStack(ModItems.STONE_ARROW.get());
 
     public StoneArrow(EntityType<? extends StoneArrow> entityType, Level level) {

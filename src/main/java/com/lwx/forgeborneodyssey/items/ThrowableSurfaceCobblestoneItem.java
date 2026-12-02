@@ -2,15 +2,12 @@ package com.lwx.forgeborneodyssey.items;
 
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
 import com.lwx.forgeborneodyssey.entities.ThrownSurfaceCobblestone;
-import com.lwx.forgeborneodyssey.quality.QualityHelper;
-import com.lwx.forgeborneodyssey.util.KnappingProficiency;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -19,13 +16,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import javax.annotation.Nullable;
 import java.util.List;
-import java.util.Random;
 
 /**
  * 可投掷的地表圆石物品
@@ -51,14 +48,15 @@ public class ThrowableSurfaceCobblestoneItem extends BlockItem {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
-        // 仅主手使用时才检查副手是否持有地表圆石进行敲击
+        // 主手一块、副手也一块：右键开敲石面板（面板里选器物、确认，才真的开敲）
         if (hand == InteractionHand.MAIN_HAND) {
             ItemStack offhandStack = player.getOffhandItem();
             if (!offhandStack.isEmpty() && offhandStack.is(ModItems.SURFACE_COBBLESTONE_BLOCK_ITEM.get())) {
-                if (!level.isClientSide) {
-                    performKnapping(level, player, stack, offhandStack);
+                if (level.isClientSide) {
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                            () -> com.lwx.forgeborneodyssey.client.ClientKnapping::openPanel);
                 }
-                return InteractionResultHolder.success(stack);
+                return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
             }
         }
 
@@ -104,97 +102,6 @@ public class ThrowableSurfaceCobblestoneItem extends BlockItem {
         
         player.awardStat(Stats.ITEM_USED.get(this));
         return InteractionResultHolder.success(stack);
-    }
-
-    private static final Random KNAPPING_RANDOM = new Random();
-
-    private void performKnapping(Level level, Player player, ItemStack mainHandStack, ItemStack offhandStack) {
-        // 读取双手圆石重量（消耗前）
-        double mainWeight = QualityHelper.hasWeight(mainHandStack)
-                ? QualityHelper.getWeightGrams(mainHandStack) : -1;
-        double offWeight = QualityHelper.hasWeight(offhandStack)
-                ? QualityHelper.getWeightGrams(offhandStack) : -1;
-
-        // 消耗双手各一个地表圆石
-        if (!player.getAbilities().instabuild) {
-            mainHandStack.shrink(1);
-            offhandStack.shrink(1);
-        }
-
-        // 播放敲击音效
-        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.STONE_BREAK, SoundSource.PLAYERS, 0.8f, 0.8f + KNAPPING_RANDOM.nextFloat() * 0.4f);
-
-        // 必然获得产物（碎片为主，工具稀有）
-        float roll = KNAPPING_RANDOM.nextFloat();
-        float toolChance = KnappingProficiency.getToolChance(player);
-        KnappingProficiency.addProficiency(player);
-
-        if (roll < (1.0f - toolChance)) {
-            // 燧石片：2-3个，各自独立重量
-            int count = 2 + KNAPPING_RANDOM.nextInt(2);
-
-            double totalWeight;
-            if (mainWeight > 0 && offWeight > 0) {
-                totalWeight = (mainWeight + offWeight) * 0.90;
-            } else if (mainWeight > 0) {
-                totalWeight = mainWeight * 0.90;
-            } else if (offWeight > 0) {
-                totalWeight = offWeight * 0.90;
-            } else {
-                totalWeight = -1;
-            }
-
-            if (totalWeight > 0) {
-                float[] ratios = new float[count];
-                float sum = 0;
-                for (int i = 0; i < count; i++) {
-                    ratios[i] = 0.5f + KNAPPING_RANDOM.nextFloat();
-                    sum += ratios[i];
-                }
-                for (int i = 0; i < count; i++) {
-                    ItemStack flake = new ItemStack(ModItems.FLINT_FLAKE.get());
-                    QualityHelper.setWeightGrams(flake, Math.max(0.01, totalWeight * ratios[i] / sum));
-                    Containers.dropItemStack(level, player.getX(), player.getY(), player.getZ(), flake);
-                }
-            } else {
-                for (int i = 0; i < count; i++) {
-                    ItemStack flake = new ItemStack(ModItems.FLINT_FLAKE.get());
-                    Containers.dropItemStack(level, player.getX(), player.getY(), player.getZ(), flake);
-                }
-            }
-            return;
-        }
-
-        // 工具：按比例分配（刀25% 铲25% 镰20% 矛30%）
-        ItemStack result = rollToolResult();
-        if (!result.isEmpty()) {
-            double toolWeight = -1;
-            if (mainWeight > 0 && offWeight > 0) {
-                toolWeight = Math.max(0.01, (mainWeight + offWeight) * 0.90);
-            } else if (mainWeight > 0) {
-                toolWeight = Math.max(0.01, mainWeight * 0.90);
-            } else if (offWeight > 0) {
-                toolWeight = Math.max(0.01, offWeight * 0.90);
-            }
-            if (toolWeight > 0) {
-                QualityHelper.setWeightGrams(result, toolWeight);
-            }
-            Containers.dropItemStack(level, player.getX(), player.getY(), player.getZ(), result);
-        }
-    }
-
-    private ItemStack rollToolResult() {
-        float toolRoll = KNAPPING_RANDOM.nextFloat();
-        if (toolRoll < 0.25f) {
-            return new ItemStack(ModItems.CRUDE_FLINT_KNIFE.get());
-        } else if (toolRoll < 0.50f) {
-            return new ItemStack(ModItems.CRUDE_FLINT_SHOVEL.get());
-        } else if (toolRoll < 0.70f) {
-            return new ItemStack(ModItems.CRUDE_FLINT_SICKLE.get());
-        } else {
-            return new ItemStack(ModItems.CRUDE_STONE_SPEAR.get());
-        }
     }
 
     @Override

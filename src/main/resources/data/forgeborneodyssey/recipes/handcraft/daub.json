@@ -1,0 +1,19 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "molding",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:raw_clay",
+      "count": 1
+    },
+    {
+      "item": "forgeborneodyssey:grass_fiber",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:daub",
+    "count": 2
+  },
+  "ticks": 60
+}

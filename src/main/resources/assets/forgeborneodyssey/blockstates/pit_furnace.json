@@ -1,0 +1,53 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "forgeborneodyssey:block/pit_furnace"
+      }
+    },
+    {
+      "when": {
+        "crucible": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/pit_furnace_crucible"
+      }
+    },
+    {
+      "when": {
+        "crucible": "true",
+        "molten": "1"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/pit_furnace_molten_1"
+      }
+    },
+    {
+      "when": {
+        "crucible": "true",
+        "molten": "2"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/pit_furnace_molten_2"
+      }
+    },
+    {
+      "when": {
+        "crucible": "true",
+        "ore": "1"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/pit_furnace_ore_1"
+      }
+    },
+    {
+      "when": {
+        "crucible": "true",
+        "ore": "2"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/pit_furnace_ore_2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "sewing",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:straw_cloth",
+      "count": 3
+    },
+    {
+      "item": "forgeborneodyssey:fiber_rope",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:straw_mat",
+    "count": 1
+  },
+  "ticks": 80,
+  "weight": 320.0
+}

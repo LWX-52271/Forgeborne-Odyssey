@@ -1,0 +1,38 @@
+{
+  "parent": "forgeborneodyssey:pit_kiln",
+  "display": {
+    "icon": {
+      "item": "forgeborneodyssey:ceramic_sling_bullet"
+    },
+    "title": {
+      "translate": "advancement.forgeborneodyssey.sling_bullet.title"
+    },
+    "description": {
+      "translate": "advancement.forgeborneodyssey.sling_bullet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_bullet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [],
+        "items": [
+          {
+            "items": [
+              "forgeborneodyssey:ceramic_sling_bullet"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_bullet"
+    ]
+  ]
+}

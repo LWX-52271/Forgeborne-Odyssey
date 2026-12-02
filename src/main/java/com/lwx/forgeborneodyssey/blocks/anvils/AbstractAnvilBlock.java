@@ -47,7 +47,10 @@ public abstract class AbstractAnvilBlock extends HorizontalDirectionalBlock impl
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction direction = context.getHorizontalDirection().getClockWise();
+        // 与砾石（BoulderBlock）保持同一套朝向约定：正面朝放置者。
+        // 石砧模型本就是砾石模型去掉顶部那层石料，两套朝向若不一致，
+        // 同一个石头「放下来 / 凿出来」会差 90°。
+        Direction direction = context.getHorizontalDirection().getOpposite();
         return this.defaultBlockState().setValue(FACING, direction);
     }
 
@@ -141,6 +144,10 @@ public abstract class AbstractAnvilBlock extends HorizontalDirectionalBlock impl
         // 检查玩家是否手持斧头且石砧上有金属片，进行弯曲操作
         ItemStack heldItem = player.getItemInHand(hand);
         if (!heldItem.isEmpty()) {
+            // 先认"样子"：手持石凿 / 燧石刀 / 燧石镞 / 骨针，在绿陶范上压出型腔
+            if (tryMoldInteraction(level, pos, player, heldItem)) {
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
             // 检查是否为斧头
             if (heldItem.canPerformAction(net.minecraftforge.common.ToolActions.AXE_DIG)) {
                 BlockEntity blockEntity = level.getBlockEntity(pos);
@@ -175,11 +182,28 @@ public abstract class AbstractAnvilBlock extends HorizontalDirectionalBlock impl
                     }
                 }
             }
-            // 检查是否为凿子且石砧上有金属针或金属槽片，进行雕刻操作
-            else if (heldItem.is(com.lwx.forgeborneodyssey.core.registration.ModItems.STONE_CHISEL.get())) {
+            // 检查是否为凿子（石凿或范铸青铜凿）且石砧上有金属针或金属槽片，进行雕刻操作
+            else if (heldItem.is(com.lwx.forgeborneodyssey.core.registration.ModItems.STONE_CHISEL.get())
+                    || heldItem.is(com.lwx.forgeborneodyssey.core.registration.ModItems.BRONZE_CHISEL.get())) {
                 BlockEntity blockEntity = level.getBlockEntity(pos);
                 if (blockEntity instanceof AnvilBlockEntity anvilBE) {
                     ItemStack storedItem = anvilBE.getStoredItem();
+                    // 石作（P5）：石块在砧上，样子得先在面板里定下来，动手时按定的样子捣
+                    if (AnvilBlockEntity.isShapeable(storedItem)) {
+                        if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                            // 抬手动作自己补：靠返回值的自动挥动在凿子这类分支上会被吃掉
+                            player.swing(hand, true);
+                            // 只有真凿下去的那一锤才扣耐久、算训练；没选样/工具不对/白挥都不动工具
+                            boolean landed = anvilBE.handleStoneShaping(serverPlayer, heldItem);
+                            if (landed) {
+                                com.lwx.forgeborneodyssey.util.PlayerStrengthManager.rewardForgingTraining(player);
+                                heldItem.hurtAndBreak(1, player, (p) -> {
+                                    p.broadcastBreakEvent(hand);
+                                });
+                            }
+                        }
+                        return InteractionResult.sidedSuccess(level.isClientSide);
+                    }
                     // 检查石砧上是否有金属针或金属槽片
                     if (!storedItem.isEmpty() && 
                         (storedItem.is(com.lwx.forgeborneodyssey.core.registration.ModItems.COPPER_PIN.get()) ||
@@ -191,6 +215,7 @@ public abstract class AbstractAnvilBlock extends HorizontalDirectionalBlock impl
                         
                         // 在服务端处理凿子雕刻逻辑
                         if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                            player.swing(hand, true);
                             anvilBE.handleChiselCarve(serverPlayer, heldItem);
                             com.lwx.forgeborneodyssey.util.PlayerStrengthManager.rewardForgingTraining(player);
                             
@@ -211,6 +236,24 @@ public abstract class AbstractAnvilBlock extends HorizontalDirectionalBlock impl
     }
     
     /**
+     * 范上的活儿：手持现成器物当模子，在绿陶范上压出型腔；毛坯的型式在范里就定了，这里只提醒一句。
+     *
+     * @return 是否接下了这一下点击
+     */
+    private static boolean tryMoldInteraction(Level level, BlockPos pos, Player player, ItemStack held) {
+        if (!(level.getBlockEntity(pos) instanceof AnvilBlockEntity anvilBE)) {
+            return false;
+        }
+        ItemStack stored = anvilBE.getStoredItem();
+
+        String form = com.lwx.forgeborneodyssey.items.BronzeCasting.formOfPattern(held);
+        if (form == null) {
+            return false;
+        }
+        return false;
+    }
+
+    /**
      * 统一的交互处理逻辑
      */
     private InteractionResult handleInteraction(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
@@ -219,6 +262,18 @@ public abstract class AbstractAnvilBlock extends HorizontalDirectionalBlock impl
         
         if (blockEntity instanceof AnvilBlockEntity anvilBE) {
             ItemStack heldItem = player.getItemInHand(hand);
+
+            // 石块上了砧：空手右键先开面板挑样子，选中之后才动手（潜行空手才是把石块取回来）
+            if (heldItem.isEmpty()
+                    && !anvilBE.getStoredItem().isEmpty()
+                    && AnvilBlockEntity.isShapeable(anvilBE.getStoredItem())
+                    && !player.isSecondaryUseActive()) {
+                if (level.isClientSide) {
+                    net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                            () -> () -> com.lwx.forgeborneodyssey.client.ClientStoneShape.open(pos));
+                }
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
             
             // 如果手中有物品且石砧为空，尝试放置物品
             if (!heldItem.isEmpty() && anvilBE.getStoredItem().isEmpty()) {
@@ -235,22 +290,10 @@ public abstract class AbstractAnvilBlock extends HorizontalDirectionalBlock impl
                     // 播放放置物品音效
                     level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_FRAME_ADD_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 0.5f, 1.0f);
                     
-                    if (placedItem.is(com.lwx.forgeborneodyssey.core.registration.ModItems.SURFACE_COBBLESTONE_BLOCK_ITEM.get())) {
-                        player.displayClientMessage(
-                                net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.anvil.place_cobblestone"),
-                                true
-                        );
-                    } else if (placedItem.is(com.lwx.forgeborneodyssey.core.registration.ModItems.FLINT_PEBBLE.get())) {
-                        player.displayClientMessage(
-                                net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.anvil.place_pebble"),
-                                true
-                        );
-                    } else {
-                        player.displayClientMessage(
-                                net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.anvil.place_item"),
-                                true
-                        );
-                    }
+                    player.displayClientMessage(
+                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.anvil.place_item", placedItem.getHoverName()),
+                            true
+                    );
                     return InteractionResult.SUCCESS;
                 }
             }
@@ -270,7 +313,7 @@ public abstract class AbstractAnvilBlock extends HorizontalDirectionalBlock impl
                 level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_FRAME_REMOVE_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 0.5f, 1.0f);
                 
                 player.displayClientMessage(
-                        net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.anvil.take_item"),
+                        net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.anvil.take_item", itemToGive.getHoverName()),
                         true
                 );
                 return InteractionResult.SUCCESS;
@@ -294,7 +337,7 @@ public abstract class AbstractAnvilBlock extends HorizontalDirectionalBlock impl
                     level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_FRAME_ROTATE_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 0.6f, 1.0f);
                     
                     player.displayClientMessage(
-                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.anvil.swap_item"),
+                            net.minecraft.network.chat.Component.translatable("message.forgeborneodyssey.anvil.swap_item", newItem.getHoverName()),
                             true
                     );
                     return InteractionResult.SUCCESS;

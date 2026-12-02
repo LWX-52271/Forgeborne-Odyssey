@@ -1,0 +1,123 @@
+{
+  "category": "forgeborneodyssey:smelting",
+  "name": "Smelting Furnace",
+  "icon": "forgeborneodyssey:crude_copper_ingot",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Roasted Ore Is Not Yet Copper",
+      "text": "Roasted ore is only loose oxide powder; the copper is still bound to oxygen.$(br2)It has to be sealed in heat with charcoal: the charcoal steals the oxygen, and the copper sinks in beads to the bottom of the crucible.$(br2)Whether you get copper at all depends on how hot the fire gets."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Build a Smelting Furnace",
+      "text": "Right-click a §4building plan§r (3 paper, charcoal, raw clay) and pick the §4smelting furnace§r from the panel: a ghost rises at your crosshair, find solid ground, line up the facing, and right-click to confirm.$(br2)No crafting table turns one out — it costs §48 daub§r (raw clay mixed with grass fibre, two per craft). Coil the mud up course by course and one squat mud furnace stands: a mouth on top for the crucible, a blow-hole in the side.$(br2)The wall is baked hard by the furnace's own fire; not a single brick goes into it."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What to Load",
+      "text": "Right-click to load, in this order:$(br2)§4The charge§r is §4weighed§r: roasted concentrate, raw sulphide, tin feed, lead feed, matte and scrap all count toward one pot of about four kilos - two portions of concentrate hardly fill it, and a full pot runs to dozens$(br2)§4charcoal§r, up to 4 (that is how long the fire lasts, not part of the charge)$(br2)§4flux§r (quicklime or sand), counted in that four kilos, one portion per four of ore$(br2)§4gray crucible§r, one$(br2)Flux helps the slag run and keeps the copper from drowning in it: one portion per four of ore is enough, and more only makes more slag. You can smelt without it, but the copper the slag keeps comes out only as prills, and you must melt those again."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What the Furnace Can Smelt: Copper",
+      "text": "Sulphide ore takes two fires; roasted concentrate takes one.$(br2)§4Raw sulphide§r (chalcopyrite, chalcocite and the like) + crucible + charcoal bed, blown to §4white heat§r → §4copper matte§r, copper and iron still held in the sulphur (weighed, four kilos to the pot; the overflow is swept out as prills).$(br2)§4Roasted concentrate§r + crucible + §4two or more§r coals (reducing), blown to red heat → a pool of §4molten crude copper§r, three or four parts in four; and a pour into a mold makes the ingots.$(br2)No crucible: only §4prills§r. Four prills in a crucible melt back into copper; lift the crucible out and pour it to make one ingot.$(br2)At most §4twelve ingots§r a heat; §4flux§r works at one part per four of charge, else only half is recovered."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What the Furnace Can Smelt: Tin and Lead",
+      "text": "Cassiterite and lead ore are already oxides, so neither needs roasting, and both melt at a lower heat than copper.$(br2)§4Cassiterite§r: concentrate counts two units, rough sand and grains one, a crude tin ingot two; two units make one §4crude tin ingot§r.$(br2)§4Roasted lead concentrate§r or a §4crude lead ingot§r: one unit, one §4crude lead ingot§r; it sinks the moment charcoal touches it.$(br2)Both spoil if over-blown: an oxidising blast burns them back into slag, so stop while they are still bright."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What the Furnace Can Smelt: Arsenic and Alloys",
+      "text": "§4Tennantite fragments§r + copper: the arsenic goes into the metal with the copper; past a fifth of the copper the whole pot is dross, and the fumes sicken anyone near.$(br2)§4Copper, tin and lead§r together give one ingot only - §4bronze§r - and the ratio is yours: eight to twelve parts of tin in a hundred is toughest, past fifteen it turns brittle; any lead makes it run and cast easily, and leaves it soft.$(br2)Bronze pieces melt back to seven from ten, ratio and all; §4copper slag§r crushed gives prills back."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Change Your Mind",
+      "text": "Loaded it wrong? Before lighting, right-click with an empty hand to lift the crucible back out (use a §4long-handled clamp§r once it is burning - short tongs work but singe your hand, bare hands cannot hold it); the concentrate spills out with it.$(br2)Before lighting, an empty-handed right-click also scoops everything right back out - what went in as grains comes back as grains, what went in as sand comes back as sand.$(br2)You can keep feeding the firebox while it burns: right-click more charcoal, up to four blocks, and each is taken up as the previous one burns out.$(br2)To stop it, press a §4shovel§r of earth over the fire mouth: the fire smothers, no more charcoal is taken up, and both the charge and the heat stay in the furnace - light it again and it carries on."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ignite and Blow",
+      "text": "Hold a §4fire drill§r and charge it at the furnace to light it.$(br2)A lit furnace is only a small fire, nowhere near hot enough. Mouth-blowing a §4ceramic blowpipe§r tops out at tin heat: the colour stops climbing at bright orange.$(br2)To melt copper, fit the vent with a §4clay tuyere and a bellows§r: right-click the vent face to set the tube, then right-click with the §4bellows on its wooden tube§r to lash it on. From then on, right-click the furnace empty-handed to press the bag - one press drives ten seconds of blast, far more than a breath.$(br2)Lighting it reports back: how many charges, how much charcoal, and roughly how long the soak will take."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bellows Bag",
+      "text": "Blowing is not puffing with your mouth - it is driving air in.$(br2)§4Tubed bellows bag§r: a hide bag sewn shut, with a clay pipe lashed into its neck - that pipe IS the tuyere, nothing else needs setting.$(br2)Using it: right-click the furnace with it to seat the pipe in the side vent and hang the bag outside; then §4right-click the furnace empty-handed§r to press one blast.$(br2)One press gives ten seconds of air; press more for more. Stop, and the fire colour drops. Mouth-blowing tops out at tin heat - copper needs the bellows. The bag is handed back when you break the furnace."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Keep the Bed Thick",
+      "text": "Never let the charcoal run thin: one block burns for about eighty seconds, and you want two or more stacked in the firebox.$(br2)A shallow bed means the blast is oxidizing: oxides will not reduce, and metal already melted burns back, so part of the charge is wasted.$(br2)Once it is orange-yellow, hold it there and stop pumping. White heat only cracks the crucible and wastes charcoal. Three or more blocks in the firebox burns visibly hotter and will push the furnace to white heat."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Read the Fire",
+      "text": "Do not look for numbers, look at the fire:$(br2)§4dull red§r - merely warm, the copper has not gathered.$(br2)§4orange-red§r - close, a few more breaths.$(br2)§4orange-yellow§r - this is the heat you want. Hold it there.$(br2)§4white§r - too far, the crucible will crack.$(br2)Sneak and right-click with an empty hand to feel how hot the wall is."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Taking the Charge",
+      "text": "The copper from this heat does not lie in the furnace as lumps: it melts to a liquid and sinks to the bottom of the crucible, with the slag floating on top.$(br2)To take it, lift the crucible out with the §4long-handled clamp§r (short tongs cannot reach it, and bare hands cannot hold it) and pour the molten copper into an ingot mold while it is still hot; when it cools, knock it out and you have a §4crude copper ingot§r. Three layers come out with it: slag on top, matte in the middle, copper at the bottom. Tip it over empty ground and they run off in that order - skim the slag, pour off the matte, and only then the copper (while the matte still sits above it, no copper will pour).$(br2)No crucible in the mouth: the copper cannot gather, and you only scrape out a few §4copper prills§r.$(br2)If the fire went out before it was done, prills are usually all you get. Patience.$(br2)Crude copper still traps slag and gas: work it on a stone anvil with a handle stone hammer until it becomes a §4copper billet§r fit for cold forging.$(br2)Note: if the pot holds raw sulphide ore, this heat gives §4matte§r, not copper. It takes a second blow to become crude copper."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Before You Pour",
+      "text": "§4Warm the mould first.§r A fresh clay mould is cold: the copper skins on its wall before it reaches the bottom, so the cavity fills only part way - a §4cold shut§r, with a seam across the ingot and a step down in quality. Set the ingot mould beside the smelting furnace while it is burning to bake it warm (within three blocks of a hot furnace it slowly heats; away from the fire it cools again).$(br2)§4Molten copper drinks gas.§r Left open in a hot crucible it takes in oxygen bit by bit, and the ingot comes out full of pinholes. Before pouring, right-click the furnace mouth with a §4supple branch§r - the carbon in the green wood eats the oxygen: a hiss and a roll of white smoke, and the metal goes still. A baked mould and polled metal give the cleanest ingot; miss either one and the quality drops a step."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Matte: Two Fires",
+      "text": "Raw sulphide ore does not give copper in one heat; it gives §4copper matte§r first. Roasted concentrate, with the sulphur already burnt out, is what gives copper in a single fire.$(br2)Raw ore, pot and charcoal bed, blown to §4white heat§r: the sulphur in the charge binds copper and iron into a grey-violet mass that sinks to the bottom of the pot. Lift it out as §4matte§r - it keeps, and it goes back into the pot.$(br2)Matte is only four parts copper in ten, so it needs a second fire: thin the charcoal bed to one or two blocks so the blast turns oxidising, then blow to white heat. The sulphur and iron burn into the slag and crude copper pools: four parts matte give only two parts copper.$(br2)It also wants a handful of §4quartz sand§r (one part per two of matte) to slag off the iron, else the slag will not run off the metal; and the fire must not run too hot either - past 1250 C the copper drinks gas and every breath wastes metal.$(br2)While the charcoal is still thick the fire stays reducing and it will not blow at all, it just sits there roasting."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "There Is Copper in the Slag",
+      "text": "Take a §4handle stone hammer§r to the slag and knock out copper prills; gather four, drop them into a §4crucible§r in the furnace mouth and blow until the slag glistens - only then do they melt and pool as §4molten copper§r. You cannot squeeze an ingot out of them by hand - lift the crucible out and pour it into a mold.$(br2)If the heat was too high and the crucible cracked, a §4furnace mass§r welds itself to the floor. Chisel it loose and break it up for a lump of slag.$(br2)An over-roasted §4sintered clump§r also hides copper prills, and lead concentrate melts straight in the crucible and gives crude lead."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Flux: Too Little, Too Much",
+      "text": "Flux is not a gate on whether copper comes out at all - it sets how much of it you keep. With no flux the ore still makes a little slag of its own: half the copper melts into a puddle in the crucible and the other half stays in the slag as prills you have to sweep out and melt again.$(br2)One portion per four of ore is the right amount - that recovers all of it; less than that and the recovery falls off in step.$(br2)Overdo it (more than two portions per four of ore) and the slag piles up absurdly, slowing the whole charge for nothing."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "How a Crucible Cracks",
+      "text": "Holding the fire right at the edge cracks crucibles - orange-yellow is enough, do not chase white.$(br2)A crucible never cracks for no reason; it cracks by how long you kept it at white heat, and the longer the worse.$(br2)When it does crack, part of the metal welds to the floor as furnace mass; chisel it out and break it for the copper prills inside."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Do not rub prills",
+      "text": "Don't rub prills together in your hands - they are beads swept out of the slag, not a lump of metal.$(br2)Set a §4crucible§r in the mouth, drop the prills in one by one (the charge is weighed - four kilos of anything is the lot), light the fire and blow until the slag starts to glisten: only then do they melt, sink and pool as one puddle of §4molten copper§r - four prills to a lump; pour it from the crucible into a mold to set it.$(br2)If the furnace is not hot enough the prills never melt, and the heat is wasted."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Tin needs no roasting",
+      "text": "Tin ore is never roasted: cassiterite is already an oxide, so washing and panning is all it needs before it goes in the furnace with the charcoal.$(br2)Concentrate is the richest - one heap counts as two units, and two units pour one §4crude tin ingot§r. Rough cassiterite sand and raw cassiterite lumps are half the grade: two of them make one unit, so expect to burn more charcoal.$(br2)You still need a crucible to gather the tin; it also leaves §4Tin Oxide Scoria§r, about two heaps per four loads of concentrate.$(br2)With no crucible the tin is swallowed by the ash and charcoal dust, leaving nothing but §4dross§r. Dumping or breaking the furnace returns the feed exactly as it went in."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lead first",
+      "text": "Lead is a different story. Galena must also be roasted first to burn off its sulphur; the resulting §4lead concentrate§r goes straight into the crucible. Lead melts easily, so as soon as the charcoal takes the oxygen it sinks to the bottom and sets into a small grey-blue §4crude lead ingot§r.$(br2)With no crucible the lead simply soaks into the ash bed, and there is nothing to scrape out.$(br2)Lead is soft, heavy and poisonous - do not use it as tableware."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mixing Copper, Tin, Lead",
+      "text": "Copper, tin and lead go into the same crucible. Get the slag glowing and what comes out is no longer copper - it is an alloy.$(br2)Only a few numbers matter. Eight parts copper to one of tin is roughly eleven percent tin bronze. Past twelve percent tin it turns brittle. Past twelve percent lead it goes soft and loses its backbone.$(br2)A wrong ratio never errors. It just hands you a bad ingot."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What One Heat Yields",
+      "text": "The output follows what you loaded: copper, tin and lead all count, and tin and lead are no longer given away free.$(br2)Flux sets the copper recovery: with enough (one portion per four of ore) all of it melts into the crucible; with none, only half melts and the rest is trapped in the slag as prills you can sweep out and melt again.$(br2)One crucible yields at most twelve ingots per heat; anything beyond that stays in the slag.$(br2)Finished tin and lead ingots can go back in as well: one crude tin ingot counts as two units of tin feed, one crude lead ingot as one portion of roasted lead.$(br2)Melt bronze scrap on its own and the alloy is unchanged, only three pieces in ten burn away (oxidation, slag, and what sticks to the crucible wall), and the ratio it carried comes back a little cleaner. Thrown in with a fresh charge only seven tenths of its copper counts, and the tin, lead and arsenic it carries join the pot's overall ratio.$(br2)Scrap still needs a crucible: without one it cannot melt, and the pieces are handed back as they were. Let the fire die before the soak is done and the pieces come back too - the three-in-ten loss only applies to a heat that actually melted.$(br2)The heat also follows the load: more charge needs a longer soak, so do not time an eight-part heat like a single-part one."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Arsenic: Cheapest, Nastiest, and It Fumes",
+      "text": "Arsenic ore goes straight into the pot and the arsenic follows the copper into the metal - the oldest route of all, and what comes out is bronze too, only with arsenic in the mix.$(br2)Up to a tenth of the copper it only hardens the metal; past a fifth the whole pot burns to dross.$(br2)That garlic reek is no joke: stand back, or you will be sick.$(br2)Tetrahedrite and tennantite carry arsenic: do not drop them in raw. Roast them first so the arsenic smokes off, or it follows the copper into the metal."
+    }
+  ]
+}

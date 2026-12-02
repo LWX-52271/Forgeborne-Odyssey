@@ -1,6 +1,6 @@
 {
   "name": "Processing",
-  "description": "Grinding, crushing and material processing",
+  "description": "The quern and the rest of the household work.",
   "icon": "forgeborneodyssey:quern",
-  "sortnum": 4
+  "sortnum": 2
 }
