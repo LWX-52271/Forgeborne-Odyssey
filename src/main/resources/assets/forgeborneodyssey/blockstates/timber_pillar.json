@@ -1,0 +1,67 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "axis": "x"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/timber_pillar",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/timber_pillar",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "y"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/timber_pillar"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "north": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/timber_pillar_arm_north"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "south": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/timber_pillar_arm_south"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "west": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/timber_pillar_arm_west"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "east": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/timber_pillar_arm_east"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:straw_mat",
+      "count": 3
+    }
+  ],
+  "tool": {
+    "item": "forgeborneodyssey:flint_knife"
+  },
+  "result": {
+    "item": "forgeborneodyssey:woven_awning",
+    "count": 4
+  },
+  "ticks": 60
+}

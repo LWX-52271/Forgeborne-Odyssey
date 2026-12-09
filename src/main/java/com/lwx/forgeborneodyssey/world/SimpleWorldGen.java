@@ -98,6 +98,15 @@ public class SimpleWorldGen {
         ));
 
 
+        ResourceKey<ConfiguredFeature<?, ?>> wellKey =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE,
+                new ResourceLocation(ForgeborneOdyssey.MOD_ID, "well"));
+
+        context.register(wellKey, new ConfiguredFeature<>(
+            ForgeborneOdyssey.WELL_FEATURE.get(),
+            NoneFeatureConfiguration.INSTANCE
+        ));
+
         context.register(OCHRE_DEPOSIT_KEY, new ConfiguredFeature<>(
             Feature.ORE,
             new OreConfiguration(
@@ -116,6 +125,25 @@ public class SimpleWorldGen {
     }
     
     public static void bootstrapPlaced(BootstapContext<PlacedFeature> context) {
+
+        // 水井：很稀疏，一片平原走很久才遇上一口（后面接上了再调密度）
+        var wellConfigured = context.lookup(Registries.CONFIGURED_FEATURE)
+            .getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE,
+                new ResourceLocation(ForgeborneOdyssey.MOD_ID, "well")));
+
+        ResourceKey<PlacedFeature> wellPlacedKey =
+            ResourceKey.create(Registries.PLACED_FEATURE,
+                new ResourceLocation(ForgeborneOdyssey.MOD_ID, "well_placed"));
+
+        context.register(wellPlacedKey, new PlacedFeature(
+            wellConfigured,
+            List.of(
+                RarityFilter.onAverageOnceEvery(48),
+                InSquarePlacement.spread(),
+                HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                BiomeFilter.biome()
+            )
+        ));
         var configuredFeature = context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(SIMPLE_ORE_KEY);
         
         context.register(SIMPLE_ORE_PLACED_KEY, new PlacedFeature(

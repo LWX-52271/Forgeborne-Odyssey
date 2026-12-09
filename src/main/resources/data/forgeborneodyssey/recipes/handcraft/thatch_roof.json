@@ -1,0 +1,15 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:thatch_block",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:thatch_roof",
+    "count": 4
+  },
+  "ticks": 60
+}

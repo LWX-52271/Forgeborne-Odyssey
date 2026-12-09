@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "forgeborneodyssey:gallery_ground_house_placed",
+  "step": "surface_structures"
+}

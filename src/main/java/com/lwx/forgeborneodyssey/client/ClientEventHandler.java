@@ -78,7 +78,9 @@ public class ClientEventHandler {
     public static void onClientSetup(FMLClientSetupEvent event) {
         // 注册方块实体渲染器
         event.enqueueWork(() -> {
-            BlockEntityRenderers.register(ModBlocks.ANVIL_BLOCK_ENTITY.get(), AnvilRenderer::new);
+            BlockEntityRenderers.register(ModBlocks.WOODEN_HOOK_BLOCK_ENTITY.get(),
+                com.lwx.forgeborneodyssey.client.render.WoodenHookRenderer::new);
+        BlockEntityRenderers.register(ModBlocks.ANVIL_BLOCK_ENTITY.get(), AnvilRenderer::new);
             BlockEntityRenderers.register(ModBlocks.FIRE_PIT_BLOCK_ENTITY.get(), FirePitRenderer::new);
             BlockEntityRenderers.register(ModBlocks.PIT_KILN_BLOCK_ENTITY.get(), PitKilnRenderer::new);
             BlockEntityRenderers.register(ModBlocks.KILN_LID_BLOCK_ENTITY.get(), KilnLidRenderer::new);

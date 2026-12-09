@@ -1,0 +1,22 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "weaving",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:straw_mat",
+      "count": 2
+    },
+    {
+      "item": "forgeborneodyssey:fiber_rope",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "item": "forgeborneodyssey:bone_needle"
+  },
+  "result": {
+    "item": "forgeborneodyssey:straw_curtain",
+    "count": 1
+  },
+  "ticks": 60
+}

@@ -1,0 +1,22 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "weaving",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:thatch_block",
+      "count": 3
+    },
+    {
+      "tag": "minecraft:logs",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "item": "forgeborneodyssey:stone_chisel"
+  },
+  "result": {
+    "item": "forgeborneodyssey:straw_door",
+    "count": 2
+  },
+  "ticks": 90
+}

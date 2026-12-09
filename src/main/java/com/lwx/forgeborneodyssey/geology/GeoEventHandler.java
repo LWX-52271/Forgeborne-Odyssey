@@ -363,4 +363,22 @@ public class GeoEventHandler {
         PENDING_STRATA.remove(chunk.getPos());
         PENDING_INDICATORS.remove(chunk.getPos());
     }
+
+    /** 玩家放置方块：记下来，铺地层时跳过，避免刚放的土被填成岩石。 */
+    @SubscribeEvent
+    public static void onPlace(net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent event) {
+        if (event.getLevel() instanceof net.minecraft.server.level.ServerLevel level
+                && level.dimension() == net.minecraft.world.level.Level.OVERWORLD) {
+            GeoStrataReplacer.markPlayerEdit(event.getPos());
+        }
+    }
+
+    /** 玩家破坏方块：同样记下来（挖开的坑不该被重新填平）。 */
+    @SubscribeEvent
+    public static void onBreak(net.minecraftforge.event.level.BlockEvent.BreakEvent event) {
+        if (event.getLevel() instanceof net.minecraft.server.level.ServerLevel level
+                && level.dimension() == net.minecraft.world.level.Level.OVERWORLD) {
+            GeoStrataReplacer.markPlayerEdit(event.getPos());
+        }
+    }
 }

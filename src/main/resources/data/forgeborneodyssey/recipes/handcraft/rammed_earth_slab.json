@@ -1,0 +1,18 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:rammed_earth",
+      "count": 3
+    }
+  ],
+  "tool": {
+    "item": "forgeborneodyssey:stone_chisel"
+  },
+  "result": {
+    "item": "forgeborneodyssey:rammed_earth_slab",
+    "count": 6
+  },
+  "ticks": 60
+}

@@ -1,0 +1,18 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "item": "forgeborneodyssey:stone_chisel"
+  },
+  "result": {
+    "item": "forgeborneodyssey:timber_pillar",
+    "count": 4
+  },
+  "ticks": 60
+}

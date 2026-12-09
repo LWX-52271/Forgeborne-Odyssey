@@ -1,6 +1,7 @@
 package com.lwx.forgeborneodyssey.geology;
 
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
@@ -44,6 +45,29 @@ public final class GeoStrataReplacer {
 
     /** 地层写入版本：写进区块 NBT，已处理过的区块重载时直接跳过。 */
     public static final int GEO_VERSION = 3;
+
+    /**
+     * 玩家动过的方块位置（世界坐标打包）。
+     *
+     * <p>地层是延迟铺的：区块加载之后、铺地层之前玩家完全可能先动手。铺地层时如果照着
+     * "自然土可以覆盖"的规则走过去，玩家刚放的土/刚挖的坑就被填回岩石了——表现成
+     * "泥土自己变成片麻岩"。这里记下所有放置与破坏的位置，铺地层时一律跳过。
+     */
+    public static final it.unimi.dsi.fastutil.longs.LongOpenHashSet PLAYER_EDITS =
+        new it.unimi.dsi.fastutil.longs.LongOpenHashSet();
+
+    /** 记录一次玩家改动；超出上限就不记了，避免长存档无限涨。 */
+    public static void markPlayerEdit(BlockPos pos) {
+        if (PLAYER_EDITS.size() < MAX_PLAYER_EDITS) {
+            PLAYER_EDITS.add(pos.asLong());
+        }
+    }
+
+    private static final int MAX_PLAYER_EDITS = 200_000;
+
+    private static boolean playerTouched(int wx, int y, int wz) {
+        return !PLAYER_EDITS.isEmpty() && PLAYER_EDITS.contains(BlockPos.asLong(wx, y, wz));
+    }
 
     public static void applyStrata(ChunkAccess chunk, long worldSeed) {
         applyStrata(chunk, worldSeed, null);
@@ -220,6 +244,9 @@ public final class GeoStrataReplacer {
                         int ly = y & 15;
                         BlockState existing = states.get(dx, ly, dz);
                         if (!isReplaceable(existing)) {
+                            continue;
+                        }
+                        if (playerTouched(wx, y, chunkStartZ + dz)) {
                             continue;
                         }
 
@@ -441,6 +468,7 @@ public final class GeoStrataReplacer {
                     if (section == null) break;
                     BlockState existing = section.getStates().get(dx, y & 15, dz);
                     if (!isCoverHost(existing)) break; // 建筑/水/矿石：不碰，也不再往下替换
+                    if (playerTouched(wx, y, wz)) break; // 玩家刚动过的格子：整列都不再剥
 
                     int depth = surfaceY - y;
                     BlockState rock;

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "forgeborneodyssey:block/thatch_roof_ridge"
+    },
+    "facing=east": {
+      "model": "forgeborneodyssey:block/thatch_roof_ridge",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "forgeborneodyssey:block/thatch_roof_ridge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "forgeborneodyssey:block/thatch_roof_ridge",
+      "y": 270
+    }
+  }
+}

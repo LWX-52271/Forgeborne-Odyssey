@@ -173,6 +173,40 @@ public class ModItems {
     // 竖井框架物品
     public static final RegistryObject<Item> SHAFT_FRAME_ITEM = createBlockItem("shaft_frame", ModBlocks.SHAFT_FRAME);
 
+    // 井台石物品
+
+    // 井壁木框转角块物品
+    public static final RegistryObject<Item> WELL_SHAFT_CORNER_ITEM = createBlockItem("well_shaft_corner", ModBlocks.WELL_SHAFT_CORNER);
+
+    // 井壁木框直边段
+
+    // 井台铺石物品
+    public static final RegistryObject<Item> WELL_PAVING_ITEM = createBlockItem("well_paving", ModBlocks.WELL_PAVING);
+    public static final RegistryObject<Item> WELL_CASING_ITEM = createBlockItem("well_casing", ModBlocks.WELL_CASING);
+    public static final RegistryObject<Item> WATTLE_DAUB_ITEM = createBlockItem("wattle_daub", ModBlocks.WATTLE_DAUB);
+    public static final RegistryObject<Item> MUD_LOW_WALL_ITEM = createBlockItem("mud_low_wall", ModBlocks.MUD_LOW_WALL);
+    public static final RegistryObject<Item> MUD_WALL_ITEM = createBlockItem("mud_wall", ModBlocks.MUD_WALL);
+
+    public static final RegistryObject<Item> RAMMED_EARTH_ITEM = createBlockItem("rammed_earth", ModBlocks.RAMMED_EARTH);
+    public static final RegistryObject<Item> RAMMED_EARTH_STAIRS_ITEM = createBlockItem("rammed_earth_stairs", ModBlocks.RAMMED_EARTH_STAIRS);
+    public static final RegistryObject<Item> RAMMED_EARTH_SLAB_ITEM = createBlockItem("rammed_earth_slab", ModBlocks.RAMMED_EARTH_SLAB);
+
+    public static final RegistryObject<Item> THATCH_BLOCK_ITEM = createBlockItem("thatch_block", ModBlocks.THATCH_BLOCK);
+    public static final RegistryObject<Item> TIMBER_PILLAR_ITEM = ITEMS.register("timber_pillar", () -> new TimberPillarItem(ModBlocks.TIMBER_PILLAR.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> RAMMED_EARTH_WALL_ITEM = ITEMS.register("rammed_earth_wall", () -> new BlockItem(ModBlocks.RAMMED_EARTH_WALL.get(), new Item.Properties()));
+    public static final RegistryObject<Item> THATCH_ROOF_RIDGE_ITEM = ITEMS.register("thatch_roof_ridge", () -> new BlockItem(ModBlocks.THATCH_ROOF_RIDGE.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> WOODEN_HOOK_ITEM = createBlockItem("wooden_hook", ModBlocks.WOODEN_HOOK);
+
+    public static final RegistryObject<Item> THATCH_ROOF_ITEM = ITEMS.register("thatch_roof",
+            () -> new BlockItem(ModBlocks.THATCH_ROOF.get(), new Item.Properties()));
+    public static final RegistryObject<Item> THATCH_ROOF_UPPER_ITEM = ITEMS.register("thatch_roof_upper",
+            () -> new BlockItem(ModBlocks.THATCH_ROOF_UPPER.get(), new Item.Properties()));
+
+
+    public static final RegistryObject<Item> WOVEN_AWNING_ITEM = createBlockItem("woven_awning", ModBlocks.WOVEN_AWNING);
+
     // 平巷支护物品
     public static final RegistryObject<Item> TUNNEL_SUPPORT_ITEM = createBlockItem("tunnel_support", ModBlocks.TUNNEL_SUPPORT);
 
@@ -862,6 +896,8 @@ public class ModItems {
     public static final RegistryObject<Item> CAST_MOLD = createBlockItem("cast_mold", ModBlocks.CAST_MOLD);
     public static final RegistryObject<Item> STORAGE_POT = ITEMS.register("storage_pot",
         () -> new StoragePotBlockItem(ModBlocks.STORAGE_POT_BLOCK.get(), new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> STRAW_CURTAIN_ITEM = ITEMS.register("straw_curtain", () -> new BlockItem(ModBlocks.STRAW_CURTAIN.get(), new Item.Properties()));
+    public static final RegistryObject<Item> STRAW_DOOR_ITEM = ITEMS.register("straw_door", () -> new BlockItem(ModBlocks.STRAW_DOOR.get(), new Item.Properties()));
 
     // 第七类：副产物与失败品（陶器系统）
     public static final RegistryObject<Item> KILN_WASTE_SHARD = tooltipItem("kiln_waste_shard", "item.forgeborneodyssey.kiln_waste_shard.tooltip");
@@ -955,8 +991,6 @@ public class ModItems {
         );
     }
 
-
-
     // 刷怪蛋
     public static final RegistryObject<Item> BISON_SPAWN_EGG = ITEMS.register("bison_spawn_egg",
         () -> new ForgeSpawnEggItem(ModEntities.BISON, 0x5C3A1E, 0x2A1A0E, new Item.Properties().stacksTo(64)));
@@ -975,5 +1009,6 @@ public class ModItems {
 
     private static RegistryObject<Item> tooltipItem(String name, String tooltipKey, int maxStack) {
         return ITEMS.register(name, () -> new TooltipItem(new Item.Properties().stacksTo(maxStack), tooltipKey));
+
     }
 }

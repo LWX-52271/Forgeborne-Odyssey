@@ -168,6 +168,20 @@ public class BlockInteractionHandler {
 
         if (event.getLevel().isClientSide()) return;
 
+        // 细木柱右键半砖：半砖不动，上面那一格放整根柱子（模型底上自带伸进砖面空处的过渡段）。
+        // 挂在这里而不是只靠物品自己的 useOn：这条事件双端都会到、且早于原版任何放置；
+        // 不 cancel 的话原版会把整根柱子贴到半砖上面那一格（整格高，不是这一截）。蹲不蹲都管用。
+        if (held.is(ModItems.TIMBER_PILLAR_ITEM.get())
+                && com.lwx.forgeborneodyssey.items.TimberPillarItem.isSlabBase(event.getLevel(), pos, state)
+                && com.lwx.forgeborneodyssey.items.TimberPillarItem.postFits(event.getLevel(), pos)) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            com.lwx.forgeborneodyssey.items.TimberPillarItem.placeOnSlab(
+                    event.getLevel(), pos, player, held);
+            player.swing(event.getHand(), true);
+            return;
+        }
+
         if ((held.getItem() instanceof com.lwx.forgeborneodyssey.items.tools.FlintKnifeItem
                 || held.getItem() instanceof com.lwx.forgeborneodyssey.items.tools.CrudeFlintKnifeItem)
                 && state.is(Blocks.BIRCH_LOG)) {

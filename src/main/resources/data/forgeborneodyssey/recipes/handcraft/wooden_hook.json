@@ -1,0 +1,22 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "item": "forgeborneodyssey:fiber_rope",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "item": "forgeborneodyssey:stone_chisel"
+  },
+  "result": {
+    "item": "forgeborneodyssey:wooden_hook",
+    "count": 2
+  },
+  "ticks": 60
+}

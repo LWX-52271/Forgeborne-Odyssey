@@ -1,0 +1,15 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:daub",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:mud_low_wall",
+    "count": 4
+  },
+  "ticks": 60
+}

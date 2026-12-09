@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "forgeborneodyssey:two_room_pit_house_placed",
+  "step": "surface_structures"
+}

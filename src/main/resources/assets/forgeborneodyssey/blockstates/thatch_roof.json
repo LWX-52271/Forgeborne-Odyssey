@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "facing=east,shape=straight": { "model": "forgeborneodyssey:block/thatch_roof_lower", "y": 0 },
+    "facing=east,shape=corner": { "model": "forgeborneodyssey:block/thatch_roof_corner", "y": 0 },
+    "facing=east,shape=outer_left": { "model": "forgeborneodyssey:block/thatch_roof_corner", "y": 270 },
+    "facing=east,shape=inner": { "model": "forgeborneodyssey:block/thatch_roof_inner_corner", "y": 0 },
+    "facing=east,shape=inner_left": { "model": "forgeborneodyssey:block/thatch_roof_inner_corner", "y": 270 },
+    "facing=south,shape=straight": { "model": "forgeborneodyssey:block/thatch_roof_lower", "y": 90 },
+    "facing=south,shape=corner": { "model": "forgeborneodyssey:block/thatch_roof_corner", "y": 90 },
+    "facing=south,shape=outer_left": { "model": "forgeborneodyssey:block/thatch_roof_corner", "y": 0 },
+    "facing=south,shape=inner": { "model": "forgeborneodyssey:block/thatch_roof_inner_corner", "y": 90 },
+    "facing=south,shape=inner_left": { "model": "forgeborneodyssey:block/thatch_roof_inner_corner", "y": 0 },
+    "facing=west,shape=straight": { "model": "forgeborneodyssey:block/thatch_roof_lower", "y": 180 },
+    "facing=west,shape=corner": { "model": "forgeborneodyssey:block/thatch_roof_corner", "y": 180 },
+    "facing=west,shape=outer_left": { "model": "forgeborneodyssey:block/thatch_roof_corner", "y": 90 },
+    "facing=west,shape=inner": { "model": "forgeborneodyssey:block/thatch_roof_inner_corner", "y": 180 },
+    "facing=west,shape=inner_left": { "model": "forgeborneodyssey:block/thatch_roof_inner_corner", "y": 90 },
+    "facing=north,shape=straight": { "model": "forgeborneodyssey:block/thatch_roof_lower", "y": 270 },
+    "facing=north,shape=corner": { "model": "forgeborneodyssey:block/thatch_roof_corner", "y": 270 },
+    "facing=north,shape=outer_left": { "model": "forgeborneodyssey:block/thatch_roof_corner", "y": 180 },
+    "facing=north,shape=inner": { "model": "forgeborneodyssey:block/thatch_roof_inner_corner", "y": 270 },
+    "facing=north,shape=inner_left": { "model": "forgeborneodyssey:block/thatch_roof_inner_corner", "y": 180 }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "forgeborneodyssey:rectangular_pit_house_with_hall_placed",
+  "step": "surface_structures"
+}

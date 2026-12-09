@@ -1,5 +1,6 @@
 package com.lwx.forgeborneodyssey.core.registration;
 
+import com.lwx.forgeborneodyssey.blocks.WovenAwningBlock;
 import com.lwx.forgeborneodyssey.blocks.anvils.QuartziteAnvilBlock;
 import com.lwx.forgeborneodyssey.blocks.anvils.QuartzSandstoneAnvilBlock;
 import com.lwx.forgeborneodyssey.blocks.anvils.CoarseSandstoneAnvilBlock;
@@ -14,6 +15,20 @@ import com.lwx.forgeborneodyssey.blocks.HideFrameBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.LimePitBlock;
 import com.lwx.forgeborneodyssey.blocks.LimePitBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.ShaftFrameBlock;
+import com.lwx.forgeborneodyssey.blocks.WellShaftCornerBlock;
+import com.lwx.forgeborneodyssey.blocks.RammedEarthBlock;
+import com.lwx.forgeborneodyssey.blocks.RammedEarthStairsBlock;
+import com.lwx.forgeborneodyssey.blocks.ThatchBlock;
+import com.lwx.forgeborneodyssey.blocks.ThatchRoofStairBlock;
+import com.lwx.forgeborneodyssey.blocks.WoodenHookBlock;
+import com.lwx.forgeborneodyssey.blocks.WoodenHookBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.TimberPillarBlock;
+import com.lwx.forgeborneodyssey.blocks.TimberPillarOnSlabBlock;
+import com.lwx.forgeborneodyssey.blocks.DirectionalShapeBlock;
+import com.lwx.forgeborneodyssey.blocks.LowWallBlock;
+import com.lwx.forgeborneodyssey.blocks.MudWallBlock;
+import com.lwx.forgeborneodyssey.blocks.WellCasingBlock;
+import com.lwx.forgeborneodyssey.blocks.WellPavingBlock;
 import com.lwx.forgeborneodyssey.blocks.TunnelSupportBlock;
 import com.lwx.forgeborneodyssey.blocks.BoulderBlock;
 import com.lwx.forgeborneodyssey.blocks.RegolithBlock;
@@ -56,6 +71,8 @@ import com.lwx.forgeborneodyssey.blocks.CarpentryStumpBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.PotteryWheelBlock;
 import com.lwx.forgeborneodyssey.blocks.PotteryWheelBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.LoomBlock;
+import com.lwx.forgeborneodyssey.blocks.StrawCurtainBlock;
+import com.lwx.forgeborneodyssey.blocks.StrawDoorBlock;
 import com.lwx.forgeborneodyssey.blocks.LoomBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.TanneryVatBlock;
 import com.lwx.forgeborneodyssey.blocks.TanneryVatBlockEntity;
@@ -96,8 +113,12 @@ import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.LimeMortarStoneBricks
 import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.QuartzVeinWallBlock;
 import com.lwx.forgeborneodyssey.blocks.rockvariants.walls.SericitizedRockWallBlock;
 import com.lwx.forgeborneodyssey.core.ForgeborneOdyssey;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.registries.DeferredRegister;
@@ -105,6 +126,15 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public class ModBlocks {
+    /** 转角块是两块拼的：一层盖满的板加一个抬起的四分之一角，跟楼梯转角一个理。 */
+    private static final VoxelShape CORNER_SHAPE = Shapes.or(
+            Shapes.box(0.0D, 0.0D, 0.0D, 1.0D, 4.0D / 16, 1.0D),
+            Shapes.box(8.0D / 16, 4.0D / 16, 8.0D / 16, 1.0D, 8.0D / 16, 1.0D));
+
+    private static final VoxelShape CORNER_UPPER_SHAPE = Shapes.or(
+            Shapes.box(0.0D, 8.0D / 16, 0.0D, 1.0D, 12.0D / 16, 1.0D),
+            Shapes.box(8.0D / 16, 12.0D / 16, 8.0D / 16, 1.0D, 1.0D, 1.0D));
+
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, ForgeborneOdyssey.MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ForgeborneOdyssey.MOD_ID);
 
@@ -477,6 +507,8 @@ public class ModBlocks {
 
     // 陶罐
     public static final RegistryObject<Block> STORAGE_POT_BLOCK = BLOCKS.register("storage_pot", StoragePotBlock::new);
+    public static final RegistryObject<Block> STRAW_CURTAIN = BLOCKS.register("straw_curtain", StrawCurtainBlock::new);
+    public static final RegistryObject<Block> STRAW_DOOR = BLOCKS.register("straw_door", StrawDoorBlock::new);
 
     // 陶罐方块实体类型
     public static final RegistryObject<BlockEntityType<StoragePotBlockEntity>> STORAGE_POT_BLOCK_ENTITY = BLOCK_ENTITIES.register("storage_pot_block_entity",
@@ -517,6 +549,80 @@ public class ModBlocks {
     // 火塘方块实体类型
     public static final RegistryObject<BlockEntityType<FirePitBlockEntity>> FIRE_PIT_BLOCK_ENTITY = BLOCK_ENTITIES.register("fire_pit_block_entity", 
         () -> BlockEntityType.Builder.of(FirePitBlockEntity::new, FIRE_PIT_BLOCK.get()).build(null));
+
+    // 井台铺石：围在井口外那一圈台面
+    public static final RegistryObject<Block> WELL_PAVING = BLOCKS.register("well_paving", WellPavingBlock::new);
+
+    // 井壁木框转角块：朝井心的两面才有井字木条
+    public static final RegistryObject<Block> WELL_SHAFT_CORNER = BLOCKS.register("well_shaft_corner", WellShaftCornerBlock::new);
+    public static final RegistryObject<Block> WELL_CASING = BLOCKS.register("well_casing",
+            () -> new WellCasingBlock(WellCasingBlock.props()));
+    public static final RegistryObject<Block> WATTLE_DAUB = BLOCKS.register("wattle_daub",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).strength(0.6F).sound(SoundType.GRAVEL)));
+
+    public static final RegistryObject<Block> MUD_LOW_WALL = BLOCKS.register("mud_low_wall",
+            () -> new LowWallBlock(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).strength(0.5F).sound(SoundType.GRAVEL).noOcclusion()));
+
+    public static final RegistryObject<Block> MUD_WALL = BLOCKS.register("mud_wall",
+            () -> new MudWallBlock());
+
+    public static final RegistryObject<Block> RAMMED_EARTH = BLOCKS.register("rammed_earth",
+            () -> new RammedEarthBlock(RammedEarthBlock.props()));
+
+    public static final RegistryObject<Block> RAMMED_EARTH_STAIRS = BLOCKS.register("rammed_earth_stairs",
+            () -> new RammedEarthStairsBlock(RammedEarthStairsBlock.props()));
+
+    // 茅草块与茅草楼梯：半地穴房的屋顶
+    public static final RegistryObject<Block> THATCH_BLOCK = BLOCKS.register("thatch_block",
+            () -> new ThatchBlock(ThatchBlock.props()));
+
+
+    // 细木柱：六像素见方，撑屋顶用
+    public static final RegistryObject<Block> TIMBER_PILLAR = BLOCKS.register("timber_pillar", TimberPillarBlock::new);
+    // 细木柱（半砖上）：拿细木柱右键下半砖时，柱子放进半砖上面那一格，半砖本身不动
+    public static final RegistryObject<Block> TIMBER_PILLAR_ON_SLAB = BLOCKS.register("timber_pillar_on_slab",
+            () -> new TimberPillarOnSlabBlock());
+
+    /** 夯土半砖：跟原版半砖一样，能放下半也能放上半。 */
+    public static final RegistryObject<Block> RAMMED_EARTH_SLAB = BLOCKS.register("rammed_earth_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .strength(1.2F, 4.0F)
+                    .sound(SoundType.GRAVEL)
+                    .requiresCorrectToolForDrops()));
+
+    public static final RegistryObject<Block> RAMMED_EARTH_WALL = BLOCKS.register("rammed_earth_wall", () -> new DirectionalShapeBlock(Shapes.block(), MapColor.DIRT, SoundType.GRAVEL));
+    public static final RegistryObject<Block> WOODEN_HOOK = BLOCKS.register("wooden_hook",
+            () -> new WoodenHookBlock());
+
+    public static final RegistryObject<BlockEntityType<WoodenHookBlockEntity>> WOODEN_HOOK_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("wooden_hook_block_entity",
+                    () -> BlockEntityType.Builder.of(WoodenHookBlockEntity::new, WOODEN_HOOK.get()).build(null));
+
+    /** 草屋顶下段：照原版楼梯做的半高楼梯，踏步铺在 FACING 那一侧。 */
+    public static final RegistryObject<Block> THATCH_ROOF = BLOCKS.register("thatch_roof",
+            () -> new ThatchRoofStairBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .strength(1.0F, 1.0F)
+                    .sound(SoundType.GRASS)
+                    .noOcclusion(), false));
+
+    /** 草屋顶上段：同一套几何整体抬高八像素，单独一个方块。 */
+    public static final RegistryObject<Block> THATCH_ROOF_UPPER = BLOCKS.register("thatch_roof_upper",
+            () -> new ThatchRoofStairBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .strength(1.0F, 1.0F)
+                    .sound(SoundType.GRASS)
+                    .noOcclusion(), true));
+
+    /** 草屋顶脊：压在最上面那一排。 */
+    public static final RegistryObject<Block> THATCH_ROOF_RIDGE = BLOCKS.register("thatch_roof_ridge", () -> new DirectionalShapeBlock(Block.box(0,0,0,16,5,16), MapColor.COLOR_YELLOW, SoundType.GRASS));
+
+
+
+
+
+    // 井台石：井口上那块中间开孔的石头
 
     // 竖井框架方块
     public static final RegistryObject<Block> SHAFT_FRAME = BLOCKS.register("shaft_frame", ShaftFrameBlock::new);
@@ -591,6 +697,9 @@ public class ModBlocks {
     // 应力方块实体类型
     public static final RegistryObject<BlockEntityType<StressBlockEntity>> STRESS_BLOCK_ENTITY = BLOCK_ENTITIES.register("stress_block_entity",
         () -> BlockEntityType.Builder.of(StressBlockEntity::new, collectStressBlocks()).build(null));
+
+    public static final RegistryObject<Block> WOVEN_AWNING = BLOCKS.register("woven_awning",
+            () -> new WovenAwningBlock());
 
     /**
      * 收集所有继承 {@link StressBlock} 的方块（矿石、岩石、矿床方块……），

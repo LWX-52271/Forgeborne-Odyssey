@@ -149,6 +149,38 @@ public class ForgeborneOdyssey {
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> TALUS_FEATURE =
         FEATURES.register("talus_feature", () -> new TalusFeature(NoneFeatureConfiguration.CODEC));
 
+    /** 聚落水井：方形木井框 + 地表圆石井台，井底见水。 */
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> WELL_FEATURE =
+        FEATURES.register("well_feature", () -> new com.lwx.forgeborneodyssey.world.WellFeature(NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> SMALL_WELL_FEATURE =
+        FEATURES.register("small_well_feature", () -> new com.lwx.forgeborneodyssey.world.SmallWellFeature(NoneFeatureConfiguration.CODEC));
+    /** 袋状窖穴：口一格、肚两格、深三格，口上盖草泥。 */
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> STORAGE_PIT_FEATURE =
+        FEATURES.register("storage_pit_feature", () -> new com.lwx.forgeborneodyssey.world.StoragePitFeature(NoneFeatureConfiguration.CODEC));    public static final RegistryObject<Feature<NoneFeatureConfiguration>> SQUARE_SHALLOW_PIT_HOUSE_FEATURE =
+        FEATURES.register("square_shallow_pit_house_feature", () -> new com.lwx.forgeborneodyssey.world.PitHouseFeature(NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> TWO_ROOM_PIT_HOUSE_FEATURE =
+            FEATURES.register("two_room_pit_house_feature", () -> new com.lwx.forgeborneodyssey.world.PitHouseFeature(
+                    NoneFeatureConfiguration.CODEC, "two_room_pit_house"));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> ROUND_SINGLE_CHAMBER_PIT_HOUSE_FEATURE =
+            FEATURES.register("round_single_chamber_pit_house_feature", () -> new com.lwx.forgeborneodyssey.world.PitHouseFeature(
+                    NoneFeatureConfiguration.CODEC, "round_single_chamber_pit_house"));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> RECTANGULAR_PIT_HOUSE_WITH_HALL_FEATURE =
+            FEATURES.register("rectangular_pit_house_with_hall_feature", () -> new com.lwx.forgeborneodyssey.world.PitHouseFeature(
+                    NoneFeatureConfiguration.CODEC, "rectangular_pit_house_with_hall"));
+
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> ROUND_DEEP_PIT_HOUSE_FEATURE =
+            FEATURES.register("round_deep_pit_house_feature", () -> new com.lwx.forgeborneodyssey.world.PitHouseFeature(
+                    NoneFeatureConfiguration.CODEC, "round_deep_pit_house"));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> ROUND_GROUND_HOUSE_FEATURE =
+            FEATURES.register("round_ground_house_feature", () -> new com.lwx.forgeborneodyssey.world.PitHouseFeature(
+                    NoneFeatureConfiguration.CODEC, "round_ground_house"));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> GALLERY_GROUND_HOUSE_FEATURE =
+            FEATURES.register("gallery_ground_house_feature", () -> new com.lwx.forgeborneodyssey.world.PitHouseFeature(
+                    NoneFeatureConfiguration.CODEC, "gallery_ground_house"));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> RAISED_PLATFORM_HOUSE_FEATURE =
+            FEATURES.register("raised_platform_house_feature", () -> new com.lwx.forgeborneodyssey.world.PitHouseFeature(
+                    NoneFeatureConfiguration.CODEC, "raised_platform_house"));
+
     // 地层：在世界生成阶段一次成型（替代区块加载后的逐格替换）
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> STRATA_FEATURE =
         FEATURES.register("strata_feature", () -> new StrataFeature(NoneFeatureConfiguration.CODEC));

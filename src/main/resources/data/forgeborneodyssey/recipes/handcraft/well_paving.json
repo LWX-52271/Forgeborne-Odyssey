@@ -1,0 +1,15 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:surface_cobblestone_block",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:well_paving",
+    "count": 4
+  },
+  "ticks": 60
+}

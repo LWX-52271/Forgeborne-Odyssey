@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "forgeborneodyssey:block/rammed_earth_slab"
+    },
+    "type=double": {
+      "model": "forgeborneodyssey:block/rammed_earth_slab_double"
+    },
+    "type=top": {
+      "model": "forgeborneodyssey:block/rammed_earth_slab_top"
+    }
+  }
+}

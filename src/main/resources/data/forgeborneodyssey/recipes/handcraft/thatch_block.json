@@ -1,0 +1,15 @@
+{
+  "type": "forgeborneodyssey:handcraft",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "forgeborneodyssey:straw_mat",
+      "count": 3
+    }
+  ],
+  "result": {
+    "item": "forgeborneodyssey:thatch_block",
+    "count": 2
+  },
+  "ticks": 60
+}
