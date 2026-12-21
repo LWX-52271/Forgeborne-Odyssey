@@ -39,7 +39,7 @@ public class StoneWorkshopRemainsPiece extends StructurePiece {
         }
     }
 
-    private static final int SIZE = 2;
+    static final int SIZE = 2;
     private static final int[][] POT_OFFSETS = {
             {1, 0}, {-1, 0}, {0, 1}, {0, -1},
             {1, 1}, {-1, -1}, {1, -1}, {-1, 1}

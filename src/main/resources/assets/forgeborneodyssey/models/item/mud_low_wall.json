@@ -4,7 +4,7 @@
     "gui": {
       "rotation": [
         30,
-        -135,
+        225,
         0
       ],
       "translation": [
@@ -38,7 +38,7 @@
     "fixed": {
       "rotation": [
         0,
-        180,
+        0,
         0
       ],
       "translation": [
@@ -73,6 +73,23 @@
       "rotation": [
         0,
         45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
         0
       ],
       "translation": [

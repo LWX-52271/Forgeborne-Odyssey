@@ -1,0 +1,8 @@
+{
+  "type": "forgeborneodyssey:xia_capital",
+  "district": true,
+  "biomes": "#forgeborneodyssey:has_xia_village",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

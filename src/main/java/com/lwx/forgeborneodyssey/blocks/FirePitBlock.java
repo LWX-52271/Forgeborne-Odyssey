@@ -12,6 +12,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
@@ -32,6 +33,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
 import net.minecraft.world.phys.BlockHitResult;
@@ -52,6 +54,9 @@ public class FirePitBlock extends Block implements EntityBlock {
     
     // 火塘的自定义形状 - 根据更新后的模型调整碰撞箱
     protected static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 5.5D, 16.0D);
+    // 架进火塘的陶鬲（坐进塘底，三足踩在塘底石板上）的轮廓；没有陶鬲时仍只报坑沿高度
+    protected static final VoxelShape LI_IN_PIT_SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 14.6D, 14.0D);
+    protected static final VoxelShape SHAPE_WITH_LI = net.minecraft.world.phys.shapes.Shapes.or(SHAPE, LI_IN_PIT_SHAPE);
 
     public FirePitBlock() {
         super(BlockBehaviour.Properties.of()
@@ -83,6 +88,16 @@ public class FirePitBlock extends Block implements EntityBlock {
         super.entityInside(state, level, pos, entity);
     }
 
+    /**
+     * 寻路把燃着的火塘归成火焰一类（DAMAGE_FIRE，原版对它的惩罚权重是 16）：村民等怕火的生物会绕开坑沿走，
+     * 不再为了抄近道从火上直接踩过去被烧。熄灭后返回原版结果，火塘没火时照常可以经过。
+     */
+    @Override
+    @Nullable
+    public BlockPathTypes getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
+        return state.getValue(LIT) ? BlockPathTypes.DAMAGE_FIRE : super.getBlockPathType(state, level, pos, mob);
+    }
+
     @Override
     public void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
         BlockPos blockpos = hit.getBlockPos();
@@ -99,11 +114,17 @@ public class FirePitBlock extends Block implements EntityBlock {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
+        if (level.getBlockEntity(pos) instanceof FirePitBlockEntity pit && pit.hasLi()) {
+            return SHAPE_WITH_LI;
+        }
         return SHAPE;
     }
 
     @Override
     public VoxelShape getVisualShape(BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
+        if (level.getBlockEntity(pos) instanceof FirePitBlockEntity pit && pit.hasLi()) {
+            return SHAPE_WITH_LI;
+        }
         return SHAPE;
     }
 
@@ -188,6 +209,14 @@ public class FirePitBlock extends Block implements EntityBlock {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack heldItem = player.getItemInHand(hand);
+
+        // 陶鬲架进火塘：先处理陶鬲相关交互（架鬲 / 放生食 / 空手取），其余照常走下面的逻辑
+        if (level.getBlockEntity(pos) instanceof FirePitBlockEntity pit) {
+            InteractionResult liResult = handleLiInteraction(level, pos, player, hand, heldItem, pit);
+            if (liResult != null) {
+                return liResult;
+            }
+        }
         
         // 处理熄灭火塘（已点燃状态）
         if (state.getValue(LIT)) {
@@ -216,6 +245,8 @@ public class FirePitBlock extends Block implements EntityBlock {
                             }
                         }
                         firePitBE.clearFuel();
+                        // 水浇透了的村落火塘不再是长明火种，重新点着后按普通火塘烧柴
+                        firePitBE.setVillageHearth(false);
                     }
 
                     level.playSound(player, pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -615,6 +646,107 @@ public class FirePitBlock extends Block implements EntityBlock {
         return InteractionResult.PASS;
     }
 
+    /**
+     * 陶鬲与火塘的交互：
+     * 拿着陶鬲右键 -> 架进火塘；架着陶鬲时拿能煮的生食右键 -> 放进鬲里；
+     * 空手右键 -> 取出一份;潜行空手右键 -> 先取空内容，内容空了再把陶鬲取下收走。
+     * 与该交互无关时返回 null，让调用方继续走普通火塘逻辑。
+     */
+    @Nullable
+    private static InteractionResult handleLiInteraction(Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack heldItem, FirePitBlockEntity pit) {
+        boolean holdsLi = heldItem.getItem() instanceof net.minecraft.world.item.BlockItem bi
+                && bi.getBlock() instanceof PotteryVesselBlock vessel && vessel.getKind() == PotteryVesselBlock.VesselKind.LI;
+
+        // 1) 手里拿着陶鬲
+        if (holdsLi) {
+            if (pit.hasLi()) {
+                if (!level.isClientSide) {
+                    ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.firepit.li_already"));
+                }
+                return InteractionResult.FAIL;
+            }
+            if (!pit.getStoredItem().isEmpty()) {
+                if (!level.isClientSide) {
+                    ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.firepit.li_busy"));
+                }
+                return InteractionResult.FAIL;
+            }
+            if (!level.isClientSide) {
+                pit.attachLi();
+                level.playSound(null, pos, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 0.6F, 1.05F);
+                if (!player.getAbilities().instabuild) {
+                    heldItem.shrink(1);
+                    player.setItemInHand(hand, heldItem);
+                }
+                ActionBarGate.notify(player, Component.translatable("message.forgeborneodyssey.firepit.li_set"));
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
+        // 下面只处理「火塘里已经架着陶鬲」的情况
+        if (!pit.hasLi()) {
+            return null;
+        }
+
+        // 2) 手里拿着能煮的东西 -> 放进陶鬲
+        boolean canCook = com.lwx.forgeborneodyssey.core.FoodCookingRecipes.canBeCooked(heldItem)
+                && !com.lwx.forgeborneodyssey.core.FoodCookingRecipes.getCookedResult(heldItem).isEmpty();
+        if (canCook) {
+            if (!pit.liHasRoomFor(heldItem)) {
+                if (!level.isClientSide) {
+                    boolean full = ItemStack.isSameItemSameTags(pit.getLiContents(), heldItem);
+                    ActionBarGate.notify(player, Component.translatable(full
+                            ? "message.forgeborneodyssey.firepit.li_contents_full"
+                            : "message.forgeborneodyssey.firepit.li_occupied",
+                            pit.getLiContents().getCount(), pit.getLiContents().getMaxStackSize()));
+                }
+                return InteractionResult.FAIL;
+            }
+            if (!level.isClientSide) {
+                pit.liInsertOne(heldItem);
+                if (!player.getAbilities().instabuild) {
+                    heldItem.shrink(1);
+                    player.setItemInHand(hand, heldItem);
+                }
+                level.playSound(null, pos, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 0.5F, 1.4F);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
+        // 3) 空手：潜行全取（内容空则连同陶鬲一起收走），否则取一份
+        if (heldItem.isEmpty()) {
+            if (player.isShiftKeyDown()) {
+                if (!level.isClientSide) {
+                    ItemStack inLi = pit.getLiContents();
+                    if (!inLi.isEmpty()) {
+                        player.getInventory().placeItemBackInInventory(inLi.copy());
+                        pit.liTakeAll();
+                        level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.2F);
+                    } else {
+                        if (!player.isCreative()) {
+                            player.getInventory().placeItemBackInInventory(new ItemStack(ModItems.POTTERY_LI.get()));
+                        }
+                        pit.detachLi();
+                        level.playSound(null, pos, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 0.55F, 1.1F);
+                    }
+                }
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
+            ItemStack inLi = pit.getLiContents();
+            if (!inLi.isEmpty()) {
+                if (!level.isClientSide) {
+                    ItemStack one = pit.liTakeOne();
+                    player.getInventory().placeItemBackInInventory(one);
+                    level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.2F);
+                }
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
+            return null; // 陶鬲空着又没潜行：交给下面的普通火塘逻辑
+        }
+
+        return null;
+    }
+
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
         if (!state.is(newState.getBlock())) {
@@ -627,6 +759,15 @@ public class FirePitBlock extends Block implements EntityBlock {
                 // 塘里攒着的金银碎料也得倒出来
                 for (ItemStack dreg : firePitBE.takePreciousStacks()) {
                     net.minecraft.world.Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), dreg);
+                }
+                // 架在塘里的陶鬲和里面的食物也要掉出来，别跟着火塘一起没了
+                if (firePitBE.hasLi()) {
+                    net.minecraft.world.Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                            new ItemStack(ModItems.POTTERY_LI.get()));
+                    if (!firePitBE.getLiContents().isEmpty()) {
+                        net.minecraft.world.Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                                firePitBE.getLiContents().copy());
+                    }
                 }
             }
             super.onRemove(state, level, pos, newState, isMoving);

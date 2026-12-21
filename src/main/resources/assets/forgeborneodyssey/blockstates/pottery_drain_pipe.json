@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "shape=straight,facing=north": {
+      "model": "forgeborneodyssey:block/pottery_drain_pipe_straight",
+      "y": 0
+    },
+    "shape=straight,facing=east": {
+      "model": "forgeborneodyssey:block/pottery_drain_pipe_straight",
+      "y": 90
+    },
+    "shape=straight,facing=south": {
+      "model": "forgeborneodyssey:block/pottery_drain_pipe_straight",
+      "y": 180
+    },
+    "shape=straight,facing=west": {
+      "model": "forgeborneodyssey:block/pottery_drain_pipe_straight",
+      "y": 270
+    },
+    "shape=bend,facing=north": {
+      "model": "forgeborneodyssey:block/pottery_drain_pipe_bend",
+      "y": 0
+    },
+    "shape=bend,facing=east": {
+      "model": "forgeborneodyssey:block/pottery_drain_pipe_bend",
+      "y": 90
+    },
+    "shape=bend,facing=south": {
+      "model": "forgeborneodyssey:block/pottery_drain_pipe_bend",
+      "y": 180
+    },
+    "shape=bend,facing=west": {
+      "model": "forgeborneodyssey:block/pottery_drain_pipe_bend",
+      "y": 270
+    },
+    "shape=tee,facing=north": {
+      "model": "forgeborneodyssey:block/pottery_drain_pipe_tee",
+      "y": 0
+    },
+    "shape=tee,facing=east": {
+      "model": "forgeborneodyssey:block/pottery_drain_pipe_tee",
+      "y": 90
+    },
+    "shape=tee,facing=south": {
+      "model": "forgeborneodyssey:block/pottery_drain_pipe_tee",
+      "y": 180
+    },
+    "shape=tee,facing=west": {
+      "model": "forgeborneodyssey:block/pottery_drain_pipe_tee",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "textures": {
+    "lacquer_tray_black": "forgeborneodyssey:block/lacquer_tray_black",
+    "hall_cinnabar": "forgeborneodyssey:block/hall_cinnabar",
+    "ridge_rope": "forgeborneodyssey:block/ridge_rope",
+    "particle": "forgeborneodyssey:block/lacquer_tray_black"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        3
+      ],
+      "to": [
+        3,
+        7,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#lacquer_tray_black"
+        },
+        "down": {
+          "texture": "#lacquer_tray_black",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#lacquer_tray_black"
+        },
+        "east": {
+          "texture": "#lacquer_tray_black"
+        },
+        "south": {
+          "texture": "#lacquer_tray_black"
+        },
+        "west": {
+          "texture": "#lacquer_tray_black"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        0,
+        3
+      ],
+      "to": [
+        15,
+        7,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#lacquer_tray_black"
+        },
+        "down": {
+          "texture": "#lacquer_tray_black",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#lacquer_tray_black"
+        },
+        "east": {
+          "texture": "#lacquer_tray_black"
+        },
+        "south": {
+          "texture": "#lacquer_tray_black"
+        },
+        "west": {
+          "texture": "#lacquer_tray_black"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        7,
+        1
+      ],
+      "to": [
+        16,
+        8,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_cinnabar"
+        },
+        "down": {
+          "texture": "#hall_cinnabar"
+        },
+        "north": {
+          "texture": "#hall_cinnabar"
+        },
+        "east": {
+          "texture": "#hall_cinnabar",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#hall_cinnabar"
+        },
+        "west": {
+          "texture": "#hall_cinnabar",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        1
+      ],
+      "to": [
+        16,
+        9,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#lacquer_tray_black"
+        },
+        "down": {
+          "texture": "#lacquer_tray_black"
+        },
+        "north": {
+          "texture": "#lacquer_tray_black"
+        },
+        "east": {
+          "texture": "#lacquer_tray_black",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#lacquer_tray_black"
+        },
+        "west": {
+          "texture": "#lacquer_tray_black",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        9,
+        5
+      ],
+      "to": [
+        13,
+        10,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_cinnabar"
+        },
+        "down": {
+          "texture": "#hall_cinnabar"
+        },
+        "north": {
+          "texture": "#hall_cinnabar"
+        },
+        "east": {
+          "texture": "#hall_cinnabar"
+        },
+        "south": {
+          "texture": "#hall_cinnabar"
+        },
+        "west": {
+          "texture": "#hall_cinnabar"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        10,
+        6
+      ],
+      "to": [
+        11,
+        11,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#ridge_rope"
+        },
+        "down": {
+          "texture": "#ridge_rope"
+        },
+        "north": {
+          "texture": "#ridge_rope"
+        },
+        "east": {
+          "texture": "#ridge_rope"
+        },
+        "south": {
+          "texture": "#ridge_rope"
+        },
+        "west": {
+          "texture": "#ridge_rope"
+        }
+      }
+    }
+  ]
+}

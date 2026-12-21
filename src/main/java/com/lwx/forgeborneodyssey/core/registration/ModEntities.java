@@ -10,6 +10,7 @@ import com.lwx.forgeborneodyssey.entities.StoneArrow;
 import com.lwx.forgeborneodyssey.entities.BoneArrow;
 import com.lwx.forgeborneodyssey.entities.CorpseEntity;
 import com.lwx.forgeborneodyssey.entities.BisonEntity;
+import com.lwx.forgeborneodyssey.entities.XiaVillagerEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.registries.DeferredRegister;
@@ -106,5 +107,25 @@ public class ModEntities {
             .sized(1.8F, 2.2F)
             .clientTrackingRange(10)
             .build(ForgeborneOdyssey.MOD_ID + ":bison")
+    );
+
+    // 夏朝聚落村民（六个成年变体共用这个类型，外观由 Variant 决定）
+    public static final RegistryObject<EntityType<XiaVillagerEntity>> XIA_VILLAGER = ENTITY_TYPES.register(
+        "xia_villager",
+        () -> EntityType.Builder.of(XiaVillagerEntity::new, MobCategory.CREATURE)
+            .sized(0.6F, 1.75F)
+            .clientTrackingRange(10)
+            .updateInterval(3)
+            .build(ForgeborneOdyssey.MOD_ID + ":xia_villager")
+    );
+
+    // 夏朝儿童：身体缩到 0.68，碰撞箱比成人小一圈
+    public static final RegistryObject<EntityType<XiaVillagerEntity>> XIA_VILLAGER_CHILD = ENTITY_TYPES.register(
+        "xia_villager_child",
+        () -> EntityType.Builder.of(XiaVillagerEntity::new, MobCategory.CREATURE)
+            .sized(0.45F, 1.2F)
+            .clientTrackingRange(10)
+            .updateInterval(3)
+            .build(ForgeborneOdyssey.MOD_ID + ":xia_villager_child")
     );
 }

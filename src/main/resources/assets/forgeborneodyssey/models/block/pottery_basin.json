@@ -1,0 +1,355 @@
+{
+ "textures": {
+  "particle": "forgeborneodyssey:block/pottery_gray",
+  "gray": "forgeborneodyssey:block/pottery_gray",
+  "inner": "forgeborneodyssey:block/pottery_inner"
+ },
+ "elements": [
+  {
+   "from": [
+    4.2,
+    0.0,
+    4.2
+   ],
+   "to": [
+    11.8,
+    0.9,
+    11.8
+   ],
+   "faces": {
+    "down": {
+     "texture": "#gray",
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#gray"
+    },
+    "north": {
+     "texture": "#gray"
+    },
+    "south": {
+     "texture": "#gray"
+    },
+    "west": {
+     "texture": "#gray"
+    },
+    "east": {
+     "texture": "#gray"
+    }
+   },
+   "name": "base"
+  },
+  {
+   "from": [
+    3.4,
+    0.9,
+    3.4
+   ],
+   "to": [
+    12.6,
+    2.8,
+    12.6
+   ],
+   "faces": {
+    "down": {
+     "texture": "#gray"
+    },
+    "up": {
+     "texture": "#gray"
+    },
+    "north": {
+     "texture": "#gray"
+    },
+    "south": {
+     "texture": "#gray"
+    },
+    "west": {
+     "texture": "#gray"
+    },
+    "east": {
+     "texture": "#gray"
+    }
+   },
+   "name": "wall_low"
+  },
+  {
+   "from": [
+    2.4,
+    2.8,
+    2.4
+   ],
+   "to": [
+    13.6,
+    4.4,
+    13.6
+   ],
+   "faces": {
+    "down": {
+     "texture": "#gray"
+    },
+    "up": {
+     "texture": "#gray"
+    },
+    "north": {
+     "texture": "#gray"
+    },
+    "south": {
+     "texture": "#gray"
+    },
+    "west": {
+     "texture": "#gray"
+    },
+    "east": {
+     "texture": "#gray"
+    }
+   },
+   "name": "wall_up"
+  },
+  {
+   "from": [
+    1.6,
+    4.4,
+    1.6
+   ],
+   "to": [
+    14.4,
+    5.5,
+    3.6
+   ],
+   "faces": {
+    "down": {
+     "texture": "#gray"
+    },
+    "up": {
+     "texture": "#gray"
+    },
+    "north": {
+     "texture": "#gray"
+    },
+    "south": {
+     "texture": "#gray"
+    },
+    "west": {
+     "texture": "#gray"
+    },
+    "east": {
+     "texture": "#gray"
+    }
+   },
+   "name": "rim_n"
+  },
+  {
+   "from": [
+    1.6,
+    4.4,
+    12.4
+   ],
+   "to": [
+    14.4,
+    5.5,
+    14.4
+   ],
+   "faces": {
+    "down": {
+     "texture": "#gray"
+    },
+    "up": {
+     "texture": "#gray"
+    },
+    "north": {
+     "texture": "#gray"
+    },
+    "south": {
+     "texture": "#gray"
+    },
+    "west": {
+     "texture": "#gray"
+    },
+    "east": {
+     "texture": "#gray"
+    }
+   },
+   "name": "rim_s"
+  },
+  {
+   "from": [
+    1.6,
+    4.4,
+    3.6
+   ],
+   "to": [
+    3.6,
+    5.5,
+    12.4
+   ],
+   "faces": {
+    "down": {
+     "texture": "#gray"
+    },
+    "up": {
+     "texture": "#gray"
+    },
+    "north": {
+     "texture": "#gray"
+    },
+    "south": {
+     "texture": "#gray"
+    },
+    "west": {
+     "texture": "#gray"
+    },
+    "east": {
+     "texture": "#gray"
+    }
+   },
+   "name": "rim_w"
+  },
+  {
+   "from": [
+    12.4,
+    4.4,
+    3.6
+   ],
+   "to": [
+    14.4,
+    5.5,
+    12.4
+   ],
+   "faces": {
+    "down": {
+     "texture": "#gray"
+    },
+    "up": {
+     "texture": "#gray"
+    },
+    "north": {
+     "texture": "#gray"
+    },
+    "south": {
+     "texture": "#gray"
+    },
+    "west": {
+     "texture": "#gray"
+    },
+    "east": {
+     "texture": "#gray"
+    }
+   },
+   "name": "rim_e"
+  },
+  {
+   "from": [
+    3.0,
+    4.46,
+    3.0
+   ],
+   "to": [
+    13.0,
+    4.52,
+    13.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#inner"
+    }
+   },
+   "name": "floor"
+  }
+ ],
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "scale": [
+    0.48,
+    0.48,
+    0.48
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    -135,
+    0
+   ],
+   "scale": [
+    0.48,
+    0.48,
+    0.48
+   ]
+  },
+  "ground": {
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  "gui": {
+   "rotation": [
+    30,
+    -135,
+    0
+   ],
+   "scale": [
+    0.75,
+    0.75,
+    0.75
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    0.6,
+    0.6,
+    0.6
+   ]
+  }
+ }
+}

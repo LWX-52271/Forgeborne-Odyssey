@@ -1,0 +1,44 @@
+{
+  "textures": {
+    "hall_border": "forgeborneodyssey:block/hall_border",
+    "particle": "forgeborneodyssey:block/hall_border"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        6
+      ],
+      "to": [
+        16,
+        16,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_border",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#hall_border",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#hall_border"
+        },
+        "east": {
+          "texture": "#hall_border",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#hall_border"
+        },
+        "west": {
+          "texture": "#hall_border",
+          "cullface": "west"
+        }
+      }
+    }
+  ]
+}

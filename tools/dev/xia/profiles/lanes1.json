@@ -1,0 +1,253 @@
+{
+  "title": "主街路口、里井与公共晒场",
+  "baseline": "rites1",
+  "temple": true,
+  "boxes": [
+    [
+      -143,
+      0,
+      -203,
+      -143,
+      4,
+      -203
+    ],
+    [
+      -133,
+      0,
+      -193,
+      -133,
+      4,
+      -193
+    ],
+    [
+      69,
+      0,
+      -203,
+      69,
+      4,
+      -203
+    ],
+    [
+      79,
+      0,
+      -193,
+      79,
+      4,
+      -193
+    ],
+    [
+      -143,
+      0,
+      59,
+      -143,
+      4,
+      59
+    ],
+    [
+      -133,
+      0,
+      69,
+      -133,
+      4,
+      69
+    ],
+    [
+      69,
+      0,
+      59,
+      69,
+      4,
+      59
+    ],
+    [
+      -73,
+      0,
+      69,
+      -73,
+      4,
+      69
+    ],
+    [
+      -63,
+      0,
+      69,
+      -63,
+      4,
+      69
+    ],
+    [
+      -205,
+      4,
+      111,
+      -203,
+      4,
+      113
+    ],
+    [
+      -201,
+      1,
+      115,
+      -201,
+      1,
+      115
+    ],
+    [
+      -107,
+      4,
+      167,
+      -105,
+      4,
+      169
+    ],
+    [
+      -103,
+      1,
+      171,
+      -103,
+      1,
+      171
+    ],
+    [
+      -89,
+      4,
+      102,
+      -87,
+      4,
+      104
+    ],
+    [
+      -85,
+      1,
+      106,
+      -85,
+      1,
+      106
+    ],
+    [
+      -147,
+      1,
+      166,
+      -147,
+      1,
+      166
+    ],
+    [
+      -107,
+      1,
+      5,
+      -107,
+      1,
+      7
+    ],
+    [
+      -31,
+      1,
+      9,
+      -31,
+      1,
+      9
+    ],
+    [
+      -80,
+      6,
+      48,
+      -80,
+      6,
+      51
+    ],
+    [
+      -58,
+      6,
+      48,
+      -58,
+      6,
+      51
+    ],
+    [
+      -57,
+      0,
+      153,
+      -24,
+      2,
+      161
+    ]
+  ],
+  "crop": [
+    -241,
+    -271,
+    153,
+    191
+  ],
+  "views": "xia_lanes1_views.json",
+  "labels": [
+    "夏都总览",
+    "北路",
+    "东路",
+    "西街",
+    "宫城南街",
+    "灯柱",
+    "西守席",
+    "东守席",
+    "宫内西席",
+    "宫内东席",
+    "双院井",
+    "水边井",
+    "田井",
+    "果圃",
+    "公共晒场",
+    "晾架",
+    "磨区",
+    "过道"
+  ],
+  "blocks": [],
+  "expected": {
+    "roofs": 85,
+    "doors": 308,
+    "matBeds": 355,
+    "cores": 12
+  },
+  "protected": [
+    "AudienceHall",
+    "AudienceCourt",
+    "PalacePerimeter",
+    "RearResidence",
+    "XiaCapitalPopulation",
+    "AncestralTemple",
+    "BanquetCourt",
+    "PalaceBuilder",
+    "OuterCityBuilder",
+    "XiaOuterKit",
+    "NobleHouse",
+    "OfficialCourt",
+    "WestMarket",
+    "EastGarden",
+    "XiaOuterCivic",
+    "XiaOuterHomes",
+    "PotteryCourt",
+    "BronzeCourt",
+    "CraftFrame",
+    "StoneCourt",
+    "TextileCourt",
+    "XiaOuterCraft",
+    "HomeRow",
+    "HomeCourt",
+    "HomeWest",
+    "FarmCourt",
+    "NorthRites"
+  ],
+  "banquet": true,
+  "noble": true,
+  "official": true,
+  "market": true,
+  "garden": true,
+  "pottery": true,
+  "bronze": true,
+  "stone": true,
+  "textile": true,
+  "homes": true,
+  "courts": true,
+  "terrace": true,
+  "farm": true,
+  "rites": true,
+  "lanes": true
+}

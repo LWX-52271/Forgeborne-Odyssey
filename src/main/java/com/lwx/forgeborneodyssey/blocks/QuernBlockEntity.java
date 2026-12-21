@@ -38,20 +38,38 @@ public class QuernBlockEntity extends BlockEntity {
     }
 
     public void crank() {
-        if (!hasUpperPart) return;
+        if (level == null || level.isClientSide) {
+            if (!hasUpperPart) return;
+            rotationRemaining += ROTATION_PER_CRANK;
+            return;
+        }
+        ItemStack result = crankOnce();
+        if (!result.isEmpty()) {
+            Containers.dropItemStack(level,
+                    worldPosition.getX() + 0.5,
+                    worldPosition.getY() + 0.7,
+                    worldPosition.getZ() + 0.5, result);
+        }
+    }
+
+    /**
+     * 转一下磨（真加进度、真扣料），磨好的粉交还给调用方而不是直接掉出来。
+     * 玩家和村民共用这一份规则：玩家掉到地上，村民抱进怀里。
+     *
+     * @return 磨好的一份成品；还在磨 / 没上扇 / 没料时返回空栈
+     */
+    public ItemStack crankOnce() {
+        if (!hasUpperPart) return ItemStack.EMPTY;
         rotationRemaining += ROTATION_PER_CRANK;
+        ItemStack result = ItemStack.EMPTY;
         if (!inputItem.isEmpty()) {
             progress += PROGRESS_PER_CRANK;
             if (progress >= GRIND_TIME) {
-                if (level != null && !level.isClientSide) {
-                    ItemStack result = getGrindResult(inputItem);
-                    if (result != null && !result.isEmpty()) {
-                        QualityHelper.inheritWithLossPerItem(result, inputItem, 0.05f, result.getCount());
-                        Containers.dropItemStack(level,
-                                worldPosition.getX() + 0.5,
-                                worldPosition.getY() + 0.7,
-                                worldPosition.getZ() + 0.5, result);
-                    }
+                result = getGrindResult(inputItem);
+                if (result == null || result.isEmpty()) {
+                    result = ItemStack.EMPTY;
+                } else {
+                    QualityHelper.inheritWithLossPerItem(result, inputItem, 0.05f, result.getCount());
                 }
                 inputItem = ItemStack.EMPTY;
                 progress = 0;
@@ -59,6 +77,7 @@ public class QuernBlockEntity extends BlockEntity {
         }
         setChanged();
         syncToNearbyPlayers();
+        return result;
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, QuernBlockEntity entity) {

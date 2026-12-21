@@ -43,6 +43,7 @@ public class StoneWorkshopRemainsStructure extends Structure {
             return Optional.empty();
         }
 
+        if (CapitalGuard.overlapsCapital(context, blockX, blockZ, StoneWorkshopRemainsPiece.SIZE)) return Optional.empty();
         return Optional.of(new GenerationStub(surfacePos, piecesBuilder -> {
             piecesBuilder.addPiece(new StoneWorkshopRemainsPiece(surfacePos));
         }));

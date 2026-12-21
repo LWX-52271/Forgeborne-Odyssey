@@ -1,0 +1,173 @@
+{
+  "title": "十组民居与七座附棚重建",
+  "baseline": "lanes1",
+  "temple": true,
+  "boxes": [
+    [
+      -230,
+      0,
+      68,
+      -155,
+      15,
+      81
+    ],
+    [
+      -231,
+      1,
+      87,
+      -205,
+      15,
+      109
+    ],
+    [
+      -203,
+      1,
+      87,
+      -183,
+      15,
+      101
+    ],
+    [
+      -179,
+      3,
+      89,
+      -165,
+      12,
+      95
+    ],
+    [
+      -92,
+      1,
+      119,
+      -78,
+      15,
+      133
+    ],
+    [
+      -230,
+      1,
+      118,
+      -200,
+      15,
+      133
+    ],
+    [
+      -196,
+      1,
+      121,
+      -175,
+      16,
+      135
+    ],
+    [
+      -131,
+      1,
+      87,
+      -101,
+      15,
+      112
+    ],
+    [
+      -61,
+      0,
+      87,
+      -23,
+      15,
+      102
+    ],
+    [
+      -152,
+      3,
+      160,
+      -145,
+      12,
+      166
+    ]
+  ],
+  "crop": [
+    -237,
+    60,
+    -16,
+    175
+  ],
+  "views": "xia_dwellings1_views.json",
+  "labels": [
+    "西里",
+    "半地穴",
+    "穴内",
+    "北排",
+    "长屋前廊",
+    "长屋内部",
+    "匠户",
+    "束帘窗",
+    "匠棚",
+    "双仓院",
+    "厢棚接缝",
+    "农家",
+    "牲畜棚",
+    "临水屋",
+    "氏族长屋",
+    "长屋火塘",
+    "干栏楼",
+    "台阶",
+    "晒场",
+    "共井两户",
+    "东户",
+    "果棚"
+  ],
+  "blocks": [
+    "reed_shutter"
+  ],
+  "expected": {
+    "roofs": 85,
+    "doors": 308,
+    "matBeds": 355,
+    "cores": 12
+  },
+  "protected": [
+    "AudienceHall",
+    "AudienceCourt",
+    "PalacePerimeter",
+    "RearResidence",
+    "XiaCapitalPopulation",
+    "AncestralTemple",
+    "BanquetCourt",
+    "PalaceBuilder",
+    "OuterCityBuilder",
+    "XiaOuterKit",
+    "NobleHouse",
+    "OfficialCourt",
+    "WestMarket",
+    "EastGarden",
+    "XiaOuterCivic",
+    "XiaOuterHomes",
+    "PotteryCourt",
+    "BronzeCourt",
+    "CraftFrame",
+    "StoneCourt",
+    "TextileCourt",
+    "XiaOuterCraft",
+    "HomeRow",
+    "HomeCourt",
+    "HomeWest",
+    "FarmCourt",
+    "NorthRites",
+    "CityLanes"
+  ],
+  "banquet": true,
+  "noble": true,
+  "official": true,
+  "market": true,
+  "garden": true,
+  "pottery": true,
+  "bronze": true,
+  "stone": true,
+  "textile": true,
+  "homes": true,
+  "courts": true,
+  "terrace": true,
+  "farm": true,
+  "rites": true,
+  "lanes": true,
+  "dwellings": true
+}

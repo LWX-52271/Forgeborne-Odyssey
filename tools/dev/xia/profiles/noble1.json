@@ -1,0 +1,14 @@
+{
+  "title": "东街贵族四宅",
+  "baseline": "banquet1",
+  "temple": true,
+  "boxes": [[82, 0, -176, 140, 18, -137], [82, 0, -131, 140, 18, -92], [82, 0, -86, 140, 18, -47], [82, 0, -41, 140, 18, -2]],
+  "crop": [76, -183, 146, 4],
+  "views": "xia_noble1_views.json",
+  "labels": ["北宅前堂", "后室", "北宅西室", "菜畦与门巷", "第二院", "长厢内", "门内值守", "仪堂柱廊", "仪堂", "仪堂陈设", "东轩", "苑宅檐角", "池岸木台", "池园与西轩", "北两宅", "南两宅", "正堂脊帽"],
+  "blocks": [],
+  "expected": {"roofs": 85, "doors": 308, "matBeds": 355, "cores": 12},
+  "protected": ["AudienceHall", "AudienceCourt", "PalacePerimeter", "RearResidence", "XiaCapitalPopulation", "AncestralTemple", "BanquetCourt", "PalaceBuilder", "OuterCityBuilder", "XiaOuterKit"],
+  "banquet": true,
+  "noble": true
+}

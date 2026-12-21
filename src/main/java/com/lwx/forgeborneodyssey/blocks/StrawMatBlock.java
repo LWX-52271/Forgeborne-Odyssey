@@ -96,7 +96,9 @@ public class StrawMatBlock extends BedBlock {
     /** 脚下有没有能承住的顶面。 */
     private static boolean hasFloor(LevelReader level, BlockPos pos) {
         BlockPos below = pos.below();
-        return level.getBlockState(below).isFaceSturdy(level, below, Direction.UP);
+        BlockState floor = level.getBlockState(below);
+        // Legacy settlement blueprints also placed mats directly on packed road soil.
+        return floor.getBlock() instanceof RoadSoilBlock || floor.isFaceSturdy(level, below, Direction.UP);
     }
 
     @Override
@@ -259,5 +261,16 @@ public class StrawMatBlock extends BedBlock {
     /** 床会把人弹起来（原版床能当蹦床），草席不弹。 */
     @Override
     public void updateEntityAfterFallOn(BlockGetter level, Entity entity) {
+    }
+
+    /**
+     * 寻路直接当障碍：草席是躺的地方、草编篮是装东西的、细木柱是根杆子，
+     * 现实里没人踩上去。返回 false 之后 mob 会绕开，不会站上去原地蹦。
+     */
+    @Override
+    public boolean isPathfindable(BlockState state, net.minecraft.world.level.BlockGetter level,
+                                  net.minecraft.core.BlockPos pos,
+                                  net.minecraft.world.level.pathfinder.PathComputationType type) {
+        return false;
     }
 }

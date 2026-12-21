@@ -1,0 +1,136 @@
+{
+  "textures": {
+    "polished_limestone_block": "forgeborneodyssey:block/polished_limestone_block",
+    "hall_cedar": "forgeborneodyssey:block/hall_cedar",
+    "particle": "forgeborneodyssey:block/polished_limestone_block"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        5,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#polished_limestone_block"
+        },
+        "down": {
+          "texture": "#polished_limestone_block",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#polished_limestone_block",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#polished_limestone_block",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#polished_limestone_block",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#polished_limestone_block",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        5,
+        1
+      ],
+      "to": [
+        15,
+        9,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#polished_limestone_block"
+        },
+        "down": {
+          "texture": "#polished_limestone_block"
+        },
+        "north": {
+          "texture": "#polished_limestone_block"
+        },
+        "east": {
+          "texture": "#polished_limestone_block"
+        },
+        "south": {
+          "texture": "#polished_limestone_block"
+        },
+        "west": {
+          "texture": "#polished_limestone_block"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        9,
+        2
+      ],
+      "to": [
+        14,
+        16,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_cedar",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#hall_cedar"
+        },
+        "north": {
+          "texture": "#hall_cedar",
+          "uv": [
+            2,
+            0,
+            14,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#hall_cedar",
+          "uv": [
+            2,
+            0,
+            14,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#hall_cedar",
+          "uv": [
+            2,
+            0,
+            14,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#hall_cedar",
+          "uv": [
+            2,
+            0,
+            14,
+            7
+          ]
+        }
+      }
+    }
+  ],
+  "ambientocclusion": true
+}

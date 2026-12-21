@@ -57,6 +57,8 @@ public class FirePitBlockEntity extends BlockEntity {
     private ItemStack fuelItem = ItemStack.EMPTY;  // 当前燃料物品
     private int fuelTime = 0;  // 当前燃料剩余时间（tick）
     private int maxFuelTime = 0;  // 最大燃料时间
+    /** 村落火塘：生成时就点着的长明火种，不耗柴、不会自己熄灭（玩家浇水/铲子仍能灭掉）。 */
+    private boolean villageHearth = false;
     
     // 烧制相关数据
     private int smeltingTime = 0;  // 当前烧制时间（tick）
@@ -74,6 +76,12 @@ public class FirePitBlockEntity extends BlockEntity {
     private int silverGramG = 0;
     private int preciousMeltTicks = 0;   // 正在化开的进度（刻）
     private int preciousMetal = 0;       // 0 没有，1 金，2 银
+
+    // 架进火塘里的陶鬲：存在火塘方块实体里，三足直接踩在塘底炭灰上（不再浮在上方一格）
+    private boolean hasLi = false;
+    private ItemStack liContents = ItemStack.EMPTY;
+    private int liCookTime = 0;
+    private int liCookTotal = 0;
     
     // 金属坯料到软化坯料的映射关系
     private static final Map<Class<? extends AbstractMetalBilletItem>, Item> SMELTING_MAP = new HashMap<>() {{
@@ -155,6 +163,29 @@ public class FirePitBlockEntity extends BlockEntity {
         fuelItem = ItemStack.EMPTY;
         fuelTime = 0;
         maxFuelTime = 0;
+        setChanged();
+    }
+
+    public boolean isVillageHearth() {
+        return villageHearth;
+    }
+
+    /** 标成村落火塘并填满干柴。只在世界生成 / 调试指令里调用。 */
+    public void setVillageHearth(boolean hearth) {
+        villageHearth = hearth;
+        if (hearth) {
+            refillHearthFuel();
+        }
+        setChanged();
+    }
+
+    /** 火种保底燃料：满膛干柴（fuelTime=MAX_FUEL_TIME），供客户端进度条与洒水制炭判定读取。 */
+    public void refillHearthFuel() {
+        ItemStack wood = new ItemStack(com.lwx.forgeborneodyssey.core.registration.ModItems.FIREWOOD.get());
+        fuelItem = wood;
+        fuelItem.setCount(1);
+        fuelTime = MAX_FUEL_TIME;
+        maxFuelTime = MAX_FUEL_TIME;
         setChanged();
     }
     
@@ -345,7 +376,12 @@ public class FirePitBlockEntity extends BlockEntity {
         
         // 如果正在燃烧，消耗燃料
         if (isLit) {
-            if (hasFuel) {
+            if (villageHearth) {
+                // 村落火塘是长明火种：不烧柴，燃料槽常满，也不会自己熄灭
+                if (fuelTime < MAX_FUEL_TIME || fuelItem.isEmpty()) {
+                    refillHearthFuel();
+                }
+            } else if (hasFuel) {
                 // 在消耗燃料前保存燃料类型用于灰烬掉落
                 Item fuelType = !fuelItem.isEmpty() ? fuelItem.getItem() : null;
                 
@@ -488,8 +524,123 @@ public class FirePitBlockEntity extends BlockEntity {
             }
         }
         
+        // 架在塘里的陶鬲：用同一套烹饪表把里面的生食煮熟（火一停进度就停住，不倒退）
+        tickLi(isLit);
+
         if (isSmelting || isCooking) {
             setChanged();
+        }
+    }
+
+    // ===== 架进火塘的陶鬲 =====
+
+    /** 火塘里是否架着一口陶鬲。 */
+    public boolean hasLi() {
+        return hasLi;
+    }
+
+    /** 陶鬲里正盛着的东西（生食 / 熟食）。 */
+    public ItemStack getLiContents() {
+        return liContents;
+    }
+
+    public void attachLi() {
+        hasLi = true;
+        liContents = ItemStack.EMPTY;
+        liCookTime = 0;
+        liCookTotal = 0;
+        setChanged();
+        sync();
+    }
+
+    /** 取下陶鬲（内容物需由调用方先取空）。 */
+    public void detachLi() {
+        hasLi = false;
+        liContents = ItemStack.EMPTY;
+        liCookTime = 0;
+        liCookTotal = 0;
+        setChanged();
+        sync();
+    }
+
+    /** 陶鬲还能不能再塞一份这种食物：只收同一种，按该物品的堆叠上限封顶。 */
+    public boolean liHasRoomFor(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        if (liContents.isEmpty()) return true;
+        return ItemStack.isSameItemSameTags(liContents, stack) && liContents.getCount() < liContents.getMaxStackSize();
+    }
+
+    public boolean liInsertOne(ItemStack from) {
+        if (!liHasRoomFor(from)) return false;
+        if (liContents.isEmpty()) {
+            liContents = from.copy();
+            liContents.setCount(1);
+            liCookTime = 0;
+            liCookTotal = 0;
+        } else {
+            liContents.grow(1);
+        }
+        setChanged();
+        sync();
+        return true;
+    }
+
+    public ItemStack liTakeOne() {
+        if (liContents.isEmpty()) return ItemStack.EMPTY;
+        ItemStack out = liContents.copy();
+        out.setCount(1);
+        liContents.shrink(1);
+        if (liContents.isEmpty()) {
+            liContents = ItemStack.EMPTY;
+            liCookTime = 0;
+            liCookTotal = 0;
+        }
+        setChanged();
+        sync();
+        return out;
+    }
+
+    public ItemStack liTakeAll() {
+        ItemStack out = liContents;
+        liContents = ItemStack.EMPTY;
+        liCookTime = 0;
+        liCookTotal = 0;
+        setChanged();
+        sync();
+        return out;
+    }
+
+    private void sync() {
+        if (level != null && !level.isClientSide) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
+
+    private void tickLi(boolean lit) {
+        if (!hasLi || liContents.isEmpty()) return;
+        if (!lit || !FoodCookingRecipes.canBeCooked(liContents)) return;
+        if (liCookTotal <= 0) {
+            liCookTotal = FoodCookingRecipes.getCookingTime(liContents);
+            if (liCookTotal > 0) {
+                level.playSound(null, worldPosition, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.5F, 1.2F);
+            }
+        }
+        liCookTime++;
+        if (liCookTime >= liCookTotal) {
+            ItemStack cooked = FoodCookingRecipes.getCookedResult(liContents);
+            if (!cooked.isEmpty()) {
+                cooked = cooked.copy();
+                cooked.setCount(liContents.getCount()); // 整份同种生食一起熟，件数不能丢
+                liContents = cooked;
+                liCookTime = 0;
+                liCookTotal = 0;
+                setChanged();
+                sync();
+                level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.35F, 1.4F);
+            } else {
+                liCookTime = 0;
+                liCookTotal = 0;
+            }
         }
     }
     
@@ -689,6 +840,7 @@ public class FirePitBlockEntity extends BlockEntity {
         }
         tag.putInt("FuelTime", fuelTime);
         tag.putInt("MaxFuelTime", maxFuelTime);
+        tag.putBoolean("VillageHearth", villageHearth);
         // 保存烹饪状态
         tag.putInt("CookingTime", cookingTime);
         tag.putInt("MaxCookingTime", maxCookingTime);
@@ -701,6 +853,13 @@ public class FirePitBlockEntity extends BlockEntity {
         tag.putInt("SilverG", silverGramG);
         tag.putInt("PreciousMeltTicks", preciousMeltTicks);
         tag.putInt("PreciousMetal", preciousMetal);
+        // 架在塘里的陶鬲（含内容物与烹饪进度）
+        tag.putBoolean("HasLi", hasLi);
+        if (!liContents.isEmpty()) {
+            tag.put("LiContents", liContents.save(new CompoundTag()));
+        }
+        tag.putInt("LiCookTime", liCookTime);
+        tag.putInt("LiCookTotal", liCookTotal);
     }
 
     @Override
@@ -712,6 +871,7 @@ public class FirePitBlockEntity extends BlockEntity {
         // 旧存档可能把整组煤都烧进去了，读进来先按现在的容量削平，不让它继续烧一个多小时
         fuelTime = Math.min(tag.getInt("FuelTime"), MAX_FUEL_TIME);
         maxFuelTime = Math.min(tag.getInt("MaxFuelTime"), MAX_FUEL_TIME);
+        villageHearth = tag.getBoolean("VillageHearth");
         // 加载烹饪状态
         cookingTime = tag.getInt("CookingTime");
         maxCookingTime = tag.getInt("MaxCookingTime");
@@ -724,6 +884,10 @@ public class FirePitBlockEntity extends BlockEntity {
         silverGramG = tag.getInt("SilverG");
         preciousMeltTicks = tag.getInt("PreciousMeltTicks");
         preciousMetal = tag.getInt("PreciousMetal");
+        hasLi = tag.getBoolean("HasLi");
+        liContents = tag.contains("LiContents") ? ItemStack.of(tag.getCompound("LiContents")) : ItemStack.EMPTY;
+        liCookTime = tag.getInt("LiCookTime");
+        liCookTotal = tag.getInt("LiCookTotal");
     }
 
     @Nullable

@@ -313,8 +313,12 @@ public final class OreDeposits {
     public static void generate(ChunkAccess chunk, long worldSeed) {
         Deposit deposit = select(chunk, worldSeed);
         if (deposit != null) {
-            place(chunk, fitInChunk(chunk, deposit));
+            placeSelected(chunk, deposit);
         }
+    }
+
+    static void placeSelected(ChunkAccess chunk, Deposit deposit) {
+        place(chunk, fitInChunk(chunk, deposit));
     }
 
     /**

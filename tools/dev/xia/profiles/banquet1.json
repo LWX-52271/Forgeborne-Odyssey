@@ -1,0 +1,13 @@
+{
+  "title": "四号朝堂与宴飨院",
+  "baseline": "temple1",
+  "temple": true,
+  "boxes": [[-12, 0, -68, 56, 24, 40], [15, 4, 41, 29, 10, 44], [57, 4, 8, 59, 10, 24]],
+  "crop": [-17, -73, 66, 49],
+  "views": "xia_banquet1_views.json",
+  "labels": ["朝堂正面", "踏道", "前廊", "东南檐角", "朝堂内景", "高座", "西席", "西庑备餐", "东庑酒器", "东便道", "东门外", "井架", "南门", "庭中双台", "全院"],
+  "blocks": [],
+  "expected": {"roofs": 85, "doors": 308, "matBeds": 355, "cores": 12},
+  "protected": ["AudienceHall", "AudienceCourt", "PalacePerimeter", "RearResidence", "XiaCapitalPopulation", "AncestralTemple"],
+  "banquet": true
+}

@@ -73,4 +73,6 @@ patches/
 bb-out/
 _tmp/
 tools/
+# Root development sources are selected by tools/.gitignore.
+!/tools/
 javac.*.args

@@ -1,0 +1,73 @@
+{
+  "title": "铸铜坊",
+  "baseline": "pottery1",
+  "temple": true,
+  "boxes": [
+    [
+      8,
+      0,
+      76,
+      55,
+      14,
+      108
+    ]
+  ],
+  "crop": [
+    1,
+    70,
+    61,
+    115
+  ],
+  "views": "xia_bronze1_views.json",
+  "labels": [
+    "全坊",
+    "西口",
+    "熔铸棚",
+    "炉列",
+    "皮囊与坩埚",
+    "试范案",
+    "檐下转角",
+    "浇铸沙床",
+    "范棚",
+    "陶范架",
+    "绿松石",
+    "铜器展台",
+    "运料道",
+    "储炭与木垛"
+  ],
+  "blocks": [
+    "foundry_hide_bellows"
+  ],
+  "expected": {
+    "roofs": 85,
+    "doors": 308,
+    "matBeds": 355,
+    "cores": 12
+  },
+  "protected": [
+    "AudienceHall",
+    "AudienceCourt",
+    "PalacePerimeter",
+    "RearResidence",
+    "XiaCapitalPopulation",
+    "AncestralTemple",
+    "BanquetCourt",
+    "PalaceBuilder",
+    "OuterCityBuilder",
+    "XiaOuterKit",
+    "NobleHouse",
+    "OfficialCourt",
+    "WestMarket",
+    "EastGarden",
+    "XiaOuterCivic",
+    "XiaOuterHomes",
+    "PotteryCourt"
+  ],
+  "banquet": true,
+  "noble": true,
+  "official": true,
+  "market": true,
+  "garden": true,
+  "pottery": true,
+  "bronze": true
+}

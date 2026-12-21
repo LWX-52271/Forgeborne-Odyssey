@@ -1,0 +1,78 @@
+{
+  "title": "纺织制革坊",
+  "baseline": "stone1",
+  "temple": true,
+  "boxes": [
+    [
+      8,
+      0,
+      119,
+      55,
+      16,
+      152
+    ]
+  ],
+  "crop": [
+    1,
+    113,
+    62,
+    158
+  ],
+  "views": "xia_textile1_views.json",
+  "labels": [
+    "全坊",
+    "坊口",
+    "织棚",
+    "织机",
+    "席位",
+    "柱础与檐角",
+    "晾晒",
+    "漂洗",
+    "纵巷",
+    "绷架",
+    "鞣缸",
+    "南墙",
+    "成品场",
+    "麻布案"
+  ],
+  "blocks": [
+    "ramie_reel"
+  ],
+  "expected": {
+    "roofs": 85,
+    "doors": 308,
+    "matBeds": 355,
+    "cores": 12
+  },
+  "protected": [
+    "AudienceHall",
+    "AudienceCourt",
+    "PalacePerimeter",
+    "RearResidence",
+    "XiaCapitalPopulation",
+    "AncestralTemple",
+    "BanquetCourt",
+    "PalaceBuilder",
+    "OuterCityBuilder",
+    "XiaOuterKit",
+    "NobleHouse",
+    "OfficialCourt",
+    "WestMarket",
+    "EastGarden",
+    "XiaOuterCivic",
+    "XiaOuterHomes",
+    "PotteryCourt",
+    "BronzeCourt",
+    "CraftFrame",
+    "StoneCourt"
+  ],
+  "banquet": true,
+  "noble": true,
+  "official": true,
+  "market": true,
+  "garden": true,
+  "pottery": true,
+  "bronze": true,
+  "stone": true,
+  "textile": true
+}

@@ -1,12 +1,17 @@
 package com.lwx.forgeborneodyssey.core.registration;
 
 import com.lwx.forgeborneodyssey.core.ForgeborneOdyssey;
+import com.lwx.forgeborneodyssey.entities.XiaVillagerVariant;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+
+import java.util.EnumMap;
+import java.util.Locale;
+import java.util.Map;
 
 /**
  * 自定义音效注册类
@@ -98,6 +103,57 @@ public class ModSounds {
     // 淘洗成功音效（锡石颗粒碰撞声）
     public static final RegistryObject<SoundEvent> PANNING_SUCCESS = SOUND_EVENTS.register("panning.success",
         () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ForgeborneOdyssey.MOD_ID, "panning.success")));
+
+    // ---------------------------------------------------------------- 夏朝村民人声与干活声
+    /** 七个变体各有自己的嗓音：ambient（两条随机）、hurt、death。 */
+    private static final Map<XiaVillagerVariant, RegistryObject<SoundEvent>> VILLAGER_AMBIENT = new EnumMap<>(XiaVillagerVariant.class);
+    private static final Map<XiaVillagerVariant, RegistryObject<SoundEvent>> VILLAGER_HURT = new EnumMap<>(XiaVillagerVariant.class);
+    private static final Map<XiaVillagerVariant, RegistryObject<SoundEvent>> VILLAGER_DEATH = new EnumMap<>(XiaVillagerVariant.class);
+
+    static {
+        for (XiaVillagerVariant variant : XiaVillagerVariant.values()) {
+            String key = variant.name().toLowerCase(Locale.ROOT);
+            VILLAGER_AMBIENT.put(variant, reg("villager." + key + ".ambient"));
+            VILLAGER_HURT.put(variant, reg("villager." + key + ".hurt"));
+            VILLAGER_DEATH.put(variant, reg("villager." + key + ".death"));
+        }
+    }
+
+    // 各岗位的干活声：石臼捣谷、织机、磨石、拍陶泥、木工
+    public static final RegistryObject<SoundEvent> VILLAGER_WORK_MORTAR = reg("villager.work.mortar");
+    public static final RegistryObject<SoundEvent> VILLAGER_WORK_LOOM = reg("villager.work.loom");
+    public static final RegistryObject<SoundEvent> VILLAGER_WORK_GRINDSTONE = reg("villager.work.grindstone");
+    public static final RegistryObject<SoundEvent> VILLAGER_WORK_POTTERY = reg("villager.work.pottery");
+    public static final RegistryObject<SoundEvent> VILLAGER_WORK_CARPENTRY = reg("villager.work.carpentry");
+
+    private static RegistryObject<SoundEvent> reg(String name) {
+        return SOUND_EVENTS.register(name,
+                () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ForgeborneOdyssey.MOD_ID, name)));
+    }
+
+    public static SoundEvent villagerAmbient(XiaVillagerVariant variant) {
+        return VILLAGER_AMBIENT.get(variant).get();
+    }
+
+    public static SoundEvent villagerHurt(XiaVillagerVariant variant) {
+        return VILLAGER_HURT.get(variant).get();
+    }
+
+    public static SoundEvent villagerDeath(XiaVillagerVariant variant) {
+        return VILLAGER_DEATH.get(variant).get();
+    }
+
+    /** 没有本命工作站（族长、儿童）返回 null。 */
+    public static SoundEvent villagerWork(XiaVillagerVariant variant) {
+        return switch (variant) {
+            case VILLAGER -> VILLAGER_WORK_MORTAR.get();
+            case WOMAN -> VILLAGER_WORK_LOOM.get();
+            case ELDER -> VILLAGER_WORK_GRINDSTONE.get();
+            case POTTER -> VILLAGER_WORK_POTTERY.get();
+            case WARRIOR -> VILLAGER_WORK_CARPENTRY.get();
+            case CHIEF, CHILD -> null;
+        };
+    }
 
     /**
      * 注册音效到事件总线

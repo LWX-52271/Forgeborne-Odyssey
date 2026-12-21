@@ -1,0 +1,216 @@
+{
+  "textures": {
+    "hall_cedar": "forgeborneodyssey:block/hall_cedar",
+    "ridge_rope": "forgeborneodyssey:block/ridge_rope",
+    "particle": "forgeborneodyssey:block/hall_cedar"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        8,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_cedar"
+        },
+        "down": {
+          "texture": "#hall_cedar",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#hall_cedar",
+          "uv": [
+            2,
+            8,
+            14,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#hall_cedar",
+          "uv": [
+            2,
+            8,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#hall_cedar",
+          "uv": [
+            2,
+            8,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#hall_cedar",
+          "uv": [
+            2,
+            8,
+            14,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        4,
+        1
+      ],
+      "to": [
+        15,
+        7,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#ridge_rope"
+        },
+        "down": {
+          "texture": "#ridge_rope"
+        },
+        "north": {
+          "texture": "#ridge_rope"
+        },
+        "east": {
+          "texture": "#ridge_rope"
+        },
+        "south": {
+          "texture": "#ridge_rope"
+        },
+        "west": {
+          "texture": "#ridge_rope"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        8,
+        1
+      ],
+      "to": [
+        15,
+        12,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_cedar"
+        },
+        "down": {
+          "texture": "#hall_cedar"
+        },
+        "north": {
+          "texture": "#hall_cedar",
+          "uv": [
+            1,
+            4,
+            15,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#hall_cedar",
+          "uv": [
+            1,
+            4,
+            15,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#hall_cedar",
+          "uv": [
+            1,
+            4,
+            15,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#hall_cedar",
+          "uv": [
+            1,
+            4,
+            15,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        12,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_cedar",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#hall_cedar"
+        },
+        "north": {
+          "texture": "#hall_cedar",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#hall_cedar",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#hall_cedar",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#hall_cedar",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "cullface": "west"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": true
+}

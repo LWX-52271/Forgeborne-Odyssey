@@ -184,6 +184,7 @@ public class ModItems {
     public static final RegistryObject<Item> WELL_PAVING_ITEM = createBlockItem("well_paving", ModBlocks.WELL_PAVING);
     public static final RegistryObject<Item> WELL_CASING_ITEM = createBlockItem("well_casing", ModBlocks.WELL_CASING);
     public static final RegistryObject<Item> WATTLE_DAUB_ITEM = createBlockItem("wattle_daub", ModBlocks.WATTLE_DAUB);
+    public static final RegistryObject<Item> WATTLE_DAUB_WALL_ITEM = createBlockItem("wattle_daub_wall", ModBlocks.WATTLE_DAUB_WALL);
     public static final RegistryObject<Item> MUD_LOW_WALL_ITEM = createBlockItem("mud_low_wall", ModBlocks.MUD_LOW_WALL);
     public static final RegistryObject<Item> MUD_WALL_ITEM = createBlockItem("mud_wall", ModBlocks.MUD_WALL);
 
@@ -206,6 +207,8 @@ public class ModItems {
 
 
     public static final RegistryObject<Item> WOVEN_AWNING_ITEM = createBlockItem("woven_awning", ModBlocks.WOVEN_AWNING);
+    public static final RegistryObject<Item> ASH_LITTER_ITEM = createBlockItem("ash_litter", ModBlocks.ASH_LITTER);
+    public static final RegistryObject<Item> POTTERY_LITTER_ITEM = createBlockItem("pottery_litter", ModBlocks.POTTERY_LITTER);
 
     // 平巷支护物品
     public static final RegistryObject<Item> TUNNEL_SUPPORT_ITEM = createBlockItem("tunnel_support", ModBlocks.TUNNEL_SUPPORT);
@@ -637,6 +640,30 @@ public class ModItems {
                     new net.minecraft.world.food.FoodProperties.Builder()
                             .nutrition(5).saturationMod(0.6F).build())));
 
+    // ===== B2 作物线：粟 / 黍 / 稻 / 大豆 —— 4 种子 + 4 产物 =====
+    public static final RegistryObject<Item> MILLET_SEEDS = ITEMS.register("millet_seeds",
+            () -> new CropSeedItem(ModBlocks.MILLET_CROP.get(), new Item.Properties().stacksTo(64),
+                    "item.forgeborneodyssey.millet_seeds.tooltip"));
+    public static final RegistryObject<Item> MILLET_GRAIN = tooltipItem("millet_grain",
+            "item.forgeborneodyssey.millet_grain.tooltip", 64);
+    public static final RegistryObject<Item> BROOMCORN_MILLET_SEEDS = ITEMS.register("broomcorn_millet_seeds",
+            () -> new CropSeedItem(ModBlocks.BROOMCORN_MILLET_CROP.get(), new Item.Properties().stacksTo(64),
+                    "item.forgeborneodyssey.broomcorn_millet_seeds.tooltip"));
+    public static final RegistryObject<Item> BROOMCORN_MILLET_GRAIN = tooltipItem("broomcorn_millet_grain",
+            "item.forgeborneodyssey.broomcorn_millet_grain.tooltip", 64);
+    public static final RegistryObject<Item> RICE_SEEDS = ITEMS.register("rice_seeds",
+            () -> new CropSeedItem(ModBlocks.RICE_CROP.get(), new Item.Properties().stacksTo(64),
+                    "item.forgeborneodyssey.rice_seeds.tooltip"));
+    public static final RegistryObject<Item> PADDY = tooltipItem("paddy",
+            "item.forgeborneodyssey.paddy.tooltip", 64);
+    public static final RegistryObject<Item> SOYBEAN_SEEDS = ITEMS.register("soybean_seeds",
+            () -> new CropSeedItem(ModBlocks.SOYBEAN_CROP.get(), new Item.Properties().stacksTo(64),
+                    "item.forgeborneodyssey.soybean_seeds.tooltip"));
+    public static final RegistryObject<Item> SOYBEAN = ITEMS.register("soybean",
+            () -> new Item(new Item.Properties().food(
+                    new net.minecraft.world.food.FoodProperties.Builder()
+                            .nutrition(2).saturationMod(0.4F).build()).stacksTo(64)));
+
     // 饰针胸甲物品（可装备形式）
     public static final RegistryObject<Item> GOLD_PIN_CHESTPLATE = ITEMS.register("gold_pin_chestplate", GoldPinArmorItem::new);
     public static final RegistryObject<Item> SILVER_PIN_CHESTPLATE = ITEMS.register("silver_pin_chestplate", SilverPinArmorItem::new);
@@ -844,6 +871,15 @@ public class ModItems {
     /** 锭模生坯：捏成后晒干入窑，烧成后才是能浇铸的陶制锭模。 */
     public static final RegistryObject<Item> GREENWARE_INGOT_MOLD = ITEMS.register("greenware_ingot_mold",
         () -> new GreenwareItem(new Item.Properties().stacksTo(1), "item.forgeborneodyssey.greenware_ingot_mold.tooltip"));
+    /** 陶鬲生坯：三袋足炊器，阴干入窑烧成灰陶鬲。 */
+    public static final RegistryObject<Item> GREENWARE_LI = ITEMS.register("greenware_li",
+        () -> new GreenwareItem(new Item.Properties().stacksTo(16), "item.forgeborneodyssey.greenware_li.tooltip"));
+    /** 陶豆生坯：高座浅盘，阴干入窑烧成陶豆。 */
+    public static final RegistryObject<Item> GREENWARE_DOU = ITEMS.register("greenware_dou",
+        () -> new GreenwareItem(new Item.Properties().stacksTo(16), "item.forgeborneodyssey.greenware_dou.tooltip"));
+    /** 陶盆生坯：宽沿平底盆，阴干入窑烧成陶盆。 */
+    public static final RegistryObject<Item> GREENWARE_BASIN = ITEMS.register("greenware_basin",
+        () -> new GreenwareItem(new Item.Properties().stacksTo(16), "item.forgeborneodyssey.greenware_basin.tooltip"));
     // 第五类：燃料与气氛控制物（陶器系统）
     public static final RegistryObject<Item> FIREWOOD = tooltipItem("firewood", "item.forgeborneodyssey.firewood.tooltip");
     public static final RegistryObject<Item> STRAW_BALE = tooltipItem("straw_bale", "item.forgeborneodyssey.straw_bale.tooltip");
@@ -896,6 +932,56 @@ public class ModItems {
     public static final RegistryObject<Item> CAST_MOLD = createBlockItem("cast_mold", ModBlocks.CAST_MOLD);
     public static final RegistryObject<Item> STORAGE_POT = ITEMS.register("storage_pot",
         () -> new StoragePotBlockItem(ModBlocks.STORAGE_POT_BLOCK.get(), new Item.Properties().stacksTo(1)));
+    /** 陶鬲：夏代三袋足灰陶炊器，架在点着的火塘正上方投生食煮熟。 */
+    // 陶鬲只能对着火塘右键架进去，不允许当普通方块摆在地上（见 PotteryLiBlockItem）
+    public static final RegistryObject<Item> POTTERY_LI = ITEMS.register("pottery_li", () -> new PotteryLiBlockItem(ModBlocks.POTTERY_LI.get(), new Item.Properties()));
+    /** 陶豆：高座浅盘，盛熟食瓜果。 */
+    public static final RegistryObject<Item> POTTERY_DOU = createBlockItem("pottery_dou", ModBlocks.POTTERY_DOU);
+    /** 陶盆：宽沿平底盆，放粮放物。 */
+    public static final RegistryObject<Item> POTTERY_BASIN = createBlockItem("pottery_basin", ModBlocks.POTTERY_BASIN);
+    /** 窖穴口：地下粮窖露出地面的夯土口沿加木盖。 */
+    public static final RegistryObject<Item> STORAGE_PIT_MOUTH = createBlockItem("storage_pit_mouth", ModBlocks.STORAGE_PIT_MOUTH);
+
+    // ===== B期（B1）：畜圈 / 田地 / 道路三组生产面方块的物品 =====
+    /** 木栅栏：竖木桩 + 横臂，围畜圈。 */
+    public static final RegistryObject<Item> WOODEN_FENCE = createBlockItem("wooden_fence", ModBlocks.WOODEN_FENCE);
+    /** 栏门：圈栏线上的木栅门。 */
+    public static final RegistryObject<Item> PEN_GATE = createBlockItem("pen_gate", ModBlocks.PEN_GATE);
+    /** 木槽：给牲口放草料谷料的长木槽。 */
+    public static final RegistryObject<Item> WOOD_TROUGH = createBlockItem("wood_trough", ModBlocks.WOOD_TROUGH);
+    /** 田垄：种谷的土垄。 */
+    public static final RegistryObject<Item> FIELD_RIDGE = createBlockItem("field_ridge", ModBlocks.FIELD_RIDGE);
+    /** 路土：踩实的土路面。 */
+    public static final RegistryObject<Item> ROAD_SOIL = createBlockItem("road_soil", ModBlocks.ROAD_SOIL);
+    /** 车辙路土：带两道车辙印的土路面。 */
+    public static final RegistryObject<Item> RUTTED_ROAD_SOIL = createBlockItem("rutted_road_soil", ModBlocks.RUTTED_ROAD_SOIL);
+
+    // ===== C 期（C1）：都邑构件与建筑件的物品 =====
+    /** 柱础：整格高石础墩，顶面立细木柱。 */
+    public static final RegistryObject<Item> POST_BASE = createBlockItem("post_base", ModBlocks.POST_BASE);
+    /** 版筑夯土墙：带木模板夹痕与夯层的墙块。 */
+    public static final RegistryObject<Item> FORMWORK_EARTH_WALL = createBlockItem("formwork_earth_wall", ModBlocks.FORMWORK_EARTH_WALL);
+    /** 陶排水管：右击换直管 / 弯头 / 三通。 */
+    public static final RegistryObject<Item> POTTERY_DRAIN_PIPE = createBlockItem("pottery_drain_pipe", ModBlocks.POTTERY_DRAIN_PIPE);
+    /** 板门：两格高的双扇板门。 */
+    public static final RegistryObject<Item> XIA_GATE = ITEMS.register("xia_gate", () -> new com.lwx.forgeborneodyssey.blocks.XiaGateItem(0));
+    public static final RegistryObject<Item> XIA_HOUSE_GATE = ITEMS.register("xia_house_gate", () -> new com.lwx.forgeborneodyssey.blocks.XiaGateItem(3));
+    public static final RegistryObject<Item> XIA_STORE_GATE = ITEMS.register("xia_store_gate", () -> new com.lwx.forgeborneodyssey.blocks.XiaGateItem(6));
+    public static final RegistryObject<Item> WOODEN_DOUBLE_DOOR = createBlockItem("wooden_double_door", ModBlocks.WOODEN_DOUBLE_DOOR);
+    /** 茅草檐口：屋檐边垂下的草穗。 */
+    public static final RegistryObject<Item> THATCH_EAVE = createBlockItem("thatch_eave", ModBlocks.THATCH_EAVE);
+
+    // ===== D 期（夏/二里头都邑）：宫殿与高等级建筑构件物品 =====
+    /** 深色粗木梁：八像素见方承重梁，竖放立柱、横放成梁。 */
+    public static final RegistryObject<Item> DARK_TIMBER_BEAM_ITEM = createBlockItem("dark_timber_beam", ModBlocks.DARK_TIMBER_BEAM);
+    /** 茅草正脊：屋脊压顶的捆扎茅草帽。 */
+    public static final RegistryObject<Item> THATCH_RIDGE_CAP_ITEM = createBlockItem("thatch_ridge_cap", ModBlocks.THATCH_RIDGE_CAP);
+    /** 茅草垂脊：屋面转角的斜向草脊帽。 */
+    public static final RegistryObject<Item> THATCH_HIP_CAP_ITEM = createBlockItem("thatch_hip_cap", ModBlocks.THATCH_HIP_CAP);
+    /** 直棂木格栅：竖条直棂木窗/屏。 */
+    public static final RegistryObject<Item> TIMBER_LATTICE_ITEM = createBlockItem("timber_lattice", ModBlocks.TIMBER_LATTICE);
+    /** 白灰泥墙：浅暖灰白抹面墙。 */
+    public static final RegistryObject<Item> PALE_DAUB_WALL_ITEM = createBlockItem("pale_daub_wall", ModBlocks.PALE_DAUB_WALL);
     public static final RegistryObject<Item> STRAW_CURTAIN_ITEM = ITEMS.register("straw_curtain", () -> new BlockItem(ModBlocks.STRAW_CURTAIN.get(), new Item.Properties()));
     public static final RegistryObject<Item> STRAW_DOOR_ITEM = ITEMS.register("straw_door", () -> new BlockItem(ModBlocks.STRAW_DOOR.get(), new Item.Properties()));
 
@@ -995,10 +1081,61 @@ public class ModItems {
     public static final RegistryObject<Item> BISON_SPAWN_EGG = ITEMS.register("bison_spawn_egg",
         () -> new ForgeSpawnEggItem(ModEntities.BISON, 0x5C3A1E, 0x2A1A0E, new Item.Properties().stacksTo(64)));
 
+    // 夏朝村民刷怪蛋：生成时按权重抽一个成年变体
+    public static final RegistryObject<Item> XIA_VILLAGER_SPAWN_EGG = ITEMS.register("xia_villager_spawn_egg",
+        () -> new ForgeSpawnEggItem(ModEntities.XIA_VILLAGER, 0xB98A5F, 0x3C2E22, new Item.Properties().stacksTo(64)));
+
+    // 夏朝儿童刷怪蛋
+    public static final RegistryObject<Item> XIA_VILLAGER_CHILD_SPAWN_EGG = ITEMS.register("xia_villager_child_spawn_egg",
+        () -> new ForgeSpawnEggItem(ModEntities.XIA_VILLAGER_CHILD, 0xC79C72, 0x3C2E22, new Item.Properties().stacksTo(64)));
+
     private static RegistryObject<Item> simpleItem(String name) {
         return ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(64)));
     }
 
+    // ===== D5 夏都复原：新增礼器与作坊/墓葬装饰方块物品 =====
+    public static final RegistryObject<Item> BRONZE_JUE_ITEM = createBlockItem("bronze_jue", ModBlocks.BRONZE_JUE);
+    public static final RegistryObject<Item> BRONZE_DING_ITEM = createBlockItem("bronze_ding", ModBlocks.BRONZE_DING);
+    public static final RegistryObject<Item> WHITE_POTTERY_DOU_ITEM = createBlockItem("white_pottery_dou", ModBlocks.WHITE_POTTERY_DOU);
+    public static final RegistryObject<Item> CRUCIBLE_ITEM = createBlockItem("crucible", ModBlocks.CRUCIBLE);
+    public static final RegistryObject<Item> POTTERY_MOLD_ITEM = createBlockItem("pottery_mold", ModBlocks.POTTERY_MOLD);
+    public static final RegistryObject<Item> BRONZE_SLAG_PILE_ITEM = createBlockItem("bronze_slag_pile", ModBlocks.BRONZE_SLAG_PILE);
+    public static final RegistryObject<Item> TURQUOISE_RAW_PILE_ITEM = createBlockItem("turquoise_raw_pile", ModBlocks.TURQUOISE_RAW_PILE);
+    public static final RegistryObject<Item> TURQUOISE_BLANK_PILE_ITEM = createBlockItem("turquoise_blank_pile", ModBlocks.TURQUOISE_BLANK_PILE);
+    public static final RegistryObject<Item> JADE_CONG_ITEM = createBlockItem("jade_cong", ModBlocks.JADE_CONG);
+    public static final RegistryObject<Item> LACQUER_TRAY_ITEM = createBlockItem("lacquer_tray", ModBlocks.LACQUER_TRAY);
+    public static final RegistryObject<Item> CINNABAR_LAYER_ITEM = createBlockItem("cinnabar_layer", ModBlocks.CINNABAR_LAYER);
+
+    public static final RegistryObject<Item> HALL_FOOT_ITEM = createBlockItem("hall_foot", ModBlocks.HALL_FOOT);
+    public static final RegistryObject<Item> HALL_POST_ITEM = createBlockItem("hall_post", ModBlocks.HALL_POST);
+    public static final RegistryObject<Item> HALL_CAPITAL_ITEM = createBlockItem("hall_capital", ModBlocks.HALL_CAPITAL);
+    public static final RegistryObject<Item> HALL_BEAM_ITEM = createBlockItem("hall_beam", ModBlocks.HALL_BEAM);
+    public static final RegistryObject<Item> HALL_LINTEL_ITEM = createBlockItem("hall_lintel", ModBlocks.HALL_LINTEL);
+    public static final RegistryObject<Item> HALL_PANEL_ITEM = createBlockItem("hall_panel", ModBlocks.HALL_PANEL);
+    public static final RegistryObject<Item> HALL_WINGS_ITEM = createBlockItem("hall_wings", ModBlocks.HALL_WINGS);
+    public static final RegistryObject<Item> HALL_BORDER_ITEM = createBlockItem("hall_border", ModBlocks.HALL_BORDER);
+    public static final RegistryObject<Item> HALL_PLINTH_ITEM = createBlockItem("hall_plinth", ModBlocks.HALL_PLINTH);
+    public static final RegistryObject<Item> HALL_COPING_ITEM = createBlockItem("hall_coping", ModBlocks.HALL_COPING);
+    public static final RegistryObject<Item> HALL_SEAT_ITEM = createBlockItem("hall_seat", ModBlocks.HALL_SEAT);
+    public static final RegistryObject<Item> HALL_ROYAL_MAT_ITEM = createBlockItem("hall_royal_mat", ModBlocks.HALL_ROYAL_MAT);
+    public static final RegistryObject<Item> HALL_TABLE_ITEM = createBlockItem("hall_table", ModBlocks.HALL_TABLE);
+    public static final RegistryObject<Item> HALL_THATCH_ITEM = createBlockItem("hall_thatch", ModBlocks.HALL_THATCH);
+    public static final RegistryObject<Item> HALL_EAVE_ITEM = createBlockItem("hall_eave", ModBlocks.HALL_EAVE);
+    public static final RegistryObject<Item> HALL_LIGHT_ITEM = createBlockItem("hall_light", ModBlocks.HALL_LIGHT);
+    public static final RegistryObject<Item> HALL_SEAL_ITEM = createBlockItem("hall_seal", ModBlocks.HALL_SEAL);
+    public static final RegistryObject<Item> HALL_DOOR_LEAF_ITEM = createBlockItem("hall_door_leaf", ModBlocks.HALL_DOOR_LEAF);
+    public static final RegistryObject<Item> COURT_WELL_AXLE_ITEM = createBlockItem("court_well_axle", ModBlocks.COURT_WELL_AXLE);
+    public static final RegistryObject<Item> FOUNDRY_HIDE_BELLOWS_ITEM = createBlockItem("foundry_hide_bellows", ModBlocks.FOUNDRY_HIDE_BELLOWS);
+    public static final RegistryObject<Item> BONE_BLANK_TRAY_ITEM = createBlockItem("bone_blank_tray", ModBlocks.BONE_BLANK_TRAY);
+    public static final RegistryObject<Item> RAMIE_REEL_ITEM = createBlockItem("ramie_reel", ModBlocks.RAMIE_REEL);
+    public static final RegistryObject<Item> REED_SHUTTER_ITEM = createBlockItem("reed_shutter", ModBlocks.REED_SHUTTER);
+    public static final RegistryObject<Item> PALACE_COFFER_ITEM = createBlockItem("palace_coffer", ModBlocks.PALACE_COFFER);
+    public static final RegistryObject<Item> PALACE_HEADREST_ITEM = createBlockItem("palace_headrest", ModBlocks.PALACE_HEADREST);
+
+    public static final RegistryObject<Item> THATCH_HIP_CAP_UPPER_ITEM = createBlockItem("thatch_hip_cap_upper", ModBlocks.THATCH_HIP_CAP_UPPER);
+    public static final RegistryObject<Item> THATCH_EAVE_CORNER_ITEM = createBlockItem("thatch_eave_corner", ModBlocks.THATCH_EAVE_CORNER);
+    public static final RegistryObject<Item> BRIDGE_POST_CAP_ITEM = createBlockItem("bridge_post_cap", ModBlocks.BRIDGE_POST_CAP);
+    public static final RegistryObject<Item> HANGING_OIL_LAMP_ITEM = createBlockItem("hanging_oil_lamp", ModBlocks.HANGING_OIL_LAMP);
     private static RegistryObject<Item> createBlockItem(String name, RegistryObject<Block> block) {
         return ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
     }

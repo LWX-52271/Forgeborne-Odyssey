@@ -1,5 +1,6 @@
 package com.lwx.forgeborneodyssey.client;
 
+import com.lwx.forgeborneodyssey.blocks.StrawDoorBlock;
 import com.lwx.forgeborneodyssey.blocks.StressBlock;
 import com.lwx.forgeborneodyssey.blocks.StressBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.TunnelSupportBlock;
@@ -37,6 +38,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
@@ -118,6 +120,9 @@ public class ClientForgeEventHandler {
         SoundInstance sound = event.getSound();
         if (sound == null) return;
 
+        // 草门开关：原版门的音效由 BlockSetType 定死，只能在这儿换成草的沙沙声
+        if (replaceStrawDoorSound(event, sound)) return;
+
         if (sound.getSource() != SoundSource.PLAYERS) return;
 
         ResourceLocation loc = sound.getLocation();
@@ -151,6 +156,47 @@ public class ClientForgeEventHandler {
                     mc.player.getZ() + random.nextGaussian() * 0.15,
                     0, 0, 0);
         }
+    }
+
+
+    /**
+     * 草门用了原版门的逻辑，开门关门的声音沿用的是木门那套。
+     * BlockSetType 在 1.20.1 里是 final，外面建不出新的一套，所以只能在这里把声音换掉：
+     * 木头门的开关声一响，先看那格是不是草门，是就把原声掐掉、播草的动静。
+     *
+     * @return true 表示这条声音已经被处理掉，外层不用再管
+     */
+    private static boolean replaceStrawDoorSound(PlaySoundEvent event, SoundInstance sound) {
+        ResourceLocation loc = sound.getLocation();
+        String path = loc.getPath();
+        boolean isDoorOpen = path.endsWith("wooden_door.open");
+        boolean isDoorClose = path.endsWith("wooden_door.close");
+        if (!isDoorOpen && !isDoorClose) return false;
+
+        Minecraft mc = Minecraft.getInstance();
+        Level level = mc.level;
+        if (level == null) return false;
+
+        BlockPos pos = BlockPos.containing(sound.getX(), sound.getY(), sound.getZ());
+        if (!isStrawDoorNear(level, pos)) return false;
+
+        event.setSound(null);
+
+        SoundEvent grass = isDoorOpen ? SoundEvents.GRASS_PLACE : SoundEvents.GRASS_BREAK;
+        level.playLocalSound(
+                sound.getX(), sound.getY(), sound.getZ(),
+                grass, SoundSource.BLOCKS,
+                0.9F,
+                isDoorOpen ? 1.15F : 0.95F,
+                false);
+        return true;
+    }
+
+    /** 门是两块结构，声音可能记在上半或下半那一格，两格都看一下。 */
+    private static boolean isStrawDoorNear(Level level, BlockPos pos) {
+        if (level.getBlockState(pos).getBlock() instanceof StrawDoorBlock) return true;
+        if (level.getBlockState(pos.below()).getBlock() instanceof StrawDoorBlock) return true;
+        return level.getBlockState(pos.above()).getBlock() instanceof StrawDoorBlock;
     }
 
     @SubscribeEvent

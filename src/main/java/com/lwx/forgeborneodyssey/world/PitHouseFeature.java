@@ -12,7 +12,6 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.core.Vec3i;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.LevelAccessor;
@@ -24,6 +23,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.tags.BlockTags;
 import com.lwx.forgeborneodyssey.core.registration.ModBlocks;
+import com.lwx.forgeborneodyssey.blocks.FirePitBlock;
+import com.lwx.forgeborneodyssey.blocks.FirePitBlockEntity;
 
 /**
  * 半地穴房：建筑本体交给 nbt 模板，这里只负责选地和对齐地表。
@@ -48,32 +49,14 @@ public class PitHouseFeature extends Feature<NoneFeatureConfiguration> {
     }
 
 
-    /**
-     * 每份模板的地面标高不一定一样：方形那间搭的时候比地表低两格，双室的低一格，
-     * 所以往下的偏移分开写，别一份一个常量全局改。
-     */
-    private static int yOffsetFor(String name) {
-        return switch (name) {
-            case "two_room_pit_house" -> -2;
-            case "rectangular_pit_house_with_hall" -> -2;
-            // 高架台基房要整个抬起来，比半地穴那些高两格
-            case "raised_platform_house" -> -1;
-            // 圆形地面房：不挖坑，地坪就是地表
-            case "round_ground_house" -> -1;
-            case "gallery_ground_house" -> -1;
-            default -> -3;
-        };
-    }
-
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
         BlockPos origin = context.origin();
 
-        if (!(level instanceof ServerLevel serverLevel)) {
-            return false;
-        }
+        // worldgen 传进来的 level 是 WorldGenRegion（不是 ServerLevel）：模板找真实 ServerLevel 要，方块写进 level
+        ServerLevel serverLevel = level.getLevel();
 
         String name = templates[random.nextInt(templates.length)];
         java.util.Optional<StructureTemplate> maybe = serverLevel.getStructureManager()
@@ -84,22 +67,31 @@ public class PitHouseFeature extends Feature<NoneFeatureConfiguration> {
         StructureTemplate template = maybe.get();
         net.minecraft.core.Vec3i size = template.getSize();
 
-        int surfaceY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, origin.getX(), origin.getZ());
-        BlockPos ground = new BlockPos(origin.getX(), surfaceY - 1, origin.getZ());
+        int surfaceY = HouseGround.surfaceTop(level, origin.getX(), origin.getZ());
+        BlockPos ground = new BlockPos(origin.getX(), surfaceY, origin.getZ());
         if (!isNaturalGround(level.getBlockState(ground))) {
             return false;
         }
 
-        // 模板的底层在地表之下一格，沿底层往上放
+        // 模板的户外地面层对齐地表，沿底层往上放
         BlockPos corner = new BlockPos(
                 origin.getX() - (size.getX() - 1) / 2,
-                surfaceY + yOffsetFor(name),
+                surfaceY - HouseGround.top(name),
                 origin.getZ() - (size.getZ() - 1) / 2);
 
         // 不再整体随机旋转：放完之后按位置手动校正每个带朝向的方块
-        StructurePlaceSettings settings = new StructurePlaceSettings().setIgnoreEntities(true);
-        template.placeInWorld(serverLevel, corner, corner, settings, random, 2);
-        orientFacing(serverLevel, corner, size);
+        // knownShape：跳过逐块 updateFromNeighbourShapes，否则双格草席（床）会在放置瞬间被邻居检查拆掉
+        StructurePlaceSettings settings = new StructurePlaceSettings().setIgnoreEntities(true).setKnownShape(true);
+        template.placeInWorld(level, corner, corner, settings, random, 2);
+        orientFacing(level, corner, size);
+        // 门前地形常有起伏：把门口那 3×2 的地带压到跟房子地面层同高，台阶才不会显得高一格
+        BlockPos front = HouseGround.frontPos(template);
+        if (front != null) {
+            BlockPos center = new BlockPos((size.getX() - 1) / 2, 0, (size.getZ() - 1) / 2);
+            Direction outward = Direction.getNearest(front.getX() - center.getX(), 0, front.getZ() - center.getZ());
+            HouseGround.levelDoorApron(level, corner, Rotation.NONE, corner, size, front, outward,
+                    corner.getY() + HouseGround.top(name));
+        }
         return true;
     }
 
@@ -114,7 +106,7 @@ public class PitHouseFeature extends Feature<NoneFeatureConfiguration> {
      * 手动校正朝向：把模板里每个带水平朝向的方块，朝着「房子中心」摆。
      * ——织机、挂钩、草帘这类朝屋内才合理；门单独反一下，让它朝外。
      */
-    private static void orientFacing(ServerLevel level, BlockPos corner, Vec3i size) {
+    private static void orientFacing(WorldGenLevel level, BlockPos corner, Vec3i size) {
         double cx = corner.getX() + (size.getX() - 1) / 2.0D;
         double cz = corner.getZ() + (size.getZ() - 1) / 2.0D;
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
@@ -129,6 +121,8 @@ public class PitHouseFeature extends Feature<NoneFeatureConfiguration> {
                         if (!level.getBlockState(under).is(ModBlocks.RAMMED_EARTH.get())) {
                             level.setBlock(under, ModBlocks.RAMMED_EARTH.get().defaultBlockState(), 2);
                         }
+                        igniteVillageHearth(level, cursor);
+                        state = level.getBlockState(cursor);
                     }
                     if (!state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
                         continue;
@@ -150,6 +144,23 @@ public class PitHouseFeature extends Feature<NoneFeatureConfiguration> {
                     }
                 }
             }
+        }
+    }
+
+    /**
+     * 村庄火塘：生成时就点着并标成长明火种（不耗柴），傍晚村民围着取暖、正午烤火才有火可用。
+     * 玩家手动摆的火塘不走这里，仍要自己添柴+弓钻点着。
+     */
+    public static void igniteVillageHearth(WorldGenLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (!state.is(ModBlocks.FIRE_PIT_BLOCK.get())) {
+            return;
+        }
+        BlockState lit = state.setValue(FirePitBlock.LIT, Boolean.valueOf(true))
+                .setValue(FirePitBlock.HAS_FUEL, Boolean.valueOf(true));
+        level.setBlock(pos, lit, 2);
+        if (level.getBlockEntity(pos) instanceof FirePitBlockEntity firePit) {
+            firePit.setVillageHearth(true);
         }
     }
 

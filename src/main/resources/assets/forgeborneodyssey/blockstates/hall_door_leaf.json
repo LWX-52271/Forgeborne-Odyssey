@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "forgeborneodyssey:block/hall_door_leaf",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "forgeborneodyssey:block/hall_door_leaf",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "forgeborneodyssey:block/hall_door_leaf",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "forgeborneodyssey:block/hall_door_leaf",
+      "y": 270
+    }
+  }
+}

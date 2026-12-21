@@ -155,6 +155,8 @@ public class ForgeborneOdyssey {
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> SMALL_WELL_FEATURE =
         FEATURES.register("small_well_feature", () -> new com.lwx.forgeborneodyssey.world.SmallWellFeature(NoneFeatureConfiguration.CODEC));
     /** 袋状窖穴：口一格、肚两格、深三格，口上盖草泥。 */
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> SETTLEMENT_FEATURE =
+        FEATURES.register("settlement_feature", () -> new com.lwx.forgeborneodyssey.world.SettlementFeature(NoneFeatureConfiguration.CODEC));
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> STORAGE_PIT_FEATURE =
         FEATURES.register("storage_pit_feature", () -> new com.lwx.forgeborneodyssey.world.StoragePitFeature(NoneFeatureConfiguration.CODEC));    public static final RegistryObject<Feature<NoneFeatureConfiguration>> SQUARE_SHALLOW_PIT_HOUSE_FEATURE =
         FEATURES.register("square_shallow_pit_house_feature", () -> new com.lwx.forgeborneodyssey.world.PitHouseFeature(NoneFeatureConfiguration.CODEC));
@@ -224,6 +226,7 @@ public class ForgeborneOdyssey {
         LOOT_MODIFIERS.register(modEventBus);
 
         // 注册结构
+        ModStructures.PLACEMENTS.register(modEventBus);
         ModStructures.STRUCTURE_TYPES.register(modEventBus);
         ModStructures.STRUCTURE_PIECE_TYPES.register(modEventBus);
 
@@ -384,6 +387,8 @@ public class ForgeborneOdyssey {
     @SubscribeEvent
     public static void onEntityAttributeCreation(net.minecraftforge.event.entity.EntityAttributeCreationEvent event) {
         event.put(ModEntities.BISON.get(), BisonEntity.createAttributes().build());
+        event.put(ModEntities.XIA_VILLAGER.get(), com.lwx.forgeborneodyssey.entities.XiaVillagerEntity.createAttributes().build());
+        event.put(ModEntities.XIA_VILLAGER_CHILD.get(), com.lwx.forgeborneodyssey.entities.XiaVillagerEntity.createAttributes().build());
     }
 
     @SubscribeEvent
@@ -422,11 +427,13 @@ public class ForgeborneOdyssey {
                         com.lwx.forgeborneodyssey.world.OpenPitMineRuinGeneration.bootstrapStructure(context);
                         com.lwx.forgeborneodyssey.world.ShaftMineRuinGeneration.bootstrapStructure(context);
                         com.lwx.forgeborneodyssey.world.StoneWorkshopRemainsGeneration.bootstrapStructure(context);
+                        com.lwx.forgeborneodyssey.world.XiaVillageGeneration.bootstrapStructure(context);
                     })
                     .add(Registries.STRUCTURE_SET, context -> {
                         com.lwx.forgeborneodyssey.world.OpenPitMineRuinGeneration.bootstrapStructureSet(context);
                         com.lwx.forgeborneodyssey.world.ShaftMineRuinGeneration.bootstrapStructureSet(context);
                         com.lwx.forgeborneodyssey.world.StoneWorkshopRemainsGeneration.bootstrapStructureSet(context);
+                        com.lwx.forgeborneodyssey.world.XiaVillageGeneration.bootstrapStructureSet(context);
                     });
 
             generator.addProvider(event.includeServer(),

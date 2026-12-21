@@ -1,0 +1,10 @@
+{"width":960,"height":540,"views":[
+{"name":"south","eye":[-67.5,2.65,86],"target":[-67.5,8,53],"fov":62},
+{"name":"angle","eye":[-97,4,74],"target":[-68,8,54],"fov":61},
+{"name":"portal","eye":[-65,2.65,67],"target":[-68,4,54],"fov":65},
+{"name":"upper","eye":[-85,7.65,56],"target":[-46,9,56],"fov":71},
+{"name":"tower","eye":[-140,3,64],"target":[-124,8,48],"fov":62},
+{"name":"walk","eye":[-107,8.65,49.4],"target":[-124,10,48],"fov":66},
+{"name":"postern","eye":[-125,8.65,13],"target":[-125,6,0],"fov":65},
+{"name":"wall","eye":[-138,2.65,-36],"target":[-126,5,-60],"fov":64}
+]}

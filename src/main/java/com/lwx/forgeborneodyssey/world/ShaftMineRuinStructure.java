@@ -72,6 +72,7 @@ public class ShaftMineRuinStructure extends Structure {
             return Optional.empty();
         }
 
+        if (CapitalGuard.overlapsCapital(context, blockX, blockZ, tunnelLength + 5)) return Optional.empty();
         return Optional.of(new GenerationStub(surfacePos, piecesBuilder -> {
             piecesBuilder.addPiece(new ShaftMineRuinPiece(surfacePos, shaftDepth, tunnelLength));
         }));

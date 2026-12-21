@@ -1,0 +1,6 @@
+{"width":960,"height":540,"views":[
+{"name":"gate","eye":[-65,3,17],"target":[-68,5,40],"fov":58},
+{"name":"gallery","eye":[-98,2.7,28],"target":[-105,4,12],"fov":63},
+{"name":"inside","eye":[-31,2.65,28],"target":[-31,3,6],"fov":69},
+{"name":"east","eye":[-40,2.6,18.5],"target":[-24,3,18.5],"fov":63}
+]}

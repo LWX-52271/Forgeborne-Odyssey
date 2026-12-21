@@ -1,0 +1,44 @@
+{
+  "textures": {
+    "hall_lacquer": "forgeborneodyssey:block/hall_lacquer",
+    "particle": "forgeborneodyssey:block/hall_lacquer"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        6
+      ],
+      "to": [
+        16,
+        16,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_lacquer",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#hall_lacquer",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#hall_lacquer"
+        },
+        "east": {
+          "texture": "#hall_lacquer",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#hall_lacquer"
+        },
+        "west": {
+          "texture": "#hall_lacquer",
+          "cullface": "west"
+        }
+      }
+    }
+  ]
+}

@@ -64,6 +64,7 @@ public class OpenPitMineRuinStructure extends Structure {
             return Optional.empty();
         }
 
+        if (CapitalGuard.overlapsCapital(context, blockX, blockZ, pitRadius + 2)) return Optional.empty();
         return Optional.of(new GenerationStub(surfacePos, piecesBuilder -> {
             piecesBuilder.addPiece(new OpenPitMineRuinPiece(surfacePos, pitRadius, pitDepth));
         }));

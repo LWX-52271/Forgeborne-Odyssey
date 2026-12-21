@@ -7,6 +7,11 @@
         225,
         0
       ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
       "scale": [
         0.625,
         0.625,
@@ -32,6 +37,11 @@
     },
     "fixed": {
       "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
         0,
         0,
         0
@@ -63,6 +73,28 @@
       "rotation": [
         0,
         45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
         0
       ],
       "scale": [

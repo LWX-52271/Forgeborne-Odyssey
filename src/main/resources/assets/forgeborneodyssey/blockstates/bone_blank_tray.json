@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "forgeborneodyssey:block/bone_blank_tray",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "forgeborneodyssey:block/bone_blank_tray",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "forgeborneodyssey:block/bone_blank_tray",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "forgeborneodyssey:block/bone_blank_tray",
+      "y": 270
+    }
+  }
+}

@@ -585,6 +585,39 @@ public class BlockInteractionHandler {
                 state.is(Blocks.LARGE_FERN);
     }
 
+    /** 这一格是不是能薅草纤维的草（草 / 高草 / 蕨 / 大蕨）。 */
+    public static boolean isPluckableGrass(BlockState state) {
+        return isGrassLike(state);
+    }
+
+    /**
+     * 村民割草：与玩家空手潜行右键同一条规则、同一份磨损计数——
+     * 薅一把得 1 根草纤维，累计 3 把把这丛草薅没（destroyBlock 不掉种子）。
+     *
+     * @return 这一格确实有草、薅到了；没草返回 false
+     */
+    public static boolean pluckGrassFiber(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (!isGrassLike(state)) {
+            return false;
+        }
+        level.playSound(null, pos, SoundEvents.GRASS_BREAK, SoundSource.BLOCKS, 0.8F, 1.0F);
+        ItemStack displayStack = new ItemStack(ModItems.GRASS_FIBER.get());
+        for (int i = 0; i < 4; i++) {
+            double offsetX = (level.random.nextDouble() - 0.5) * 0.5;
+            double offsetY = level.random.nextDouble() * 0.5;
+            double offsetZ = (level.random.nextDouble() - 0.5) * 0.5;
+            level.sendParticles(
+                    new ItemParticleOption(ParticleTypes.ITEM, displayStack),
+                    pos.getX() + 0.5 + offsetX,
+                    pos.getY() + 0.5 + offsetY,
+                    pos.getZ() + 0.5 + offsetZ,
+                    1, 0.0, 0.0, 0.0, 0.0);
+        }
+        useBlock(level, pos, MAX_USAGE);
+        return true;
+    }
+
     private static boolean isKnappableStone(BlockState state) {
         return state.is(Blocks.STONE) ||
                 state.is(Blocks.GRANITE) ||

@@ -1,0 +1,43 @@
+{
+  "width": 1600,
+  "height": 900,
+  "fov": 62,
+  "subtitle": "Minecraft 1.20.1 · forgeborneodyssey · offline block-model render",
+  "views": [
+    {
+      "name": "34_pottery_kiln_yard",
+      "eye": [-9, 3.2, 103],
+      "target": [-15.5, 1.6, 91],
+      "fov": 66,
+      "caption": "制陶作坊人眼：四座升焰陶窑、待烧陶器工作台与窑灰陶片"
+    },
+    {
+      "name": "35a_south_well_square",
+      "eye": [-82, 3.2, 113],
+      "target": [-88, 1.6, 103],
+      "fov": 64,
+      "caption": "南里水井广场人眼：井台木桶、陶盆、草席与巷口人家"
+    },
+    {
+      "name": "35b_south_well_square_alt",
+      "eye": [-96, 3.4, 111],
+      "target": [-88, 1.5, 103],
+      "fov": 64,
+      "caption": "南里水井广场人眼：井台木桶、陶盆、草席与巷口人家"
+    },
+    {
+      "name": "36_official_granary_yard",
+      "eye": [-190, 3.6, -139],
+      "target": [-190, 6.0, -160],
+      "fov": 70,
+      "caption": "官府粮仓前院人眼：东西两座干栏式官仓、量具谷篮与正堂公署"
+    },
+    {
+      "name": "36b_official_granary_west",
+      "eye": [-196, 3.4, -147],
+      "target": [-216, 4.2, -147],
+      "fov": 66,
+      "caption": "官府粮仓人眼：干栏式木仓、仓前量具谷篮与院场"
+    }
+  ]
+}

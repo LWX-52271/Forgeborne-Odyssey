@@ -105,6 +105,44 @@ public class PotteryWheelBlockEntity extends BlockEntity {
     }
 
     /**
+     * 提拉一下（真扣泥、真计下数），拉满时把成型的坯交还给调用方而不是直接掉出来。
+     * 玩家和村民共用这一份规则：玩家掉到地上，村民抱进怀里。
+     *
+     * @return 成型时的陶坯；还没拉满、泥量不成器型时返回空栈
+     */
+    public ItemStack pullOnce() {
+        if (level == null || level.isClientSide || clayUnits <= 0) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack product = productFor(clayUnits);
+        if (product.isEmpty()) {
+            pulls = 0;
+            setChanged();
+            sync();
+            return ItemStack.EMPTY;
+        }
+        this.pulls++;
+        level.playSound(null, worldPosition, SoundEvents.WOOD_HIT, SoundSource.BLOCKS,
+            0.4F, 1.15F + level.random.nextFloat() * 0.15F);
+        if (level instanceof ServerLevel serverLevel) {
+            Vec3 top = new Vec3(worldPosition.getX() + 0.5, worldPosition.getY() + 0.28, worldPosition.getZ() + 0.5);
+            serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM,
+                    new ItemStack(ModItems.MOLD_CLAY.get())),
+                top.x, top.y, top.z, 2, 0.12, 0.02, 0.12, 0.0);
+        }
+
+        ItemStack out = ItemStack.EMPTY;
+        if (this.pulls >= PULLS_NEEDED) {
+            this.clayUnits = 0;
+            this.pulls = 0;
+            out = product;
+        }
+        setChanged();
+        sync();
+        return out;
+    }
+
+    /**
      * 蹬一下轮、提拉一下。
      *
      * @return 是否真的动了轮（轮上没泥时返回 false）
@@ -125,7 +163,7 @@ public class PotteryWheelBlockEntity extends BlockEntity {
         ItemStack product = productFor(clayUnits);
         if (product.isEmpty()) {
             // 三份这种尴尬量：泥留着，让玩家自己再加或刮掉
-            pulls = 0;
+            pullOnce();
             player.displayClientMessage(
                 Component.translatable("message.forgeborneodyssey.pottery_wheel.bad_amount", clayUnits),
                 true
@@ -133,24 +171,13 @@ public class PotteryWheelBlockEntity extends BlockEntity {
             return true;
         }
 
-        this.pulls++;
-        level.playSound(null, worldPosition, SoundEvents.WOOD_HIT, SoundSource.BLOCKS,
-            0.4F, 1.15F + level.random.nextFloat() * 0.15F);
-        if (level instanceof ServerLevel serverLevel) {
-            Vec3 top = new Vec3(worldPosition.getX() + 0.5, worldPosition.getY() + 0.28, worldPosition.getZ() + 0.5);
-            serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM,
-                    new ItemStack(ModItems.MOLD_CLAY.get())),
-                top.x, top.y, top.z, 2, 0.12, 0.02, 0.12, 0.0);
-        }
-
-        if (this.pulls >= PULLS_NEEDED) {
-            this.clayUnits = 0;
-            this.pulls = 0;
+        ItemStack out = pullOnce();
+        if (!out.isEmpty()) {
             // 名字得在交出去之前取好：dropItemStack 会把这个栈就地抽干（count→0），
             // 事后再 getHoverName() 就只剩「空气」
-            Component productName = product.getHoverName();
+            Component productName = out.getHoverName();
             Containers.dropItemStack(level,
-                worldPosition.getX() + 0.5, worldPosition.getY() + 0.6, worldPosition.getZ() + 0.5, product);
+                worldPosition.getX() + 0.5, worldPosition.getY() + 0.6, worldPosition.getZ() + 0.5, out);
             player.displayClientMessage(
                 Component.translatable("message.forgeborneodyssey.pottery_wheel.done", productName),
                 true
@@ -161,9 +188,6 @@ public class PotteryWheelBlockEntity extends BlockEntity {
                 true
             );
         }
-
-        setChanged();
-        sync();
         return true;
     }
 

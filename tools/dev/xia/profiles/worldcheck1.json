@@ -1,0 +1,85 @@
+{
+  "title": "夏都自然生成 worldcheck1 · 城内布局复核",
+  "baseline": "cityfinal1",
+  "temple": true,
+  "boxes": [
+    [
+      -285,
+      0,
+      63,
+      -248,
+      1,
+      65
+    ]
+  ],
+  "crop": [
+    -285,
+    -284,
+    164,
+    202
+  ],
+  "views": "xia_worldcheck1_views.json",
+  "labels": [
+    "全城",
+    "外环西侧",
+    "西街路口",
+    "土径回望"
+  ],
+  "blocks": [],
+  "expected": {
+    "roofs": 93,
+    "doors": 308,
+    "matBeds": 355,
+    "cores": 12
+  },
+  "protected": [
+    "AudienceCourt",
+    "PalacePerimeter",
+    "XiaCapitalPopulation",
+    "AncestralTemple",
+    "BanquetCourt",
+    "XiaOuterKit",
+    "NobleHouse",
+    "OfficialCourt",
+    "WestMarket",
+    "EastGarden",
+    "XiaOuterCivic",
+    "PotteryCourt",
+    "BronzeCourt",
+    "CraftFrame",
+    "StoneCourt",
+    "TextileCourt",
+    "XiaOuterCraft",
+    "HomeRow",
+    "HomeCourt",
+    "HomeWest",
+    "FarmCourt",
+    "NorthRites",
+    "OuterRenewal"
+  ],
+  "banquet": true,
+  "noble": true,
+  "official": true,
+  "market": true,
+  "garden": true,
+  "pottery": true,
+  "bronze": true,
+  "stone": true,
+  "textile": true,
+  "homes": true,
+  "courts": true,
+  "terrace": true,
+  "farm": true,
+  "rites": true,
+  "lanes": true,
+  "dwellings": true,
+  "cityplan": true,
+  "extra_resources": [
+    "data/forgeborneodyssey/worldgen/structure/xia_district.json",
+    "data/forgeborneodyssey/worldgen/structure_set/xia_district.json"
+  ],
+  "wells": true,
+  "palace": true,
+  "lamps": true,
+  "paired": true
+}

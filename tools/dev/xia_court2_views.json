@@ -1,0 +1,8 @@
+{"width":960,"height":540,"views":[
+{"name":"pavilion","eye":[-80,2.7,7],"target":[-94,4.6,2],"fov":60},
+{"name":"seats","eye":[-88,3.4,2.5],"target":[-97,4,2.5],"fov":66},
+{"name":"altar","eye":[-71,2.65,-30],"target":[-78,3,-41],"fov":62},
+{"name":"avenue","eye":[-67.5,2.65,26],"target":[-67.5,9,-82],"fov":68},
+{"name":"well","eye":[-69,2.65,34],"target":[-76,2.6,27],"fov":65},
+{"name":"plan","eye":[-64,62,52],"target":[-68,0,-6],"fov":60}
+]}

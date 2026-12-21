@@ -1,0 +1,5 @@
+{"width":960,"height":540,"views":[
+{"name":"city","eye":[-40,370,85],"target":[-40,1,-15],"fov":74},
+{"name":"west","eye":[-275,21,82],"target":[-261,0,64],"fov":72},
+{"name":"junction","eye":[-253,3,67],"target":[-245,1,64],"fov":68},
+{"name":"path","eye":[-282,2.6,64],"target":[-257,0,64],"fov":67}]}

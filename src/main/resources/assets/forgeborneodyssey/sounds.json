@@ -253,5 +253,168 @@
         "pitch": 1.5
       }
     ]
+  },
+  "villager.villager.ambient": {
+    "subtitle": "sounds.forgeborneodyssey.villager.ambient",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/villager_ambient_1" },
+      { "name": "forgeborneodyssey:villager/villager_ambient_2" }
+    ]
+  },
+  "villager.villager.hurt": {
+    "subtitle": "sounds.forgeborneodyssey.villager.hurt",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/villager_hurt" }
+    ]
+  },
+  "villager.villager.death": {
+    "subtitle": "sounds.forgeborneodyssey.villager.death",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/villager_death" }
+    ]
+  },
+  "villager.woman.ambient": {
+    "subtitle": "sounds.forgeborneodyssey.villager.ambient",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/woman_ambient_1" },
+      { "name": "forgeborneodyssey:villager/woman_ambient_2" }
+    ]
+  },
+  "villager.woman.hurt": {
+    "subtitle": "sounds.forgeborneodyssey.villager.hurt",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/woman_hurt" }
+    ]
+  },
+  "villager.woman.death": {
+    "subtitle": "sounds.forgeborneodyssey.villager.death",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/woman_death" }
+    ]
+  },
+  "villager.elder.ambient": {
+    "subtitle": "sounds.forgeborneodyssey.villager.ambient",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/elder_ambient_1" },
+      { "name": "forgeborneodyssey:villager/elder_ambient_2" }
+    ]
+  },
+  "villager.elder.hurt": {
+    "subtitle": "sounds.forgeborneodyssey.villager.hurt",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/elder_hurt" }
+    ]
+  },
+  "villager.elder.death": {
+    "subtitle": "sounds.forgeborneodyssey.villager.death",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/elder_death" }
+    ]
+  },
+  "villager.potter.ambient": {
+    "subtitle": "sounds.forgeborneodyssey.villager.ambient",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/potter_ambient_1" },
+      { "name": "forgeborneodyssey:villager/potter_ambient_2" }
+    ]
+  },
+  "villager.potter.hurt": {
+    "subtitle": "sounds.forgeborneodyssey.villager.hurt",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/potter_hurt" }
+    ]
+  },
+  "villager.potter.death": {
+    "subtitle": "sounds.forgeborneodyssey.villager.death",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/potter_death" }
+    ]
+  },
+  "villager.warrior.ambient": {
+    "subtitle": "sounds.forgeborneodyssey.villager.ambient",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/warrior_ambient_1" },
+      { "name": "forgeborneodyssey:villager/warrior_ambient_2" }
+    ]
+  },
+  "villager.warrior.hurt": {
+    "subtitle": "sounds.forgeborneodyssey.villager.hurt",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/warrior_hurt" }
+    ]
+  },
+  "villager.warrior.death": {
+    "subtitle": "sounds.forgeborneodyssey.villager.death",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/warrior_death" }
+    ]
+  },
+  "villager.chief.ambient": {
+    "subtitle": "sounds.forgeborneodyssey.villager.ambient",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/chief_ambient_1" },
+      { "name": "forgeborneodyssey:villager/chief_ambient_2" }
+    ]
+  },
+  "villager.chief.hurt": {
+    "subtitle": "sounds.forgeborneodyssey.villager.hurt",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/chief_hurt" }
+    ]
+  },
+  "villager.chief.death": {
+    "subtitle": "sounds.forgeborneodyssey.villager.death",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/chief_death" }
+    ]
+  },
+  "villager.child.ambient": {
+    "subtitle": "sounds.forgeborneodyssey.villager.ambient",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/child_ambient_1" },
+      { "name": "forgeborneodyssey:villager/child_ambient_2" }
+    ]
+  },
+  "villager.child.hurt": {
+    "subtitle": "sounds.forgeborneodyssey.villager.hurt",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/child_hurt" }
+    ]
+  },
+  "villager.child.death": {
+    "subtitle": "sounds.forgeborneodyssey.villager.death",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/child_death" }
+    ]
+  },
+  "villager.work.mortar": {
+    "subtitle": "sounds.forgeborneodyssey.villager.work.mortar",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/work_mortar" }
+    ]
+  },
+  "villager.work.loom": {
+    "subtitle": "sounds.forgeborneodyssey.villager.work.loom",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/work_loom" }
+    ]
+  },
+  "villager.work.grindstone": {
+    "subtitle": "sounds.forgeborneodyssey.villager.work.grindstone",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/work_grindstone" }
+    ]
+  },
+  "villager.work.pottery": {
+    "subtitle": "sounds.forgeborneodyssey.villager.work.pottery",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/work_pottery" }
+    ]
+  },
+  "villager.work.carpentry": {
+    "subtitle": "sounds.forgeborneodyssey.villager.work.carpentry",
+    "sounds": [
+      { "name": "forgeborneodyssey:villager/work_carpentry" }
+    ]
   }
 }

@@ -31,13 +31,44 @@ public class DirectionalShapeBlock extends HorizontalDirectionalBlock {
     private final VoxelShape shapeEast;
     private final VoxelShape shapeSouth;
     private final VoxelShape shapeWest;
+    /** true = 放置时 facing 取玩家水平朝向（造型落在玩家对侧）；false = 取反（造型落在玩家近侧）。 */
+    private final boolean facingByLook;
 
     public DirectionalShapeBlock(VoxelShape shape, MapColor color, SoundType sound) {
-        super(Block.Properties.of()
-                .mapColor(color)
-                .strength(1.2F, 4.0F)
-                .sound(sound)
-                .noOcclusion());
+        this(shape, color, sound, false);
+    }
+
+    /**
+     * @param facingByLook 放置时 facing 是否直接取玩家水平朝向。
+     *                     茅草檐口用 true：玩家面朝哪边，檐口就挂到那一侧（对边），顺手。
+     */
+    public DirectionalShapeBlock(VoxelShape shape, MapColor color, SoundType sound, boolean facingByLook) {
+        this(shape, color, sound, facingByLook, 1.2F, 4.0F);
+    }
+
+    /**
+     * 同上，另带硬度/抗爆：茅草脊帽（0.7）比檐口更松脆，直棂木格栅（1.5）比夯土墙更好拆。
+     */
+    public DirectionalShapeBlock(VoxelShape shape, MapColor color, SoundType sound, boolean facingByLook,
+                                 float strength, float resistance) {
+        this(shape, color, sound, facingByLook, strength, resistance, 0);
+    }
+
+    public DirectionalShapeBlock(VoxelShape shape, MapColor color, SoundType sound, boolean facingByLook,
+                                 float strength, float resistance, int brightness) {
+        this(shape, facingByLook, Block.Properties.of().lightLevel(state -> brightness)
+                .mapColor(color).strength(strength, resistance).sound(sound).noOcclusion());
+    }
+
+    // Only models with a completely opaque cube inside them qualify. A full hitbox alone is insufficient.
+    public static DirectionalShapeBlock solidCube(VoxelShape shape, MapColor color, SoundType sound) {
+        return new DirectionalShapeBlock(shape, false, Block.Properties.of()
+                .mapColor(color).strength(1.2F, 4.0F).sound(sound));
+    }
+
+    private DirectionalShapeBlock(VoxelShape shape, boolean facingByLook, Block.Properties properties) {
+        super(properties);
+        this.facingByLook = facingByLook;
         // 模型转到别的朝向后碰撞箱也要跟着转，
         // 否则看着是转了、能站的位置还是原来那一块。
         this.shapeNorth = shape;
@@ -48,7 +79,7 @@ public class DirectionalShapeBlock extends HorizontalDirectionalBlock {
     }
 
     /** 绕竖轴把每个碰撞盒顺时针转 quarter 个 90 度，和 blockstate 的 y 旋转一致。 */
-    private static VoxelShape rotateShape(VoxelShape base, int quarter) {
+    static VoxelShape rotateShape(VoxelShape base, int quarter) {
         int turns = ((quarter % 4) + 4) % 4;
         if (turns == 0) {
             return base;
@@ -76,7 +107,8 @@ public class DirectionalShapeBlock extends HorizontalDirectionalBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        Direction horizontal = context.getHorizontalDirection();
+        return this.defaultBlockState().setValue(FACING, this.facingByLook ? horizontal : horizontal.getOpposite());
     }
 
     @Override

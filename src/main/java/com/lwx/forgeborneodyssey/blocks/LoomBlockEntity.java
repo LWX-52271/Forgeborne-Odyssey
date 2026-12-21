@@ -80,6 +80,32 @@ public class LoomBlockEntity extends BlockEntity {
     }
 
     /**
+     * 织一纬（真扣纤维、真记纬数），织满时把布交还给调用方而不是直接掉出来。
+     * 玩家和村民共用这一份规则：玩家掉到地上，村民抱进怀里。
+     *
+     * @return 织成一匹时的草布；还没织满、或纤维不够时返回空栈
+     */
+    public ItemStack weaveOnce() {
+        if (level == null || level.isClientSide || fiberCount < FIBER_PER_WEAVE) {
+            return ItemStack.EMPTY;
+        }
+        fiberCount -= FIBER_PER_WEAVE;
+        wefts++;
+        level.playSound(null, worldPosition, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS,
+            0.5F, 0.85F + level.random.nextFloat() * 0.2F);
+
+        ItemStack out = ItemStack.EMPTY;
+        if (wefts >= WEAVES_NEEDED) {
+            fiberCount = 0;
+            wefts = 0;
+            out = new ItemStack(ModItems.STRAW_CLOTH.get());
+        }
+        setChanged();
+        sync();
+        return out;
+    }
+
+    /**
      * 织一纬。
      *
      * @return 是否真的织了（纤维不够时返回 false）
@@ -97,15 +123,8 @@ public class LoomBlockEntity extends BlockEntity {
             return false;
         }
 
-        fiberCount -= FIBER_PER_WEAVE;
-        wefts++;
-        level.playSound(null, worldPosition, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS,
-            0.5F, 0.85F + level.random.nextFloat() * 0.2F);
-
-        if (wefts >= WEAVES_NEEDED) {
-            fiberCount = 0;
-            wefts = 0;
-            ItemStack out = new ItemStack(ModItems.STRAW_CLOTH.get());
+        ItemStack out = weaveOnce();
+        if (!out.isEmpty()) {
             // 名字得在交出去之前取好：dropItemStack 会把这个栈就地抽干（count→0），
             // 事后再 getHoverName() 就只剩「空气」
             Component outName = out.getHoverName();
@@ -121,9 +140,6 @@ public class LoomBlockEntity extends BlockEntity {
                 true
             );
         }
-
-        setChanged();
-        sync();
         return true;
     }
 

@@ -1,0 +1,47 @@
+{
+  "textures": {
+    "hall_plinth": "forgeborneodyssey:block/hall_plinth",
+    "rammed_earth": "forgeborneodyssey:block/rammed_earth",
+    "particle": "forgeborneodyssey:block/hall_plinth"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rammed_earth",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#rammed_earth",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#hall_plinth",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#hall_plinth",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#hall_plinth",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#hall_plinth",
+          "cullface": "west"
+        }
+      }
+    }
+  ]
+}

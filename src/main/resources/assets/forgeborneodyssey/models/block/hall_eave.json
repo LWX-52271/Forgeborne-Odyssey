@@ -1,0 +1,149 @@
+{
+  "textures": {
+    "thatch": "forgeborneodyssey:block/thatch",
+    "hall_honey": "forgeborneodyssey:block/hall_honey",
+    "ridge_rope": "forgeborneodyssey:block/ridge_rope",
+    "particle": "forgeborneodyssey:block/thatch"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        4,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#thatch",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#thatch"
+        },
+        "north": {
+          "texture": "#thatch",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#thatch",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#thatch",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#thatch",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        0
+      ],
+      "to": [
+        6,
+        4,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_honey"
+        },
+        "down": {
+          "texture": "#hall_honey",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#hall_honey",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#hall_honey"
+        },
+        "south": {
+          "texture": "#hall_honey",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#hall_honey"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        0,
+        0
+      ],
+      "to": [
+        14,
+        4,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_honey"
+        },
+        "down": {
+          "texture": "#hall_honey",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#hall_honey",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#hall_honey"
+        },
+        "south": {
+          "texture": "#hall_honey",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#hall_honey"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        -0.5
+      ],
+      "to": [
+        16,
+        10,
+        0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#ridge_rope"
+        },
+        "down": {
+          "texture": "#ridge_rope"
+        },
+        "north": {
+          "texture": "#ridge_rope"
+        },
+        "east": {
+          "texture": "#ridge_rope"
+        },
+        "south": {
+          "texture": "#ridge_rope"
+        },
+        "west": {
+          "texture": "#ridge_rope"
+        }
+      }
+    }
+  ]
+}

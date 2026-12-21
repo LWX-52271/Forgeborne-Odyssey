@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "forgeborneodyssey:block/thatch_eave_corner",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "forgeborneodyssey:block/thatch_eave_corner",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "forgeborneodyssey:block/thatch_eave_corner",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "forgeborneodyssey:block/thatch_eave_corner",
+      "y": 90
+    }
+  }
+}

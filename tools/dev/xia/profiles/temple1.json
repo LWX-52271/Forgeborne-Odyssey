@@ -1,0 +1,12 @@
+{
+  "title": "二号宗庙与祭祀坑",
+  "baseline": "rear1",
+  "temple": true,
+  "boxes": [[-12,-3,-182,56,32,-80],[14,4,-79,30,12,-75]],
+  "crop": [-19,-190,63,-70],
+  "views": "xia_temple1_views.json",
+  "labels": ["正殿","南门","殿内","东庑","西祭祀坑","东祭祀坑","全院","踏道","前廊","祭台","西南檐角","门外","坑内供物"],
+  "blocks": [],
+  "expected": {"roofs":85,"doors":308,"matBeds":355,"cores":12},
+  "protected": ["AudienceHall","AudienceCourt","PalacePerimeter","RearResidence","XiaCapitalPopulation"]
+}

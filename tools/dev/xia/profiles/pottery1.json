@@ -1,0 +1,78 @@
+{
+  "title": "制陶坊与窑院",
+  "baseline": "garden1",
+  "temple": true,
+  "boxes": [
+    [
+      -54,
+      0,
+      76,
+      -8,
+      10,
+      108
+    ],
+    [
+      -6,
+      1,
+      84,
+      -6,
+      2,
+      103
+    ]
+  ],
+  "crop": [
+    -60,
+    68,
+    6,
+    115
+  ],
+  "views": "xia_pottery1_views.json",
+  "labels": [
+    "陶坊全景",
+    "主街入坊",
+    "门内成品案",
+    "四窑与隔火墙",
+    "窑前操作道",
+    "练泥池",
+    "陶轮与坐席",
+    "轮棚通道",
+    "棚顶与山面",
+    "檐口与柱础",
+    "阴干架",
+    "共井院与保留席位",
+    "备料棚",
+    "备料棚内",
+    "窑后燃料"
+  ],
+  "blocks": [],
+  "expected": {
+    "roofs": 85,
+    "doors": 308,
+    "matBeds": 355,
+    "cores": 12
+  },
+  "protected": [
+    "AudienceHall",
+    "AudienceCourt",
+    "PalacePerimeter",
+    "RearResidence",
+    "XiaCapitalPopulation",
+    "AncestralTemple",
+    "BanquetCourt",
+    "PalaceBuilder",
+    "OuterCityBuilder",
+    "XiaOuterKit",
+    "NobleHouse",
+    "OfficialCourt",
+    "WestMarket",
+    "EastGarden",
+    "XiaOuterCivic",
+    "XiaOuterHomes"
+  ],
+  "banquet": true,
+  "noble": true,
+  "official": true,
+  "market": true,
+  "garden": true,
+  "pottery": true
+}

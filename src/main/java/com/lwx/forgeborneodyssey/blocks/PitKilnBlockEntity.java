@@ -195,7 +195,10 @@ public class PitKilnBlockEntity extends BlockEntity {
                 stack.is(ModItems.GREENWARE_SPINNING_WHORL.get()) ||
                 stack.is(ModItems.GREENWARE_SLING_BULLET.get()) ||
                 stack.is(ModItems.GREENWARE_LADLE.get()) ||
-                stack.is(ModItems.GREENWARE_INGOT_MOLD.get());
+                stack.is(ModItems.GREENWARE_INGOT_MOLD.get()) ||
+                stack.is(ModItems.GREENWARE_LI.get()) ||
+                stack.is(ModItems.GREENWARE_DOU.get()) ||
+                stack.is(ModItems.GREENWARE_BASIN.get());
     }
 
     public boolean isKilnLoadable(ItemStack stack) {
@@ -366,6 +369,37 @@ public class PitKilnBlockEntity extends BlockEntity {
                 return new ItemStack(ModItems.CERAMIC_INGOT_MOLD.get());
             }
             return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 2);
+        }
+
+        if (greenware.is(ModItems.GREENWARE_LI.get())) {
+            // 陶鬲三只袋足壁厚，得烧到 700℃ 才成器
+            if (temp > 700) {
+                if (!isDried && random.nextFloat() > 0.15F) {
+                    return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 3);
+                }
+                return new ItemStack(ModItems.POTTERY_LI.get());
+            }
+            return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 3);
+        }
+
+        if (greenware.is(ModItems.GREENWARE_DOU.get())) {
+            if (temp > 600) {
+                if (!isDried && random.nextFloat() > 0.15F) {
+                    return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 2);
+                }
+                return new ItemStack(ModItems.POTTERY_DOU.get());
+            }
+            return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 2);
+        }
+
+        if (greenware.is(ModItems.GREENWARE_BASIN.get())) {
+            if (temp > 600) {
+                if (!isDried && random.nextFloat() > 0.15F) {
+                    return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 3);
+                }
+                return new ItemStack(ModItems.POTTERY_BASIN.get());
+            }
+            return new ItemStack(ModItems.KILN_WASTE_SHARD.get(), 3);
         }
 
         if (greenware.is(ModItems.LIMESTONE_RUBBLE.get())) {

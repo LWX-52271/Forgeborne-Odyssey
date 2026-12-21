@@ -13,6 +13,8 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -253,5 +255,28 @@ public class StoragePotBlock extends BaseEntityBlock {
             }
             super.onRemove(state, level, pos, newState, isMoving);
         }
+    }
+
+    /**
+     * 罐口窄，活物不该站上去——站上去寻路会一直以为没踩稳，原地打转。
+     * 这里把站在罐顶的活物往外推一点，它自己就滑下去站到地上了。
+     * 玩家不推，免得在里面摆东西时被推走。
+     */
+    @Override
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        if (level.isClientSide) return;
+        if (!(entity instanceof Mob)) return;
+        if (entity.getY() < pos.getY() + 0.6D) return;
+
+        double dx = entity.getX() - (pos.getX() + 0.5D);
+        double dz = entity.getZ() - (pos.getZ() + 0.5D);
+        double len = Math.sqrt(dx * dx + dz * dz);
+        if (len < 0.05D) {
+            dx = 0.7D;
+            dz = 0.7D;
+            len = Math.sqrt(dx * dx + dz * dz);
+        }
+        entity.push(dx / len * 0.12D, 0.0D, dz / len * 0.12D);
+        entity.hurtMarked = true;
     }
 }

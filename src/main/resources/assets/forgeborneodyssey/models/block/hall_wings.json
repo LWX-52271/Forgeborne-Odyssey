@@ -1,0 +1,44 @@
+{
+  "textures": {
+    "hall_wings": "forgeborneodyssey:block/hall_wings",
+    "particle": "forgeborneodyssey:block/hall_wings"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        6
+      ],
+      "to": [
+        16,
+        16,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_wings",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#hall_wings",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#hall_wings"
+        },
+        "east": {
+          "texture": "#hall_wings",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#hall_wings"
+        },
+        "west": {
+          "texture": "#hall_wings",
+          "cullface": "west"
+        }
+      }
+    }
+  ]
+}

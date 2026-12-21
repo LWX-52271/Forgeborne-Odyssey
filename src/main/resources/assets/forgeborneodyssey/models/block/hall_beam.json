@@ -1,0 +1,47 @@
+{
+  "textures": {
+    "hall_heartwood": "forgeborneodyssey:block/hall_heartwood",
+    "particle": "forgeborneodyssey:block/hall_heartwood"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_heartwood",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#hall_heartwood",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#hall_heartwood",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#hall_heartwood",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#hall_heartwood",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#hall_heartwood",
+          "cullface": "west"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": true
+}

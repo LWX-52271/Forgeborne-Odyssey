@@ -29,7 +29,8 @@
             11,
             11
           ],
-          "texture": "#1"
+          "texture": "#1",
+          "cullface": "north"
         },
         "south": {
           "uv": [

@@ -76,6 +76,22 @@ public class StoneMortarBlockEntity extends BlockEntity {
                     POUNDS_GRAIN,
                     List.of(new ItemStack(ModItems.HULLED_GRAIN.get(), 1),
                             new ItemStack(ModItems.RICE_HUSK.get(), 1))),
+            // B2 作物线：粟粒 / 黍粒 / 稻谷 也走同一道舂谷活，出净谷 + 谷壳
+            new PoundJob(
+                    List.of(Ingredient.of(ModItems.MILLET_GRAIN.get())),
+                    POUNDS_GRAIN,
+                    List.of(new ItemStack(ModItems.HULLED_GRAIN.get(), 1),
+                            new ItemStack(ModItems.RICE_HUSK.get(), 1))),
+            new PoundJob(
+                    List.of(Ingredient.of(ModItems.BROOMCORN_MILLET_GRAIN.get())),
+                    POUNDS_GRAIN,
+                    List.of(new ItemStack(ModItems.HULLED_GRAIN.get(), 1),
+                            new ItemStack(ModItems.RICE_HUSK.get(), 1))),
+            new PoundJob(
+                    List.of(Ingredient.of(ModItems.PADDY.get())),
+                    POUNDS_GRAIN,
+                    List.of(new ItemStack(ModItems.HULLED_GRAIN.get(), 1),
+                            new ItemStack(ModItems.RICE_HUSK.get(), 1))),
             // 捣药：草纤维两份 + 花一朵 → 草药敷料（原先是网格配方借石锤捣）
             new PoundJob(
                     List.of(Ingredient.of(ModItems.GRASS_FIBER.get()),
@@ -272,30 +288,29 @@ public class StoneMortarBlockEntity extends BlockEntity {
         return back;
     }
 
-    /**
-     * 捣一下。
-     *
-     * <p>没有工具要求：杵就插在臼边，空手就是握着杵。捣够下数出料，产物直接掉在臼旁。
-     */
-    public void pound(Player player) {
-        if (level == null || level.isClientSide) {
-            return;
-        }
-        PoundJob job = currentJob();
-        if (charge.isEmpty()) {
-            player.displayClientMessage(
-                    Component.translatable("message.forgeborneodyssey.stone_mortar.empty"), true);
-            return;
-        }
-        if (job == null) {
-            player.displayClientMessage(
-                    Component.translatable("message.forgeborneodyssey.stone_mortar.no_recipe"), true);
-            return;
-        }
+    /** 能拿来舂谷脱壳的原粮（村民只看这几种）。 */
+    public static boolean isGrainInput(ItemStack stack) {
+        return !stack.isEmpty() && (stack.is(Items.WHEAT) || stack.is(ModItems.MILLET_GRAIN.get())
+                || stack.is(ModItems.BROOMCORN_MILLET_GRAIN.get()) || stack.is(ModItems.PADDY.get()));
+    }
 
+    /** 臼里现在这份活是不是单料的舂谷（干的），村民可以接手捣完。 */
+    public boolean hasGrainJob() {
+        if (this.wet || this.charge.isEmpty()) return false;
+        PoundJob job = currentJob();
+        return job != null && !job.needsWater() && job.inputs().size() == 1 && isGrainInput(this.charge.get(0));
+    }
+
+    /**
+     * 捣一下（真人与村民共用的一下）：返回这一下舂出的产物，还没舂够时返回空列表。
+     * 不负责掉落——真人由 {@link #pound(Player)} 丢到臼旁，村民把产物收进自己的携带。
+     */
+    public List<ItemStack> poundOnce() {
+        if (level == null || level.isClientSide) return List.of();
+        PoundJob job = currentJob();
+        if (charge.isEmpty() || job == null) return List.of();
         // 粉末用第一件料的贴图，得在清空料之前取好
         ItemStack dust = charge.get(0).copyWithCount(1);
-
         this.pounds++;
         this.poundTime = level.getGameTime();
         level.playSound(null, worldPosition, SoundEvents.STONE_HIT, SoundSource.BLOCKS,
@@ -305,9 +320,8 @@ public class StoneMortarBlockEntity extends BlockEntity {
             serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, dust),
                     mouth.x, mouth.y, mouth.z, 2, 0.12, 0.02, 0.12, 0.01);
         }
-
+        List<ItemStack> outputs = new ArrayList<>();
         if (this.pounds >= job.pounds()) {
-            List<ItemStack> outputs = new ArrayList<>();
             for (ItemStack output : job.outputs()) {
                 outputs.add(output.copy());
             }
@@ -317,6 +331,29 @@ public class StoneMortarBlockEntity extends BlockEntity {
                 // 水揉进面里了
                 this.wet = false;
             }
+        }
+        setChanged();
+        sync();
+        return outputs;
+    }
+
+    public void pound(Player player) {
+        if (level == null || level.isClientSide) {
+            return;
+        }
+        if (charge.isEmpty()) {
+            player.displayClientMessage(
+                    Component.translatable("message.forgeborneodyssey.stone_mortar.empty"), true);
+            return;
+        }
+        PoundJob job = currentJob();
+        if (job == null) {
+            player.displayClientMessage(
+                    Component.translatable("message.forgeborneodyssey.stone_mortar.no_recipe"), true);
+            return;
+        }
+        List<ItemStack> outputs = poundOnce();
+        if (!outputs.isEmpty()) {
             for (ItemStack output : outputs) {
                 // 名字在交出去之前取：dropItemStack 会把栈抽干
                 Component outName = output.getHoverName();
@@ -330,9 +367,6 @@ public class StoneMortarBlockEntity extends BlockEntity {
                     Component.translatable("message.forgeborneodyssey.stone_mortar.progress",
                             this.pounds, job.pounds()), true);
         }
-
-        setChanged();
-        sync();
     }
 
     public void dropContents() {

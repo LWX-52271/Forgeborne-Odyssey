@@ -126,4 +126,15 @@ public class GrassBasketBlock extends BaseEntityBlock {
         }
         return new ItemStack(ModItems.GRASS_BASKET.get());
     }
+
+    /**
+     * 寻路直接当障碍：草席是躺的地方、草编篮是装东西的、细木柱是根杆子，
+     * 现实里没人踩上去。返回 false 之后 mob 会绕开，不会站上去原地蹦。
+     */
+    @Override
+    public boolean isPathfindable(BlockState state, net.minecraft.world.level.BlockGetter level,
+                                  net.minecraft.core.BlockPos pos,
+                                  net.minecraft.world.level.pathfinder.PathComputationType type) {
+        return false;
+    }
 }

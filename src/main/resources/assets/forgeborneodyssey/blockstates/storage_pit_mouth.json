@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "open=false": {
+   "model": "forgeborneodyssey:block/storage_pit_mouth"
+  },
+  "open=true": {
+   "model": "forgeborneodyssey:block/storage_pit_mouth"
+  }
+ }
+}

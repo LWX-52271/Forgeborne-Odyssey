@@ -1,0 +1,123 @@
+{
+  "title": "北郊祭场与墓地",
+  "baseline": "farm1",
+  "temple": true,
+  "boxes": [
+    [
+      -106,
+      2,
+      -227,
+      -72,
+      5,
+      -213
+    ],
+    [
+      12,
+      2,
+      -227,
+      46,
+      5,
+      -213
+    ],
+    [
+      -89,
+      0,
+      -211,
+      29,
+      5,
+      -205
+    ],
+    [
+      -62,
+      0,
+      -257,
+      0,
+      4,
+      -212
+    ],
+    [
+      -221,
+      -3,
+      -260,
+      -153,
+      5,
+      -204
+    ]
+  ],
+  "crop": [
+    -237,
+    -272,
+    63,
+    -196
+  ],
+  "views": "xia_rites1_views.json",
+  "labels": [
+    "祭场",
+    "仪门",
+    "正道",
+    "坛阶",
+    "坛顶",
+    "祭坑",
+    "西殿",
+    "廊柱",
+    "西供案",
+    "东列席",
+    "墓园",
+    "墓门",
+    "封土",
+    "供案",
+    "竖穴",
+    "坡道",
+    "葬台",
+    "壁龛"
+  ],
+  "blocks": [],
+  "expected": {
+    "roofs": 85,
+    "doors": 308,
+    "matBeds": 355,
+    "cores": 12
+  },
+  "protected": [
+    "AudienceHall",
+    "AudienceCourt",
+    "PalacePerimeter",
+    "RearResidence",
+    "XiaCapitalPopulation",
+    "AncestralTemple",
+    "BanquetCourt",
+    "PalaceBuilder",
+    "OuterCityBuilder",
+    "XiaOuterKit",
+    "NobleHouse",
+    "OfficialCourt",
+    "WestMarket",
+    "EastGarden",
+    "XiaOuterCivic",
+    "XiaOuterHomes",
+    "PotteryCourt",
+    "BronzeCourt",
+    "CraftFrame",
+    "StoneCourt",
+    "TextileCourt",
+    "XiaOuterCraft",
+    "HomeRow",
+    "HomeCourt",
+    "HomeWest",
+    "FarmCourt"
+  ],
+  "banquet": true,
+  "noble": true,
+  "official": true,
+  "market": true,
+  "garden": true,
+  "pottery": true,
+  "bronze": true,
+  "stone": true,
+  "textile": true,
+  "homes": true,
+  "courts": true,
+  "terrace": true,
+  "farm": true,
+  "rites": true
+}

@@ -1,0 +1,45 @@
+{
+  "textures": {
+    "thatch": "forgeborneodyssey:block/thatch",
+    "particle": "forgeborneodyssey:block/thatch"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#thatch"
+        },
+        "down": {
+          "texture": "#thatch",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#thatch",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#thatch",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#thatch",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#thatch",
+          "cullface": "west"
+        }
+      }
+    }
+  ]
+}

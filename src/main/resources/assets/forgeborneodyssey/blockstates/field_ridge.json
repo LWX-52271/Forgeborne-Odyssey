@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "shape=straight,facing=north": {
+      "model": "forgeborneodyssey:block/field_ridge_straight",
+      "y": 0
+    },
+    "shape=straight,facing=east": {
+      "model": "forgeborneodyssey:block/field_ridge_straight",
+      "y": 90
+    },
+    "shape=straight,facing=south": {
+      "model": "forgeborneodyssey:block/field_ridge_straight",
+      "y": 180
+    },
+    "shape=straight,facing=west": {
+      "model": "forgeborneodyssey:block/field_ridge_straight",
+      "y": 270
+    },
+    "shape=corner,facing=north": {
+      "model": "forgeborneodyssey:block/field_ridge_corner",
+      "y": 0
+    },
+    "shape=corner,facing=east": {
+      "model": "forgeborneodyssey:block/field_ridge_corner",
+      "y": 90
+    },
+    "shape=corner,facing=south": {
+      "model": "forgeborneodyssey:block/field_ridge_corner",
+      "y": 180
+    },
+    "shape=corner,facing=west": {
+      "model": "forgeborneodyssey:block/field_ridge_corner",
+      "y": 270
+    }
+  }
+}

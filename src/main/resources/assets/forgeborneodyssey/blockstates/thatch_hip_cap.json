@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "forgeborneodyssey:block/thatch_hip_cap"
+    },
+    "facing=east": {
+      "model": "forgeborneodyssey:block/thatch_hip_cap",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "forgeborneodyssey:block/thatch_hip_cap",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "forgeborneodyssey:block/thatch_hip_cap",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "textures": {"particle": "forgeborneodyssey:block/hall_cedar", "shaft": "forgeborneodyssey:block/hall_cedar", "rim": "forgeborneodyssey:block/hall_heartwood", "rope": "forgeborneodyssey:block/ridge_rope"},
+  "elements": [
+    {"from": [4, 4, 0], "to": [12, 12, 16], "faces": {"up": {"texture": "#shaft"}, "down": {"texture": "#shaft"}, "north": {"texture": "#shaft", "cullface": "north"}, "south": {"texture": "#shaft", "cullface": "south"}, "east": {"texture": "#shaft"}, "west": {"texture": "#shaft"}}},
+    {"from": [2, 2, 2], "to": [14, 14, 4], "faces": {"up": {"texture": "#rim"}, "down": {"texture": "#rim"}, "north": {"texture": "#rim"}, "south": {"texture": "#rim"}, "east": {"texture": "#rim"}, "west": {"texture": "#rim"}}},
+    {"from": [2, 2, 12], "to": [14, 14, 14], "faces": {"up": {"texture": "#rim"}, "down": {"texture": "#rim"}, "north": {"texture": "#rim"}, "south": {"texture": "#rim"}, "east": {"texture": "#rim"}, "west": {"texture": "#rim"}}},
+    {"from": [3, 3, 4], "to": [13, 13, 6], "faces": {"up": {"texture": "#rope"}, "down": {"texture": "#rope"}, "north": {"texture": "#rope"}, "south": {"texture": "#rope"}, "east": {"texture": "#rope"}, "west": {"texture": "#rope"}}},
+    {"from": [2.5, 2.5, 6], "to": [13.5, 13.5, 8], "faces": {"up": {"texture": "#rope"}, "down": {"texture": "#rope"}, "north": {"texture": "#rope"}, "south": {"texture": "#rope"}, "east": {"texture": "#rope"}, "west": {"texture": "#rope"}}},
+    {"from": [2.5, 2.5, 8], "to": [13.5, 13.5, 10], "faces": {"up": {"texture": "#rope"}, "down": {"texture": "#rope"}, "north": {"texture": "#rope"}, "south": {"texture": "#rope"}, "east": {"texture": "#rope"}, "west": {"texture": "#rope"}}},
+    {"from": [3, 3, 10], "to": [13, 13, 12], "faces": {"up": {"texture": "#rope"}, "down": {"texture": "#rope"}, "north": {"texture": "#rope"}, "south": {"texture": "#rope"}, "east": {"texture": "#rope"}, "west": {"texture": "#rope"}}},
+    {"from": [11, -8, 7], "to": [13, 2.5, 9], "faces": {"up": {"texture": "#rope", "uv": [5, 0, 7, 12]}, "down": {"texture": "#rope", "uv": [5, 0, 7, 12]}, "north": {"texture": "#rope", "uv": [5, 0, 7, 12]}, "south": {"texture": "#rope", "uv": [5, 0, 7, 12]}, "east": {"texture": "#rope", "uv": [5, 0, 7, 12]}, "west": {"texture": "#rope", "uv": [5, 0, 7, 12]}}}
+  ]
+}

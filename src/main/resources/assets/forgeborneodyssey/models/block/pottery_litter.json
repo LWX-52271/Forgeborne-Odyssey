@@ -1,0 +1,86 @@
+﻿{
+  "textures": {
+    "particle": "forgeborneodyssey:block/pottery_litter",
+    "all": "forgeborneodyssey:block/pottery_litter"
+  },
+  "elements": [
+    {
+      "name": "body_shard",
+      "from": [2, 0, 9],
+      "to": [8, 1, 14],
+      "faces": {
+        "up": {"texture": "#all", "uv": [0, 0, 6, 5]},
+        "north": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "south": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "west": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "east": {"texture": "#all", "uv": [15, 15, 16, 16]}
+      }
+    },
+    {
+      "name": "rim_shard_lying",
+      "rotation": {"origin": [10.5, 0, 6], "axis": "y", "angle": -22.5},
+      "from": [8, 0, 4],
+      "to": [13, 1, 8],
+      "faces": {
+        "up": {"texture": "#all", "uv": [8, 0, 13, 4]},
+        "north": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "south": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "west": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "east": {"texture": "#all", "uv": [15, 15, 16, 16]}
+      }
+    },
+    {
+      "name": "chip",
+      "rotation": {"origin": [5.5, 0, 5], "axis": "y", "angle": 22.5},
+      "from": [4, 0, 4],
+      "to": [7, 1, 6],
+      "faces": {
+        "up": {"texture": "#all", "uv": [0, 6, 3, 8]},
+        "north": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "south": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "west": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "east": {"texture": "#all", "uv": [15, 15, 16, 16]}
+      }
+    },
+    {
+      "name": "rim_shard_upright",
+      "rotation": {"origin": [12, 0, 10.5], "axis": "x", "angle": -22.5},
+      "from": [10, 0, 10],
+      "to": [14, 4, 11],
+      "faces": {
+        "north": {"texture": "#all", "uv": [8, 0, 12, 4]},
+        "south": {"texture": "#all", "uv": [8, 0, 12, 4]},
+        "west": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "east": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "up": {"texture": "#all", "uv": [15, 15, 16, 16]}
+      }
+    },
+    {
+      "name": "chip_small",
+      "rotation": {"origin": [13, 0, 13], "axis": "y", "angle": 22.5},
+      "from": [12, 0, 12],
+      "to": [14, 1, 14],
+      "faces": {
+        "up": {"texture": "#all", "uv": [12, 6, 14, 8]},
+        "north": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "south": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "west": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "east": {"texture": "#all", "uv": [15, 15, 16, 16]}
+      }
+    },
+    {
+      "name": "base_shard",
+      "rotation": {"origin": [7.5, 0, 11], "axis": "y", "angle": -22.5},
+      "from": [6, 0, 10],
+      "to": [9, 2, 12],
+      "faces": {
+        "up": {"texture": "#all", "uv": [6, 6, 9, 8]},
+        "north": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "south": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "west": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "east": {"texture": "#all", "uv": [15, 15, 16, 16]},
+        "down": {"texture": "#all", "uv": [15, 15, 16, 16]}
+      }
+    }
+  ]
+}

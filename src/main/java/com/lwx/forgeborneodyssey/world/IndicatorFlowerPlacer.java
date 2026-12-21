@@ -25,6 +25,7 @@ public final class IndicatorFlowerPlacer {
     private IndicatorFlowerPlacer() {}
 
     public static void place(LevelChunk chunk, ServerLevel level, long worldSeed) {
+        if (CapitalGuard.protectedArea(chunk, false)) return;
         OreDeposits.Deposit deposit = OreDeposits.select(chunk, worldSeed);
         if (deposit == null) return;
 

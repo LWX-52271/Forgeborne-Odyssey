@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * 草帘门：挂在门道口的草帘，右击掀开或放下。
- * 放下是一片贴地的薄面挡住门道，掀开就缩到一侧，人能直接走过。
+ * 放下是一片贴地的薄面挡视线，掀开就缩到一侧；两者都不挡人（碰撞为空），否则寻路会认定门洞堵死。
  */
 public class StrawCurtainBlock extends HorizontalDirectionalBlock {
     public static final BooleanProperty OPEN = BooleanProperty.create("open");
@@ -87,9 +87,15 @@ public class StrawCurtainBlock extends HorizontalDirectionalBlock {
         return shapeOf(state.getValue(FACING), false);
     }
 
+    /**
+     * 碰撞恒为空：草帘是软帘子，挡视线不挡人。
+     *
+     * <p>留一层面碰撞会让寻路把门洞当成堵死，村民永远进不了那些用草帘的房子（玩家也会被
+     * 一片草帘卡在门口）；开合只影响外观与选中框，村民走近时照样把它掰开又放下。
+     */
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(OPEN) ? Shapes.empty() : shapeOf(state.getValue(FACING), false);
+        return Shapes.empty();
     }
 
     @Override

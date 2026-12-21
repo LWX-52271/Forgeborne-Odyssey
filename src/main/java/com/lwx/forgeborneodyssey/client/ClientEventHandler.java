@@ -10,6 +10,7 @@ import com.lwx.forgeborneodyssey.client.model.StoneArrowModel;
 import com.lwx.forgeborneodyssey.client.model.StoneSpearModel;
 import com.lwx.forgeborneodyssey.client.render.AnvilRenderer;
 import com.lwx.forgeborneodyssey.client.render.BisonRenderer;
+import com.lwx.forgeborneodyssey.client.renderer.XiaVillagerRenderer;
 import com.lwx.forgeborneodyssey.client.render.BoneArrowRenderer;
 import com.lwx.forgeborneodyssey.client.render.CarpentryStumpRenderer;
 
@@ -22,10 +23,13 @@ import com.lwx.forgeborneodyssey.client.render.KilnLidRenderer;
 import com.lwx.forgeborneodyssey.client.render.PitKilnRenderer;
 import com.lwx.forgeborneodyssey.client.render.QuernRenderer;
 import com.lwx.forgeborneodyssey.client.render.PotteryWheelRenderer;
+import com.lwx.forgeborneodyssey.client.render.PotteryVesselRenderer;
+import com.lwx.forgeborneodyssey.client.render.WoodTroughRenderer;
 import com.lwx.forgeborneodyssey.client.render.TanneryVatRenderer;
 import com.lwx.forgeborneodyssey.client.render.StoneMortarRenderer;
 import com.lwx.forgeborneodyssey.client.render.SmeltingFurnaceRenderer;
 import com.lwx.forgeborneodyssey.client.render.StoragePotRenderer;
+import com.lwx.forgeborneodyssey.client.render.StoragePitMouthRenderer;
 import com.lwx.forgeborneodyssey.client.render.StoneArrowRenderer;
 import com.lwx.forgeborneodyssey.client.render.CorpseRenderer;
 import com.lwx.forgeborneodyssey.client.render.ThrownCrudeStoneSpearRenderer;
@@ -90,9 +94,13 @@ public class ClientEventHandler {
             BlockEntityRenderers.register(ModBlocks.GRINDSTONE_BLOCK_ENTITY.get(), GrindstoneRenderer::new);
             BlockEntityRenderers.register(ModBlocks.STORAGE_POT_BLOCK_ENTITY.get(), StoragePotRenderer::new);
             BlockEntityRenderers.register(ModBlocks.SMELTING_FURNACE_BLOCK_ENTITY.get(), SmeltingFurnaceRenderer::new);
+            BlockEntityRenderers.register(ModBlocks.XIA_GATE_ENTITY.get(), com.lwx.forgeborneodyssey.client.render.XiaGateRenderer::new);
             BlockEntityRenderers.register(ModBlocks.XIA_FURNACE_BLOCK_ENTITY.get(), XiaFurnaceRenderer::new);
             BlockEntityRenderers.register(ModBlocks.CARPENTRY_STUMP_BLOCK_ENTITY.get(), CarpentryStumpRenderer::new);
             BlockEntityRenderers.register(ModBlocks.POTTERY_WHEEL_BLOCK_ENTITY.get(), PotteryWheelRenderer::new);
+            BlockEntityRenderers.register(ModBlocks.STORAGE_PIT_MOUTH_BLOCK_ENTITY.get(), StoragePitMouthRenderer::new);
+            BlockEntityRenderers.register(ModBlocks.POTTERY_VESSEL_BLOCK_ENTITY.get(), PotteryVesselRenderer::new);
+            BlockEntityRenderers.register(ModBlocks.WOOD_TROUGH_BLOCK_ENTITY.get(), WoodTroughRenderer::new);
             BlockEntityRenderers.register(ModBlocks.TANNERY_VAT_BLOCK_ENTITY.get(), TanneryVatRenderer::new);
             BlockEntityRenderers.register(ModBlocks.LIME_PIT_BLOCK_ENTITY.get(), LimePitRenderer::new);
             BlockEntityRenderers.register(ModBlocks.STONE_MORTAR_BLOCK_ENTITY.get(), StoneMortarRenderer::new);
@@ -104,6 +112,11 @@ public class ClientEventHandler {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FIRE_PIT_BLOCK.get(), RenderType.cutout());
             // 熔炼炉的火苗、坩埚里的铜粒都是透明贴图，要走 cutout 才不会出现黑底
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.SMELTING_FURNACE.get(), RenderType.cutout());
+            // B2 作物模型是 Blockbench 重做的交叉平面 + 透明贴图，必须走 cutout，否则透明像素变黑
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.MILLET_CROP.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.BROOMCORN_MILLET_CROP.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.RICE_CROP.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.SOYBEAN_CROP.get(), RenderType.cutout());
             // 熔融金属是半透明的液体，得走 translucent
             ItemBlockRenderTypes.setRenderLayer(ModFluids.MOLTEN_COPPER_BLOCK.get(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(ModFluids.MOLTEN_TIN_BLOCK.get(), RenderType.translucent());
@@ -305,6 +318,14 @@ public class ClientEventHandler {
                 com.lwx.forgeborneodyssey.core.registration.ModEntities.BISON.get(),
                 BisonRenderer::new
         );
+        event.registerEntityRenderer(
+                com.lwx.forgeborneodyssey.core.registration.ModEntities.XIA_VILLAGER.get(),
+                XiaVillagerRenderer::new
+        );
+        event.registerEntityRenderer(
+                com.lwx.forgeborneodyssey.core.registration.ModEntities.XIA_VILLAGER_CHILD.get(),
+                XiaVillagerRenderer::new
+        );
         event.registerBlockEntityRenderer(
                 com.lwx.forgeborneodyssey.core.registration.ModBlocks.GRASS_BASKET_BLOCK_ENTITY.get(),
                 GrassBasketRenderer::new
@@ -331,6 +352,8 @@ public class ClientEventHandler {
         event.register(new ResourceLocation(ForgeborneOdyssey.MOD_ID, "item/quern_upper"));
         // 石臼的杵：不在方块模型里，只在渲染器里单独画，得自己登记才会被烘出来
         event.register(new ResourceLocation(ForgeborneOdyssey.MOD_ID, "item/mortar_pestle"));
+        // 窖穴口的木盖：不是注册物品，只由 StoragePitMouthRenderer 单独画，必须登记才会烘出模型，否则是黑紫 missing model
+        event.register(new ResourceLocation(ForgeborneOdyssey.MOD_ID, "item/pit_lid"));
     }
 
     @SubscribeEvent

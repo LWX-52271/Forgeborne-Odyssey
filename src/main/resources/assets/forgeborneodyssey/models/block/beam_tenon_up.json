@@ -1,0 +1,38 @@
+{
+  "textures": {
+    "particle": "forgeborneodyssey:block/dark_timber",
+    "end": "forgeborneodyssey:block/dark_timber_end"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        12,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#particle"
+        },
+        "east": {
+          "texture": "#particle"
+        },
+        "west": {
+          "texture": "#particle"
+        },
+        "south": {
+          "texture": "#particle"
+        },
+        "up": {
+          "texture": "#end",
+          "cullface": "up"
+        }
+      }
+    }
+  ]
+}

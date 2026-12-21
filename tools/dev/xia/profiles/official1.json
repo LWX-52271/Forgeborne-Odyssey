@@ -1,0 +1,15 @@
+{
+  "title": "西街三署",
+  "baseline": "noble1",
+  "temple": true,
+  "boxes": [[-234, 0, -176, -146, 18, -137], [-234, 0, -131, -146, 18, -92], [-234, 0, -86, -146, 18, -47]],
+  "crop": [-240, -182, -140, -40],
+  "views": "xia_official1_views.json",
+  "labels": ["官仓院", "西仓踏步", "东仓架空层", "仓内", "官仓正廊", "仓院檐角", "文书宾客院", "文书西厢", "东厢入口", "五格院门", "侧室", "工正院", "礼官正堂", "大料棚", "棚内木料", "井架", "礼器架", "歇山端饰", "三院总览"],
+  "blocks": [],
+  "expected": {"roofs": 85, "doors": 308, "matBeds": 355, "cores": 12},
+  "protected": ["AudienceHall", "AudienceCourt", "PalacePerimeter", "RearResidence", "XiaCapitalPopulation", "AncestralTemple", "BanquetCourt", "PalaceBuilder", "OuterCityBuilder", "XiaOuterKit", "NobleHouse"],
+  "banquet": true,
+  "noble": true,
+  "official": true
+}

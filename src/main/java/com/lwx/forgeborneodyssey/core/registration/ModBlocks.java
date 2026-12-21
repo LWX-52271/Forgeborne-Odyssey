@@ -1,5 +1,7 @@
 package com.lwx.forgeborneodyssey.core.registration;
 
+import com.lwx.forgeborneodyssey.blocks.GroundLitterBlock;
+import com.lwx.forgeborneodyssey.blocks.XiaDisplayBlock;
 import com.lwx.forgeborneodyssey.blocks.WovenAwningBlock;
 import com.lwx.forgeborneodyssey.blocks.anvils.QuartziteAnvilBlock;
 import com.lwx.forgeborneodyssey.blocks.anvils.QuartzSandstoneAnvilBlock;
@@ -24,7 +26,17 @@ import com.lwx.forgeborneodyssey.blocks.WoodenHookBlock;
 import com.lwx.forgeborneodyssey.blocks.WoodenHookBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.TimberPillarBlock;
 import com.lwx.forgeborneodyssey.blocks.TimberPillarOnSlabBlock;
+import com.lwx.forgeborneodyssey.blocks.DarkTimberBeamBlock;
+import com.lwx.forgeborneodyssey.blocks.PaleDaubWallBlock;
 import com.lwx.forgeborneodyssey.blocks.DirectionalShapeBlock;
+import com.lwx.forgeborneodyssey.blocks.PostBaseBlock;
+import com.lwx.forgeborneodyssey.blocks.FormworkEarthWallBlock;
+import com.lwx.forgeborneodyssey.blocks.PotteryDrainPipeBlock;
+import com.lwx.forgeborneodyssey.blocks.WoodenDoubleDoorBlock;
+import com.lwx.forgeborneodyssey.blocks.XiaGateBlock;
+import com.lwx.forgeborneodyssey.blocks.XiaGateEntity;
+import com.lwx.forgeborneodyssey.blocks.XiaGateWing;
+import com.lwx.forgeborneodyssey.blocks.WattleDaubBlock;
 import com.lwx.forgeborneodyssey.blocks.LowWallBlock;
 import com.lwx.forgeborneodyssey.blocks.MudWallBlock;
 import com.lwx.forgeborneodyssey.blocks.WellCasingBlock;
@@ -36,6 +48,9 @@ import com.lwx.forgeborneodyssey.blocks.LoessBlock;
 import com.lwx.forgeborneodyssey.blocks.ShatteredBedrockBlock;
 import com.lwx.forgeborneodyssey.blocks.SoilBlock;
 import com.lwx.forgeborneodyssey.blocks.SoilType;
+import com.lwx.forgeborneodyssey.blocks.SettlementCoreBlock;
+import com.lwx.forgeborneodyssey.blocks.SettlementCoreBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.VillageCoreBlock;
 import com.lwx.forgeborneodyssey.blocks.SurfaceCobblestoneBlock;
 import com.lwx.forgeborneodyssey.blocks.FirePitBlock;
 import com.lwx.forgeborneodyssey.blocks.FireMouthBlock;
@@ -91,6 +106,17 @@ import com.lwx.forgeborneodyssey.blocks.CastMoldBlock;
 import com.lwx.forgeborneodyssey.blocks.CastMoldBlockEntity;
 import com.lwx.forgeborneodyssey.blocks.IngotMoldBlock;
 import com.lwx.forgeborneodyssey.blocks.IngotMoldBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.PotteryVesselBlock;
+import com.lwx.forgeborneodyssey.blocks.PotteryVesselBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.StoragePitMouthBlock;
+import com.lwx.forgeborneodyssey.blocks.StoragePitMouthBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.WoodenFenceBlock;
+import com.lwx.forgeborneodyssey.blocks.PenGateBlock;
+import com.lwx.forgeborneodyssey.blocks.FieldRidgeBlock;
+import com.lwx.forgeborneodyssey.blocks.RoadSoilBlock;
+import com.lwx.forgeborneodyssey.blocks.WoodTroughBlock;
+import com.lwx.forgeborneodyssey.blocks.WoodTroughBlockEntity;
+import com.lwx.forgeborneodyssey.blocks.XiaCropBlock;
 
 import com.lwx.forgeborneodyssey.blocks.StressBlock;
 import com.lwx.forgeborneodyssey.blocks.StressBlockEntity;
@@ -352,6 +378,10 @@ public class ModBlocks {
     public static final RegistryObject<Block> GRATE_BLOCK = BLOCKS.register("grate_block", GrateBlock::new);
 
     // 油脂火把
+    public static final RegistryObject<Block> BRIDGE_POST_CAP = BLOCKS.register("bridge_post_cap",
+            () -> new DirectionalShapeBlock(Block.box(4,0,4,12,6,12), MapColor.WOOD, SoundType.WOOD));
+    public static final RegistryObject<Block> HANGING_OIL_LAMP = BLOCKS.register("hanging_oil_lamp",
+            () -> new DirectionalShapeBlock(Block.box(4,1,4,12,16,12), MapColor.WOOD, SoundType.STONE, false, 0.6F, 1F, 14));
     public static final RegistryObject<Block> GREASE_TORCH = BLOCKS.register("grease_torch", GreaseTorchBlock::new);
 
     // 铜草花
@@ -517,6 +547,16 @@ public class ModBlocks {
     // 草席：织草布拼缝而成的一领薄席，铺在地上能躺下过夜（单块，继承 BedBlock）
     public static final RegistryObject<Block> STRAW_MAT = BLOCKS.register("straw_mat", StrawMatBlock::new);
 
+    // 聚落核心：worldgen 时埋在井边的隐形标记块，chunk 加载后由 BE 把村民刷到各自草席旁
+    public static final RegistryObject<Block> SETTLEMENT_CORE = BLOCKS.register("settlement_core", SettlementCoreBlock::new);
+    public static final RegistryObject<BlockEntityType<SettlementCoreBlockEntity>> SETTLEMENT_CORE_BLOCK_ENTITY = BLOCK_ENTITIES.register("settlement_core_block_entity",
+            () -> BlockEntityType.Builder.of(SettlementCoreBlockEntity::new, SETTLEMENT_CORE.get()).build(null));
+
+    // 自然村核心：B3 无墙自然村埋在村心井旁地下的隐形标记块，复用 SettlementCoreBlockEntity 的发村民逻辑
+    public static final RegistryObject<Block> VILLAGE_CORE = BLOCKS.register("village_core", VillageCoreBlock::new);
+    public static final RegistryObject<BlockEntityType<SettlementCoreBlockEntity>> VILLAGE_CORE_BLOCK_ENTITY = BLOCK_ENTITIES.register("village_core_block_entity",
+            () -> BlockEntityType.Builder.of(SettlementCoreBlockEntity::new, VILLAGE_CORE.get()).build(null));
+
     // 摆出来的草编篮：没有方块物品，靠草编篮自身右键地面放置
     public static final RegistryObject<Block> GRASS_BASKET = BLOCKS.register("grass_basket", GrassBasketBlock::new);
 
@@ -534,6 +574,131 @@ public class ModBlocks {
     // 锰模方块实体类型
     public static final RegistryObject<BlockEntityType<IngotMoldBlockEntity>> INGOT_MOLD_BLOCK_ENTITY = BLOCK_ENTITIES.register("ceramic_ingot_mold_block_entity",
             () -> BlockEntityType.Builder.of(IngotMoldBlockEntity::new, INGOT_MOLD.get()).build(null));
+
+    // ===== A期：夏代日用陶器（陶鬲 / 陶豆 / 陶盆）=====
+    // 陶鬲：三袋足炊器，架在点着的火塘正上方投生食煮熟
+    public static final RegistryObject<Block> POTTERY_LI = BLOCKS.register("pottery_li",
+            () -> new PotteryVesselBlock(PotteryVesselBlock.VesselKind.LI,
+                    Block.Properties.of()
+                            .mapColor(MapColor.COLOR_GRAY)
+                            .strength(0.6F, 1.5F)
+                            .sound(SoundType.DECORATED_POT)
+                            .noOcclusion()));
+    // 陶豆：高座浅盘，盛熟食瓜果
+    public static final RegistryObject<Block> POTTERY_DOU = BLOCKS.register("pottery_dou",
+            () -> new PotteryVesselBlock(PotteryVesselBlock.VesselKind.DOU,
+                    Block.Properties.of()
+                            .mapColor(MapColor.COLOR_GRAY)
+                            .strength(0.5F, 1.2F)
+                            .sound(SoundType.DECORATED_POT)
+                            .noOcclusion()));
+    // 陶盆：宽沿平底盆，放粮放物
+    public static final RegistryObject<Block> POTTERY_BASIN = BLOCKS.register("pottery_basin",
+            () -> new PotteryVesselBlock(PotteryVesselBlock.VesselKind.BASIN,
+                    Block.Properties.of()
+                            .mapColor(MapColor.COLOR_GRAY)
+                            .strength(0.6F, 1.5F)
+                            .sound(SoundType.DECORATED_POT)
+                            .noOcclusion()));
+
+    public static final RegistryObject<BlockEntityType<PotteryVesselBlockEntity>> POTTERY_VESSEL_BLOCK_ENTITY = BLOCK_ENTITIES.register(
+            "pottery_vessel_block_entity",
+            () -> BlockEntityType.Builder.of(PotteryVesselBlockEntity::new,
+                    POTTERY_LI.get(), POTTERY_DOU.get(), POTTERY_BASIN.get()).build(null));
+
+    // ===== A期：窖穴口（带木盖的粮窖）=====
+    public static final RegistryObject<Block> STORAGE_PIT_MOUTH = BLOCKS.register("storage_pit_mouth",
+            () -> new StoragePitMouthBlock(Block.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .strength(1.0F, 2.0F)
+                    .sound(SoundType.GRAVEL)
+                    .noOcclusion()));
+
+    public static final RegistryObject<BlockEntityType<StoragePitMouthBlockEntity>> STORAGE_PIT_MOUTH_BLOCK_ENTITY = BLOCK_ENTITIES.register(
+            "storage_pit_mouth_block_entity",
+            () -> BlockEntityType.Builder.of(StoragePitMouthBlockEntity::new, STORAGE_PIT_MOUTH.get()).build(null));
+
+    // ===== B期（B1）：畜圈 / 田地 / 道路三组生产面方块 =====
+    // 木栅栏：竖木桩 + 横臂，四面连接态，与栏门互连
+    public static final RegistryObject<Block> WOODEN_FENCE = BLOCKS.register("wooden_fence",
+            () -> new WoodenFenceBlock(Block.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(1.5F, 3.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+    // 栏门：圈栏线上的木栅门，右击开关
+    public static final RegistryObject<Block> PEN_GATE = BLOCKS.register("pen_gate",
+            () -> new PenGateBlock(Block.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(1.5F, 3.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+    // 木槽：掏空的长木槽，右击放料/取料（内部料堆在方块实体里）
+    public static final RegistryObject<Block> WOOD_TROUGH = BLOCKS.register("wood_trough",
+            () -> new WoodTroughBlock(Block.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(1.2F, 2.5F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+
+    public static final RegistryObject<BlockEntityType<WoodTroughBlockEntity>> WOOD_TROUGH_BLOCK_ENTITY = BLOCK_ENTITIES.register(
+            "wood_trough_block_entity",
+            () -> BlockEntityType.Builder.of(WoodTroughBlockEntity::new, WOOD_TROUGH.get()).build(null));
+
+    // 田垄：7 像素高的土垄，四邻决定直/转角，沿线连成垄
+    public static final RegistryObject<Block> FIELD_RIDGE = BLOCKS.register("field_ridge",
+            () -> new FieldRidgeBlock(Block.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .strength(0.6F, 0.6F)
+                    .sound(SoundType.GRAVEL)
+                    .noOcclusion()));
+    // 路土：15 像素高的踩实硬土面，走上去略快
+    public static final RegistryObject<Block> ROAD_SOIL = BLOCKS.register("road_soil",
+            () -> new RoadSoilBlock(Block.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .strength(0.6F, 0.6F)
+                    .sound(SoundType.GRAVEL)));
+    // 车辙路土：同一层硬土面，多两道压凹的平行辙印，可换轴
+    public static final RegistryObject<Block> RUTTED_ROAD_SOIL = BLOCKS.register("rutted_road_soil",
+            () -> new RoadSoilBlock.Rutted(Block.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .strength(0.6F, 0.6F)
+                    .sound(SoundType.GRAVEL)));
+
+    // ===== B2（B期作物线）：粟 / 黍 / 稻 / 大豆，AGE 0~7 共 8 阶段 =====
+    // 种子右键耕地播种；成熟 AGE=7 用镰刀 3×3 收割；稻需近水
+    public static final RegistryObject<Block> MILLET_CROP = BLOCKS.register("millet_crop",
+            () -> new XiaCropBlock(Block.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY), XiaCropBlock.Kind.MILLET));
+    public static final RegistryObject<Block> BROOMCORN_MILLET_CROP = BLOCKS.register("broomcorn_millet_crop",
+            () -> new XiaCropBlock(Block.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY), XiaCropBlock.Kind.BROOMCORN_MILLET));
+    public static final RegistryObject<Block> RICE_CROP = BLOCKS.register("rice_crop",
+            () -> new XiaCropBlock(Block.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY), XiaCropBlock.Kind.RICE));
+    public static final RegistryObject<Block> SOYBEAN_CROP = BLOCKS.register("soybean_crop",
+            () -> new XiaCropBlock(Block.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY), XiaCropBlock.Kind.SOYBEAN));
 
     // 合范立在地上浇注：两片陶范竖着合缝、抹泥捆绳、底下培土、顶上是浇口杯
     public static final RegistryObject<Block> CAST_MOLD = BLOCKS.register("cast_mold",
@@ -557,8 +722,102 @@ public class ModBlocks {
     public static final RegistryObject<Block> WELL_SHAFT_CORNER = BLOCKS.register("well_shaft_corner", WellShaftCornerBlock::new);
     public static final RegistryObject<Block> WELL_CASING = BLOCKS.register("well_casing",
             () -> new WellCasingBlock(WellCasingBlock.props()));
+    // 木骨泥墙：A 期的整块泥墙原样保留（旧存档与 5 个旧屋模板依赖它，不要原地改）
     public static final RegistryObject<Block> WATTLE_DAUB = BLOCKS.register("wattle_daub",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).strength(0.6F).sound(SoundType.GRAVEL)));
+
+    // ===== C 期（C1）：都邑构件与建筑件 =====
+    // 柱础：整格高石础墩，顶面 y=16，细木柱放正上方就落在顶面上
+    public static final RegistryObject<Block> POST_BASE = BLOCKS.register("post_base",
+            () -> new PostBaseBlock(Block.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .strength(1.5F, 6.0F)
+                    .sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops()
+                    .noOcclusion()));
+    // 版筑夯土墙：两侧留木模板夹痕与夯层的宫墙 / 台基用块
+    public static final RegistryObject<Block> FORMWORK_EARTH_WALL = BLOCKS.register("formwork_earth_wall",
+            () -> new FormworkEarthWallBlock(FormworkEarthWallBlock.props()));
+    // 陶排水管：直管 / 弯头 / 三通，右击换形制、潜行空手右击转朝向
+    public static final RegistryObject<Block> POTTERY_DRAIN_PIPE = BLOCKS.register("pottery_drain_pipe",
+            () -> new PotteryDrainPipeBlock(Block.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .strength(0.8F, 1.5F)
+                    .sound(SoundType.DECORATED_POT)
+                    .noOcclusion()));
+    // 板门：两格高、一格宽、同格双扇，右击开关
+    public static final RegistryObject<Block> XIA_GATE = BLOCKS.register("xia_gate", XiaGateBlock.Controller::new);
+    public static final RegistryObject<Block> XIA_GATE_PART = BLOCKS.register("xia_gate_part", XiaGateBlock::new);
+    public static final RegistryObject<Block> XIA_GATE_WING = BLOCKS.register("xia_gate_wing", XiaGateWing::new);
+    public static final RegistryObject<BlockEntityType<XiaGateEntity>> XIA_GATE_ENTITY = BLOCK_ENTITIES.register("xia_gate",
+            () -> BlockEntityType.Builder.of(XiaGateEntity::new, XIA_GATE.get()).build(null));
+    public static final RegistryObject<Block> PALACE_DOOR_TOP =
+            BLOCKS.register("palace_door_top", WoodenDoubleDoorBlock.Crown::new);
+    public static final RegistryObject<Block> WOODEN_DOUBLE_DOOR = BLOCKS.register("wooden_double_door",
+            () -> new WoodenDoubleDoorBlock(Block.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(2.0F, 4.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+    // BEGIN hall parts
+    public static final RegistryObject<Block> HALL_FOOT = BLOCKS.register("hall_foot",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 0, 16, 16, 16), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> HALL_POST = BLOCKS.register("hall_post",
+            () -> new DirectionalShapeBlock(Block.box(2, 0, 2, 14, 16, 14), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> HALL_CAPITAL = BLOCKS.register("hall_capital",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 0, 16, 16, 16), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> HALL_BEAM = BLOCKS.register("hall_beam",
+            () -> DirectionalShapeBlock.solidCube(Block.box(0, 0, 0, 16, 16, 16), MapColor.WOOD, SoundType.WOOD));
+    public static final RegistryObject<Block> HALL_LINTEL = BLOCKS.register("hall_lintel",
+            () -> DirectionalShapeBlock.solidCube(Block.box(0, 0, 0, 16, 16, 16), MapColor.WOOD, SoundType.WOOD));
+    public static final RegistryObject<Block> HALL_PANEL = BLOCKS.register("hall_panel",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 6, 16, 16, 10), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> HALL_WINGS = BLOCKS.register("hall_wings",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 6, 16, 16, 10), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> HALL_BORDER = BLOCKS.register("hall_border",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 6, 16, 16, 10), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> HALL_PLINTH = BLOCKS.register("hall_plinth",
+            () -> DirectionalShapeBlock.solidCube(Block.box(0, 0, 0, 16, 16, 16), MapColor.DIRT, SoundType.GRAVEL));
+    public static final RegistryObject<Block> HALL_COPING = BLOCKS.register("hall_coping",
+            () -> DirectionalShapeBlock.solidCube(Block.box(0, 0, 0, 16, 16, 16), MapColor.DIRT, SoundType.GRAVEL));
+    public static final RegistryObject<Block> HALL_SEAT = BLOCKS.register("hall_seat",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 0, 16, 2, 16), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> HALL_ROYAL_MAT = BLOCKS.register("hall_royal_mat",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 0, 16, 3, 16), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> HALL_TABLE = BLOCKS.register("hall_table",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 1, 16, 9, 15), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> HALL_THATCH = BLOCKS.register("hall_thatch",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 0, 16, 8, 16), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> HALL_EAVE = BLOCKS.register("hall_eave",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 0, 16, 16, 16), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> HALL_LIGHT = BLOCKS.register("hall_light",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 6, 16, 16, 9), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> HALL_SEAL = BLOCKS.register("hall_seal",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 6, 16, 16, 10), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> HALL_DOOR_LEAF = BLOCKS.register("hall_door_leaf",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 6, 16, 16, 10), MapColor.WOOD, SoundType.WOOD, false));
+    // END hall parts
+    public static final RegistryObject<Block> COURT_WELL_AXLE = BLOCKS.register("court_well_axle",
+            () -> new DirectionalShapeBlock(Block.box(2, 2, 0, 14, 14, 16), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> FOUNDRY_HIDE_BELLOWS = BLOCKS.register("foundry_hide_bellows",
+            () -> new DirectionalShapeBlock(Block.box(1, 0, 0, 15, 10, 16), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> BONE_BLANK_TRAY = BLOCKS.register("bone_blank_tray",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 2, 16, 3.2, 14), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> RAMIE_REEL = BLOCKS.register("ramie_reel",
+            () -> new DirectionalShapeBlock(Block.box(1, 0, 4, 15, 13, 12), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> REED_SHUTTER = BLOCKS.register("reed_shutter",
+            () -> new DirectionalShapeBlock(Block.box(0, 0, 2, 16, 16, 11), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> PALACE_COFFER = BLOCKS.register("palace_coffer",
+            () -> new DirectionalShapeBlock(Block.box(1, 0, 3, 15, 10, 13), MapColor.WOOD, SoundType.WOOD, false));
+    public static final RegistryObject<Block> PALACE_HEADREST = BLOCKS.register("palace_headrest",
+            () -> new DirectionalShapeBlock(Block.box(2, 0, 1, 14, 5, 8), MapColor.WOOD, SoundType.WOOD, false));
+    // 茅草檐口：屋檐边垂下的草穗，facing 指向檐外，潜行空手右击转四向
+    // 放置时 facing 直接取玩家水平朝向（facingByLook=true），檐口落在玩家对侧那一沿，顺手
+    public static final RegistryObject<Block> THATCH_EAVE = BLOCKS.register("thatch_eave",
+            () -> new DirectionalShapeBlock(Block.box(0.0D, 9.5D, 0.0D, 16.0D, 16.0D, 4.5D), MapColor.COLOR_YELLOW, SoundType.GRASS, true));
+    // 木骨泥墙板：半格厚、四向可接的墙板（WattleDaubBlock），给 D 期都邑大屋用；旧 wattle_daub 整块泥墙不动
+    public static final RegistryObject<Block> WATTLE_DAUB_WALL = BLOCKS.register("wattle_daub_wall",
+            () -> new WattleDaubBlock(WattleDaubBlock.props()));
 
     public static final RegistryObject<Block> MUD_LOW_WALL = BLOCKS.register("mud_low_wall",
             () -> new LowWallBlock(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).strength(0.5F).sound(SoundType.GRAVEL).noOcclusion()));
@@ -617,6 +876,25 @@ public class ModBlocks {
 
     /** 草屋顶脊：压在最上面那一排。 */
     public static final RegistryObject<Block> THATCH_ROOF_RIDGE = BLOCKS.register("thatch_roof_ridge", () -> new DirectionalShapeBlock(Block.box(0,0,0,16,5,16), MapColor.COLOR_YELLOW, SoundType.GRASS));
+
+    // ===== D 期（夏/二里头都邑）：宫殿与高等级建筑构件 =====
+    /** 深色粗木梁（枋）：八像素见方承重梁，AXIS 取 y 竖放 / x、z 横放。 */
+    public static final RegistryObject<Block> DARK_TIMBER_BEAM = BLOCKS.register("dark_timber_beam", DarkTimberBeamBlock::new);
+    /** 茅草正脊：三层叠压的茅草压顶 + 两道草绳捆扎；FACING=north 时沿南北（Z）走向。 */
+    public static final RegistryObject<Block> THATCH_RIDGE_CAP = BLOCKS.register("thatch_ridge_cap",
+            () -> new DirectionalShapeBlock(Block.box(2.0D, 0.0D, 0.0D, 14.0D, 10.0D, 16.0D), MapColor.COLOR_YELLOW, SoundType.GRASS, false, 0.7F, 1.0F));
+    /** 茅草垂脊：屋面转角的斜向草脊 + 转角垫层；FACING=north 时外角在西北（模型沿北→东南斜上爬升）。 */
+    public static final RegistryObject<Block> THATCH_HIP_CAP_UPPER = BLOCKS.register("thatch_hip_cap_upper",
+            () -> new DirectionalShapeBlock(Block.box(0,0,0,16,16,16), MapColor.COLOR_YELLOW, SoundType.GRASS, false, 0.7F, 1.0F));
+    public static final RegistryObject<Block> THATCH_EAVE_CORNER = BLOCKS.register("thatch_eave_corner",
+            () -> new DirectionalShapeBlock(Block.box(0,8,0,16,16,16), MapColor.COLOR_YELLOW, SoundType.GRASS, false, 0.7F, 1.0F));
+    public static final RegistryObject<Block> THATCH_HIP_CAP = BLOCKS.register("thatch_hip_cap",
+            () -> new DirectionalShapeBlock(Block.box(0.0D, 0.0D, 0.0D, 16.0D, 14.0D, 16.0D), MapColor.COLOR_YELLOW, SoundType.GRASS, false, 0.7F, 1.0F));
+    /** 直棂木格栅：三根竖棂 + 两根横撑的早期木窗/屏；FACING=north 时面板立在 XY 平面（z 6..10）。 */
+    public static final RegistryObject<Block> TIMBER_LATTICE = BLOCKS.register("timber_lattice",
+            () -> new DirectionalShapeBlock(Block.box(0.0D, 0.0D, 6.0D, 16.0D, 16.0D, 10.0D), MapColor.WOOD, SoundType.WOOD, false, 1.5F, 3.0F));
+    /** 白灰泥墙：浅暖灰白抹面墙，高等级建筑用的整格实心墙。 */
+    public static final RegistryObject<Block> PALE_DAUB_WALL = BLOCKS.register("pale_daub_wall", PaleDaubWallBlock::new);
 
 
 
@@ -693,6 +971,51 @@ public class ModBlocks {
     public static final RegistryObject<Block> LIME_MORTAR_STONE_BRICKS_STAIRS = stair("lime_mortar_stone_bricks", LimeMortarStoneBricksStairsBlock::new);
     public static final RegistryObject<Block> LIME_MORTAR_STONE_BRICKS_SLAB = slab("lime_mortar_stone_bricks", LimeMortarStoneBricksSlabBlock::new);
     public static final RegistryObject<Block> LIME_MORTAR_STONE_BRICKS_WALL = wall("lime_mortar_stone_bricks", LimeMortarStoneBricksWallBlock::new);
+
+    /** 贴地碎屑：灰烬、碎陶堆。聚落里做生活痕迹用，只有两像素厚。 */
+    public static final RegistryObject<Block> ASH_LITTER = BLOCKS.register("ash_litter",
+            () -> new GroundLitterBlock(net.minecraft.world.level.material.MapColor.COLOR_BLACK,
+                    net.minecraft.world.level.block.SoundType.SAND, 2));
+
+    public static final RegistryObject<Block> POTTERY_LITTER = BLOCKS.register("pottery_litter",
+            () -> new GroundLitterBlock(net.minecraft.world.level.material.MapColor.TERRACOTTA_ORANGE,
+                    net.minecraft.world.level.block.SoundType.SAND, 2));
+
+    // ===== D5 夏都复原：二里头礼器、绿松石/铸铜作坊与墓葬装饰方块（静态模型，无方块实体）=====
+    public static final RegistryObject<Block> BRONZE_JUE = BLOCKS.register("bronze_jue",
+            () -> new XiaDisplayBlock(Block.Properties.of()
+                    .mapColor(MapColor.METAL).strength(1.2F, 4.0F)
+                    .sound(SoundType.METAL).noOcclusion(), 3.5D, 0.0D, 2.5D, 12.5D, 11.0D, 13.5D));
+    public static final RegistryObject<Block> BRONZE_DING = BLOCKS.register("bronze_ding",
+            () -> new XiaDisplayBlock(Block.Properties.of()
+                    .mapColor(MapColor.METAL).strength(1.6F, 5.0F)
+                    .sound(SoundType.METAL).noOcclusion(), 3.0D, 0.0D, 3.0D, 13.0D, 12.5D, 13.0D));
+    public static final RegistryObject<Block> WHITE_POTTERY_DOU = BLOCKS.register("white_pottery_dou",
+            () -> new XiaDisplayBlock(Block.Properties.of()
+                    .mapColor(MapColor.QUARTZ).strength(0.5F, 1.2F)
+                    .sound(SoundType.DECORATED_POT).noOcclusion(), 2.5D, 0.0D, 2.5D, 13.5D, 11.0D, 13.5D));
+    public static final RegistryObject<Block> CRUCIBLE = BLOCKS.register("crucible",
+            () -> new XiaDisplayBlock(Block.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.8F, 1.6F)
+                    .sound(SoundType.DECORATED_POT).noOcclusion(), 2.0D, 0.0D, 2.0D, 14.0D, 9.0D, 14.0D));
+    public static final RegistryObject<Block> POTTERY_MOLD = BLOCKS.register("pottery_mold",
+            () -> new GroundLitterBlock(MapColor.TERRACOTTA_ORANGE, net.minecraft.world.level.block.SoundType.DECORATED_POT, 2));
+    public static final RegistryObject<Block> BRONZE_SLAG_PILE = BLOCKS.register("bronze_slag_pile",
+            () -> new GroundLitterBlock(MapColor.COLOR_BLACK, net.minecraft.world.level.block.SoundType.GRAVEL, 3));
+    public static final RegistryObject<Block> TURQUOISE_RAW_PILE = BLOCKS.register("turquoise_raw_pile",
+            () -> new GroundLitterBlock(MapColor.COLOR_LIGHT_BLUE, net.minecraft.world.level.block.SoundType.SAND, 3));
+    public static final RegistryObject<Block> TURQUOISE_BLANK_PILE = BLOCKS.register("turquoise_blank_pile",
+            () -> new GroundLitterBlock(MapColor.COLOR_CYAN, net.minecraft.world.level.block.SoundType.SAND, 2));
+    public static final RegistryObject<Block> JADE_CONG = BLOCKS.register("jade_cong",
+            () -> new XiaDisplayBlock(Block.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN).strength(1.5F, 4.0F)
+                    .sound(SoundType.AMETHYST).noOcclusion(), 4.5D, 0.0D, 4.5D, 11.5D, 8.0D, 11.5D));
+    public static final RegistryObject<Block> LACQUER_TRAY = BLOCKS.register("lacquer_tray",
+            () -> new XiaDisplayBlock(Block.Properties.of()
+                    .mapColor(MapColor.COLOR_RED).strength(0.5F, 1.0F)
+                    .sound(SoundType.WOOD).noOcclusion(), 2.0D, 0.0D, 2.0D, 14.0D, 3.0D, 14.0D));
+    public static final RegistryObject<Block> CINNABAR_LAYER = BLOCKS.register("cinnabar_layer",
+            () -> new GroundLitterBlock(MapColor.COLOR_RED, net.minecraft.world.level.block.SoundType.SAND, 1));
 
     // 应力方块实体类型
     public static final RegistryObject<BlockEntityType<StressBlockEntity>> STRESS_BLOCK_ENTITY = BLOCK_ENTITIES.register("stress_block_entity",

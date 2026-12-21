@@ -115,7 +115,8 @@
             11,
             11
           ],
-          "texture": "#1"
+          "texture": "#1",
+          "cullface": "up"
         }
       }
     }

@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "forgeborneodyssey:block/rutted_road_soil"
+    },
+    "axis=z": {
+      "model": "forgeborneodyssey:block/rutted_road_soil",
+      "y": 90
+    }
+  }
+}

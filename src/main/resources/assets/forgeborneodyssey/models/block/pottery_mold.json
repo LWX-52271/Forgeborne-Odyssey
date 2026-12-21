@@ -1,0 +1,449 @@
+{
+  "textures": {
+    "particle": "forgeborneodyssey:block/pottery_mold",
+    "clay": "forgeborneodyssey:block/pottery_mold",
+    "cavity": "forgeborneodyssey:block/pottery_mold_cavity"
+  },
+  "elements": [
+    {
+      "from": [
+        1.4,
+        0.0,
+        2.0
+      ],
+      "to": [
+        7.4,
+        1.5,
+        14.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#clay",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#cavity",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#clay"
+        },
+        "south": {
+          "texture": "#clay"
+        },
+        "west": {
+          "texture": "#clay"
+        },
+        "east": {
+          "texture": "#clay"
+        }
+      },
+      "name": "mold_w_base"
+    },
+    {
+      "from": [
+        1.4,
+        1.5,
+        2.0
+      ],
+      "to": [
+        7.4,
+        2.0,
+        2.65
+      ],
+      "faces": {
+        "down": {
+          "texture": "#clay"
+        },
+        "up": {
+          "texture": "#clay"
+        },
+        "north": {
+          "texture": "#clay"
+        },
+        "south": {
+          "texture": "#clay"
+        },
+        "west": {
+          "texture": "#clay"
+        },
+        "east": {
+          "texture": "#clay"
+        }
+      },
+      "name": "mold_w_rim_n"
+    },
+    {
+      "from": [
+        1.4,
+        1.5,
+        13.35
+      ],
+      "to": [
+        7.4,
+        2.0,
+        14.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#clay"
+        },
+        "up": {
+          "texture": "#clay"
+        },
+        "north": {
+          "texture": "#clay"
+        },
+        "south": {
+          "texture": "#clay"
+        },
+        "west": {
+          "texture": "#clay"
+        },
+        "east": {
+          "texture": "#clay"
+        }
+      },
+      "name": "mold_w_rim_s"
+    },
+    {
+      "from": [
+        1.4,
+        1.5,
+        2.65
+      ],
+      "to": [
+        2.05,
+        2.0,
+        13.35
+      ],
+      "faces": {
+        "down": {
+          "texture": "#clay"
+        },
+        "up": {
+          "texture": "#clay"
+        },
+        "north": {
+          "texture": "#clay"
+        },
+        "south": {
+          "texture": "#clay"
+        },
+        "west": {
+          "texture": "#clay"
+        },
+        "east": {
+          "texture": "#clay"
+        }
+      },
+      "name": "mold_w_rim_w"
+    },
+    {
+      "from": [
+        6.75,
+        1.5,
+        2.65
+      ],
+      "to": [
+        7.4,
+        2.0,
+        13.35
+      ],
+      "faces": {
+        "down": {
+          "texture": "#clay"
+        },
+        "up": {
+          "texture": "#clay"
+        },
+        "north": {
+          "texture": "#clay"
+        },
+        "south": {
+          "texture": "#clay"
+        },
+        "west": {
+          "texture": "#clay"
+        },
+        "east": {
+          "texture": "#clay"
+        }
+      },
+      "name": "mold_w_rim_e"
+    },
+    {
+      "from": [
+        8.6,
+        0.0,
+        2.0
+      ],
+      "to": [
+        14.6,
+        1.5,
+        14.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#clay",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#cavity",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#clay"
+        },
+        "south": {
+          "texture": "#clay"
+        },
+        "west": {
+          "texture": "#clay"
+        },
+        "east": {
+          "texture": "#clay"
+        }
+      },
+      "name": "mold_e_base"
+    },
+    {
+      "from": [
+        8.6,
+        1.5,
+        2.0
+      ],
+      "to": [
+        14.6,
+        2.0,
+        2.65
+      ],
+      "faces": {
+        "down": {
+          "texture": "#clay"
+        },
+        "up": {
+          "texture": "#clay"
+        },
+        "north": {
+          "texture": "#clay"
+        },
+        "south": {
+          "texture": "#clay"
+        },
+        "west": {
+          "texture": "#clay"
+        },
+        "east": {
+          "texture": "#clay"
+        }
+      },
+      "name": "mold_e_rim_n"
+    },
+    {
+      "from": [
+        8.6,
+        1.5,
+        13.35
+      ],
+      "to": [
+        14.6,
+        2.0,
+        14.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#clay"
+        },
+        "up": {
+          "texture": "#clay"
+        },
+        "north": {
+          "texture": "#clay"
+        },
+        "south": {
+          "texture": "#clay"
+        },
+        "west": {
+          "texture": "#clay"
+        },
+        "east": {
+          "texture": "#clay"
+        }
+      },
+      "name": "mold_e_rim_s"
+    },
+    {
+      "from": [
+        8.6,
+        1.5,
+        2.65
+      ],
+      "to": [
+        9.25,
+        2.0,
+        13.35
+      ],
+      "faces": {
+        "down": {
+          "texture": "#clay"
+        },
+        "up": {
+          "texture": "#clay"
+        },
+        "north": {
+          "texture": "#clay"
+        },
+        "south": {
+          "texture": "#clay"
+        },
+        "west": {
+          "texture": "#clay"
+        },
+        "east": {
+          "texture": "#clay"
+        }
+      },
+      "name": "mold_e_rim_w"
+    },
+    {
+      "from": [
+        13.95,
+        1.5,
+        2.65
+      ],
+      "to": [
+        14.6,
+        2.0,
+        13.35
+      ],
+      "faces": {
+        "down": {
+          "texture": "#clay"
+        },
+        "up": {
+          "texture": "#clay"
+        },
+        "north": {
+          "texture": "#clay"
+        },
+        "south": {
+          "texture": "#clay"
+        },
+        "west": {
+          "texture": "#clay"
+        },
+        "east": {
+          "texture": "#clay"
+        }
+      },
+      "name": "mold_e_rim_e"
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.5063,
+        0.5063,
+        0.5063
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.5063,
+        0.5063,
+        0.5063
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.54,
+        0.54,
+        0.54
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -135,
+        0
+      ],
+      "scale": [
+        0.54,
+        0.54,
+        0.54
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.3375,
+        0.3375,
+        0.3375
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30,
+        -135,
+        0
+      ],
+      "scale": [
+        0.8438,
+        0.8438,
+        0.8438
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.675,
+        0.675,
+        0.675
+      ]
+    }
+  }
+}

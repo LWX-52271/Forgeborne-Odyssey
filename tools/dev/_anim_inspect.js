@@ -1,0 +1,11 @@
+﻿const fs=require('fs');
+const j=JSON.parse(fs.readFileSync('src/main/resources/assets/forgeborneodyssey/animations/xia_villager.animation.json','utf8'));
+console.log('clips:',Object.keys(j.animations).join('\n  '));
+const c=j.animations['animation.xia_villager.work'];
+console.log('work bones:',Object.keys(c.bones).join(','));
+console.log('sample arm_upper_right:', JSON.stringify(c.bones.arm_upper_right.rotation).slice(0,600));
+const c2=j.animations['animation.xia_villager.strike'];
+console.log('strike bones:',Object.keys(c2.bones).join(','));
+console.log('strike spine:', JSON.stringify(c2.bones.spine).slice(0,500));
+const c3=j.animations['animation.xia_villager.duck'];
+console.log('duck sample:', JSON.stringify(c3.bones.hips).slice(0,500));

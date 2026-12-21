@@ -1,0 +1,78 @@
+{
+  "textures": {
+    "hall_cedar": "forgeborneodyssey:block/hall_cedar",
+    "straw_mat": "forgeborneodyssey:block/straw_mat",
+    "particle": "forgeborneodyssey:block/hall_cedar"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_cedar"
+        },
+        "down": {
+          "texture": "#hall_cedar",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#hall_cedar",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#hall_cedar",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#hall_cedar",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#hall_cedar",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#straw_mat"
+        },
+        "down": {
+          "texture": "#straw_mat"
+        },
+        "north": {
+          "texture": "#straw_mat"
+        },
+        "east": {
+          "texture": "#straw_mat"
+        },
+        "south": {
+          "texture": "#straw_mat"
+        },
+        "west": {
+          "texture": "#straw_mat"
+        }
+      }
+    }
+  ]
+}

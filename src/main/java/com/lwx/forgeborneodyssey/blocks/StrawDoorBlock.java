@@ -1,33 +1,27 @@
 package com.lwx.forgeborneodyssey.blocks;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * 草门：原版门那套两块结构（下半 + 上半），关着挡人、右击摆动开合。
- * 碰撞箱和选中框都按「门板踩在方块正中」算，不再贴边。
+ * 草门：照着原版门做的两块结构（下半 + 上半），关着挡人、右击摆动开放。
+ * 开关的声音不走木门那套，由客户端换成草的沙沙声。
  */
 public class StrawDoorBlock extends DoorBlock {
-    private static final VoxelShape SHAPE_NS = Block.box(0.0D, 0.0D, 7.0D, 16.0D, 16.0D, 9.0D);
-    private static final VoxelShape SHAPE_EW = Block.box(7.0D, 0.0D, 0.0D, 9.0D, 16.0D, 16.0D);
+    @Override
+    public boolean canSurvive(BlockState state, net.minecraft.world.level.LevelReader level, BlockPos pos) {
+        return super.canSurvive(state,level,pos)
+                || state.getValue(HALF)==net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER
+                && level.getBlockState(pos.below()).getBlock() instanceof RoadSoilBlock;
+    }
 
     public StrawDoorBlock() {
         super(Properties.of()
@@ -37,30 +31,31 @@ public class StrawDoorBlock extends DoorBlock {
                 .noOcclusion(), BlockSetType.OAK);
     }
 
-    private static VoxelShape slab(Direction facing) {
-        return (facing == Direction.NORTH || facing == Direction.SOUTH) ? SHAPE_NS : SHAPE_EW;
-    }
+    // 草门比原版木门薄，而且门框在方块中间，碰撞箱不能沿用原版那种贴边的
+    private static final VoxelShape SHAPE_CLOSED_Z = box(0.0D, 0.0D, 7.0D, 16.0D, 16.0D, 9.0D);
+    private static final VoxelShape SHAPE_CLOSED_X = box(7.0D, 0.0D, 0.0D, 9.0D, 16.0D, 16.0D);
+    private static final VoxelShape SHAPE_OPEN_Z = box(7.0D, 0.0D, 0.0D, 9.0D, 16.0D, 16.0D);
+    private static final VoxelShape SHAPE_OPEN_X = box(0.0D, 0.0D, 7.0D, 16.0D, 16.0D, 9.0D);
 
+    /**
+     * 指示框（准星挑中时的高亮框）永远按关门那条薄板画，开门也不跟着转，
+     * 免得一开门框就跑到旁边去。
+     */
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return slab(state.getValue(FACING));
+        return state.getValue(FACING).getAxis() == net.minecraft.core.Direction.Axis.Z
+                ? SHAPE_CLOSED_Z : SHAPE_CLOSED_X;
     }
 
+    /**
+     * 关着才有碰撞；开着就让人直接走过去，跟真门一样。
+     */
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(OPEN) ? Shapes.empty() : slab(state.getValue(FACING));
-    }
-
-    /** 开关时用草的沙沙声，不用原版木门那种吱呀。 */
-    @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hit) {
-        state = state.cycle(OPEN);
-        level.setBlock(pos, state, 10);
-        boolean open = state.getValue(OPEN);
-        level.playSound(player, pos, open ? SoundEvents.GRASS_PLACE : SoundEvents.GRASS_BREAK,
-                SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
-        level.gameEvent(player, open ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, pos);
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        if (state.getValue(OPEN)) {
+            return net.minecraft.world.phys.shapes.Shapes.empty();
+        }
+        return state.getValue(FACING).getAxis() == net.minecraft.core.Direction.Axis.Z
+                ? SHAPE_CLOSED_Z : SHAPE_CLOSED_X;
     }
 }

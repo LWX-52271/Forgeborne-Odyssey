@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "forgeborneodyssey:block/timber_lattice"
+    },
+    "facing=east": {
+      "model": "forgeborneodyssey:block/timber_lattice",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "forgeborneodyssey:block/timber_lattice",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "forgeborneodyssey:block/timber_lattice",
+      "y": 270
+    }
+  }
+}

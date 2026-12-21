@@ -230,7 +230,10 @@ public class DryingRackBlockEntity extends BlockEntity {
         return null;
     }
 
-    private static boolean isGreenwareItem(ItemStack stack) {
+    /** 能上晾架的陶坯（未干的青坯等）。村民只摆自己刚拉的陶坯，不碰皮革、海绵这些。 */
+    public static boolean isGreenwareItem(ItemStack stack) { return isGreenwareItem0(stack); }
+
+    private static boolean isGreenwareItem0(ItemStack stack) {
         return stack.is(ModItems.GREENWARE_CRUCIBLE.get()) ||
                 stack.is(ModItems.GREENWARE_BRICK.get()) ||
                 stack.is(ModItems.GREENWARE_BLOWPIPE.get()) ||
@@ -240,6 +243,9 @@ public class DryingRackBlockEntity extends BlockEntity {
                 stack.is(ModItems.GREENWARE_SLING_BULLET.get()) ||
                 stack.is(ModItems.GREENWARE_LADLE.get()) ||
                 stack.is(ModItems.GREENWARE_INGOT_MOLD.get()) ||
+                stack.is(ModItems.GREENWARE_LI.get()) ||
+                stack.is(ModItems.GREENWARE_DOU.get()) ||
+                stack.is(ModItems.GREENWARE_BASIN.get()) ||
                 stack.is(ModItems.MOLD_MASTER.get()) ||
                 stack.is(ModItems.WRAPPED_MOLD.get()) ||
                 stack.is(ModItems.MOLD_BLANK.get());
@@ -254,6 +260,9 @@ public class DryingRackBlockEntity extends BlockEntity {
         if (stack.is(ModItems.GREENWARE_SLING_BULLET.get())) return 1;
         if (stack.is(ModItems.GREENWARE_LADLE.get())) return 2;
         if (stack.is(ModItems.GREENWARE_INGOT_MOLD.get())) return 2;
+        if (stack.is(ModItems.GREENWARE_LI.get())) return 3;
+        if (stack.is(ModItems.GREENWARE_DOU.get())) return 2;
+        if (stack.is(ModItems.GREENWARE_BASIN.get())) return 3;
         if (stack.is(ModItems.GREENWARE_SPINNING_WHORL.get())) return 1;
         if (stack.is(ModItems.MOLD_MASTER.get())) return 2;
         if (stack.is(ModItems.WRAPPED_MOLD.get())) return 3;

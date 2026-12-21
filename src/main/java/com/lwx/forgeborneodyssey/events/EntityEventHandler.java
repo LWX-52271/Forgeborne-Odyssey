@@ -3,6 +3,7 @@ package com.lwx.forgeborneodyssey.events;
 import com.lwx.forgeborneodyssey.core.registration.ModEntities;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
 import com.lwx.forgeborneodyssey.entities.CorpseEntity;
+import com.lwx.forgeborneodyssey.entities.TroughEatGoal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -77,6 +78,9 @@ public class EntityEventHandler {
     public static void onEntityJoinLevel(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide()) return;
         if (!(event.getEntity() instanceof Mob mob)) return;
+
+        // 圈养动物（猪/牛/羊/驯服的狗/野牛）到木槽吃料的 AI：放到实体入世界时装，读档进来的老动物也补上
+        TroughEatGoal.install(mob);
 
         boolean isWeaponMob = mob instanceof Zombie
                 || mob instanceof AbstractSkeleton

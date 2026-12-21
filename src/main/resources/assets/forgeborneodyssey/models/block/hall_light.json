@@ -1,0 +1,110 @@
+{
+  "textures": {
+    "hall_honey": "forgeborneodyssey:block/hall_honey",
+    "particle": "forgeborneodyssey:block/hall_honey"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        7
+      ],
+      "to": [
+        5,
+        16,
+        9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_honey",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#hall_honey",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#hall_honey"
+        },
+        "east": {
+          "texture": "#hall_honey"
+        },
+        "south": {
+          "texture": "#hall_honey"
+        },
+        "west": {
+          "texture": "#hall_honey"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        0,
+        7
+      ],
+      "to": [
+        13,
+        16,
+        9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_honey",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#hall_honey",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#hall_honey"
+        },
+        "east": {
+          "texture": "#hall_honey"
+        },
+        "south": {
+          "texture": "#hall_honey"
+        },
+        "west": {
+          "texture": "#hall_honey"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        7,
+        6
+      ],
+      "to": [
+        16,
+        9,
+        7
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_honey"
+        },
+        "down": {
+          "texture": "#hall_honey"
+        },
+        "north": {
+          "texture": "#hall_honey"
+        },
+        "east": {
+          "texture": "#hall_honey",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#hall_honey"
+        },
+        "west": {
+          "texture": "#hall_honey",
+          "cullface": "west"
+        }
+      }
+    }
+  ]
+}

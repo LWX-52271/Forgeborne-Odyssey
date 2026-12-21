@@ -21,6 +21,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -142,16 +143,22 @@ public class GreaseTorchBlock extends Block {
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         Direction facing = state.getValue(FACING);
-        if (facing == Direction.DOWN) {
-            return level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
-        }
-        BlockPos attachPos = pos.relative(facing.getOpposite());
-        return level.getBlockState(attachPos).isFaceSturdy(level, attachPos, facing);
+        Direction attachedTo = supportDirection(facing);
+        BlockPos attachPos = pos.relative(attachedTo);
+        BlockState support = level.getBlockState(attachPos);
+        // 立式火把只占顶面中心，细木柱也能承托。两种历史竖直朝向均为立式。
+        return attachedTo == Direction.DOWN
+                ? support.isFaceSturdy(level, attachPos, Direction.UP, SupportType.CENTER)
+                : support.isFaceSturdy(level, attachPos, facing);
+    }
+
+    private static Direction supportDirection(Direction facing) {
+        return facing.getAxis().isVertical() ? Direction.DOWN : facing.getOpposite();
     }
 
     @Override
     public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
-        Direction attachedTo = state.getValue(FACING).getOpposite();
+        Direction attachedTo = supportDirection(state.getValue(FACING));
         if (facing == attachedTo && !state.canSurvive(level, currentPos)) {
             return Blocks.AIR.defaultBlockState();
         }

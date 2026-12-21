@@ -1,0 +1,141 @@
+{
+ "textures": {
+  "particle": "minecraft:block/spruce_planks",
+  "planks": "minecraft:block/spruce_planks",
+  "batten": "minecraft:block/dark_oak_planks"
+ },
+ "elements": [
+  {
+   "from": [
+    2.6,
+    4.6,
+    2.6
+   ],
+   "to": [
+    13.4,
+    5.4,
+    13.4
+   ],
+   "faces": {
+    "down": {
+     "texture": "#planks"
+    },
+    "up": {
+     "texture": "#planks"
+    },
+    "north": {
+     "texture": "#planks"
+    },
+    "south": {
+     "texture": "#planks"
+    },
+    "west": {
+     "texture": "#planks"
+    },
+    "east": {
+     "texture": "#planks"
+    }
+   },
+   "name": "lid_board"
+  },
+  {
+   "from": [
+    2.6,
+    5.4,
+    3.8
+   ],
+   "to": [
+    13.4,
+    5.9,
+    4.8
+   ],
+   "faces": {
+    "down": {
+     "texture": "#batten"
+    },
+    "up": {
+     "texture": "#batten"
+    },
+    "north": {
+     "texture": "#batten"
+    },
+    "south": {
+     "texture": "#batten"
+    },
+    "west": {
+     "texture": "#batten"
+    },
+    "east": {
+     "texture": "#batten"
+    }
+   },
+   "name": "batten_n"
+  },
+  {
+   "from": [
+    2.6,
+    5.4,
+    11.2
+   ],
+   "to": [
+    13.4,
+    5.9,
+    12.2
+   ],
+   "faces": {
+    "down": {
+     "texture": "#batten"
+    },
+    "up": {
+     "texture": "#batten"
+    },
+    "north": {
+     "texture": "#batten"
+    },
+    "south": {
+     "texture": "#batten"
+    },
+    "west": {
+     "texture": "#batten"
+    },
+    "east": {
+     "texture": "#batten"
+    }
+   },
+   "name": "batten_s"
+  },
+  {
+   "from": [
+    7.4,
+    5.4,
+    4.8
+   ],
+   "to": [
+    8.6,
+    5.9,
+    11.2
+   ],
+   "faces": {
+    "down": {
+     "texture": "#batten"
+    },
+    "up": {
+     "texture": "#batten"
+    },
+    "north": {
+     "texture": "#batten"
+    },
+    "south": {
+     "texture": "#batten"
+    },
+    "west": {
+     "texture": "#batten"
+    },
+    "east": {
+     "texture": "#batten"
+    }
+   },
+   "name": "handle"
+  }
+ ]
+}

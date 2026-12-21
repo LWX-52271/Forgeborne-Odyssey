@@ -1,0 +1,137 @@
+{
+  "textures": {
+    "hall_cedar": "forgeborneodyssey:block/hall_cedar",
+    "hall_cinnabar": "forgeborneodyssey:block/hall_cinnabar",
+    "ridge_rope": "forgeborneodyssey:block/ridge_rope",
+    "particle": "forgeborneodyssey:block/hall_cedar"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_cedar",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#hall_cedar",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#hall_cedar",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#hall_cedar",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#hall_cedar",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#hall_cedar",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        3,
+        -0.25
+      ],
+      "to": [
+        16,
+        6,
+        0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_cinnabar"
+        },
+        "down": {
+          "texture": "#hall_cinnabar"
+        },
+        "north": {
+          "texture": "#hall_cinnabar"
+        },
+        "east": {
+          "texture": "#hall_cinnabar"
+        },
+        "south": {
+          "texture": "#hall_cinnabar"
+        },
+        "west": {
+          "texture": "#hall_cinnabar"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        2,
+        -0.5
+      ],
+      "to": [
+        10,
+        7,
+        -0.25
+      ],
+      "faces": {
+        "up": {
+          "texture": "#ridge_rope"
+        },
+        "down": {
+          "texture": "#ridge_rope"
+        },
+        "north": {
+          "texture": "#ridge_rope"
+        },
+        "east": {
+          "texture": "#ridge_rope"
+        },
+        "south": {
+          "texture": "#ridge_rope"
+        },
+        "west": {
+          "texture": "#ridge_rope"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": true
+}

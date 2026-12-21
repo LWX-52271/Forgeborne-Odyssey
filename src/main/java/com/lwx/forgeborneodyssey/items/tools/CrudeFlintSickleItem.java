@@ -1,5 +1,6 @@
 package com.lwx.forgeborneodyssey.items.tools;
 
+import com.lwx.forgeborneodyssey.blocks.XiaCropBlock;
 import com.lwx.forgeborneodyssey.core.registration.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -64,6 +65,18 @@ public class CrudeFlintSickleItem extends SwordItem {
         BlockState state = level.getBlockState(pos);
         Player player = context.getPlayer();
         ItemStack stack = context.getItemInHand();
+
+        // B2 作物线：右键成熟作物，3×3 内成熟的粟/黍/稻/大豆一并割下（未成熟的不碰）
+        if (state.getBlock() instanceof XiaCropBlock) {
+            if (!level.isClientSide && player != null) {
+                int harvested = XiaCropBlock.harvestWithSickle((net.minecraft.server.level.ServerLevel) level, pos, player, stack);
+                if (harvested > 0) {
+                    stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(context.getHand()));
+                    level.playSound(null, pos, SoundEvents.GRASS_BREAK, SoundSource.BLOCKS, 0.9F, 1.0F);
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
 
         if (isGrass(state)) {
             if (!level.isClientSide && player != null) {

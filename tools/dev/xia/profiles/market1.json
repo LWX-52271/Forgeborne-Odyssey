@@ -1,0 +1,65 @@
+{
+  "title": "西市与商贸街",
+  "baseline": "official1",
+  "temple": true,
+  "boxes": [
+    [
+      -231,
+      0,
+      -31,
+      -149,
+      9,
+      43
+    ]
+  ],
+  "crop": [
+    -239,
+    -42,
+    -133,
+    54
+  ],
+  "views": "xia_market1_views.json",
+  "labels": [
+    "西市全景",
+    "西街入市",
+    "西列檐下",
+    "陶铺折案",
+    "草檐转角",
+    "铜器案",
+    "备货与席位",
+    "谷物杵臼",
+    "织具铺",
+    "东列横巷",
+    "临街席棚",
+    "分装案",
+    "井架与水槽",
+    "屋脊与山面",
+    "南段内街",
+    "树下歇脚处"
+  ],
+  "blocks": [],
+  "expected": {
+    "roofs": 85,
+    "doors": 308,
+    "matBeds": 355,
+    "cores": 12
+  },
+  "protected": [
+    "AudienceHall",
+    "AudienceCourt",
+    "PalacePerimeter",
+    "RearResidence",
+    "XiaCapitalPopulation",
+    "AncestralTemple",
+    "BanquetCourt",
+    "PalaceBuilder",
+    "OuterCityBuilder",
+    "XiaOuterKit",
+    "NobleHouse",
+    "OfficialCourt"
+  ],
+  "banquet": true,
+  "noble": true,
+  "official": true,
+  "market": true
+}

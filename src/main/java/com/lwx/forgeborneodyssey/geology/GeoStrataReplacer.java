@@ -178,7 +178,11 @@ public final class GeoStrataReplacer {
         // 按 section 外层循环：整段没有可替换方块的 section（空气、已纯地质层）直接跳过，
         // 避免逐方块扫描 98k 格，这是创建世界时的主要开销。
         // 岱崮：用生成器里的同名密度函数判断这一列是不是崮、崮顶在哪个海拔。
-        capYs = computeDaiguCaps(chunk, surfaceYs, registries);
+        boolean capital = com.lwx.forgeborneodyssey.world.CapitalGuard.protectedArea(chunk, false);
+        int capitalLimit = capital
+                ? com.lwx.forgeborneodyssey.world.xia.CapitalProtection.deepLimit(java.util.Arrays.stream(surfaceYs).min().orElseThrow())
+                : Integer.MAX_VALUE;
+        if (!capital) capYs = computeDaiguCaps(chunk, surfaceYs, registries);
 
         long buildNs = System.nanoTime() - phaseBuild;
         NS_BUILD.addAndGet(buildNs);
@@ -202,7 +206,7 @@ public final class GeoStrataReplacer {
                     // 传送时区块生成被拖死（日志里 avg 309 ms/chunk）。只铺地表以下有限深度，
                     // 更深处保持原版石头；需要全深度时用 -Dforgeborneodyssey.strataDepth 调大。
                     if (y0 + 15 < surfaceY - STRATA_DEPTH_BELOW_SURFACE) continue;
-                    int top = Math.min(surfaceY - 1, y0 + 15);
+                    int top = Math.min(Math.min(surfaceY - 1, capitalLimit), y0 + 15);
                     if (y0 > top) continue;
 
                     WeatheringProfile weathering = weatherings[idx];
@@ -296,6 +300,8 @@ public final class GeoStrataReplacer {
 
         // P1：陡坡裸岩——把顶部几格草/土/砂换成同深度的真实岩层。只改材质不改高度，
         // 因此不需要重算高度图；必须在地表沉积之前做，河岸/风成砂才有机会覆盖在新鲜岩面上。
+        // Preserve deep strata and deposits, skip all three surface passes on the city footprint.
+        if (capital) java.util.Arrays.fill(skip, true);
         if (!GeoDebugSwitches.DISABLE_SURFACE_COVER) {
             applySurfaceCover(chunk, columns, surfaceYs, steepness, weatherings, fastPaths, dipShifts,
                 foldOffsets, dipOffsets, underwaters, skip, capYs, worldSeed);
@@ -327,7 +333,12 @@ public final class GeoStrataReplacer {
         long phaseOre = System.nanoTime();
         // Phase 4：地层就位后，按地质条件叠加矿床
         if (!GeoDebugSwitches.DISABLE_ORE_DEPOSITS) {
-            OreDeposits.generate(chunk, worldSeed);
+            if (capital) {
+                // Keep shallow deposits out of the constructed foundation, including paths in courtyards.
+                OreDeposits.Deposit deposit = OreDeposits.select(chunk, worldSeed);
+                if (deposit != null && deposit.y() + deposit.ry() <= capitalLimit)
+                    OreDeposits.placeSelected(chunk, deposit);
+            } else OreDeposits.generate(chunk, worldSeed);
         }
         long oreNs = System.nanoTime() - phaseOre;
         NS_ORE.addAndGet(oreNs);

@@ -1,0 +1,74 @@
+{
+  "title": "东园与临池水榭",
+  "baseline": "market1",
+  "temple": true,
+  "boxes": [
+    [
+      82,
+      -2,
+      12,
+      123,
+      10,
+      54
+    ],
+    [
+      131,
+      0,
+      33,
+      135,
+      5,
+      39
+    ]
+  ],
+  "crop": [
+    73,
+    -5,
+    145,
+    64
+  ],
+  "views": "xia_garden1_views.json",
+  "labels": [
+    "池园全景",
+    "主径望水榭",
+    "榭内东西通路",
+    "北席与长案",
+    "南檐柱础",
+    "檐角与屋脊",
+    "亲水台",
+    "临池回望",
+    "北桥头",
+    "桥面净宽",
+    "桥脚与浅水",
+    "南岸入园",
+    "西岸小径",
+    "浅湾花木",
+    "隔池望榭"
+  ],
+  "blocks": [],
+  "expected": {
+    "roofs": 85,
+    "doors": 308,
+    "matBeds": 355,
+    "cores": 12
+  },
+  "protected": [
+    "AudienceHall",
+    "AudienceCourt",
+    "PalacePerimeter",
+    "RearResidence",
+    "XiaCapitalPopulation",
+    "AncestralTemple",
+    "BanquetCourt",
+    "PalaceBuilder",
+    "OuterCityBuilder",
+    "XiaOuterKit",
+    "NobleHouse",
+    "OfficialCourt",
+    "WestMarket"
+  ],
+  "banquet": true,
+  "noble": true,
+  "official": true,
+  "market": true,
+  "garden": true
+}

@@ -24,7 +24,8 @@
             0,
             16,
             16
-          ]
+          ],
+          "cullface": "down"
         },
         "up": {
           "texture": "#0",
@@ -42,7 +43,8 @@
             0,
             16,
             4
-          ]
+          ],
+          "cullface": "north"
         },
         "south": {
           "texture": "#0",
@@ -51,7 +53,8 @@
             0,
             16,
             4
-          ]
+          ],
+          "cullface": "south"
         },
         "west": {
           "texture": "#0",
@@ -60,7 +63,8 @@
             12,
             16,
             16
-          ]
+          ],
+          "cullface": "west"
         },
         "east": {
           "texture": "#0",
@@ -69,7 +73,8 @@
             12,
             16,
             16
-          ]
+          ],
+          "cullface": "east"
         }
       }
     }

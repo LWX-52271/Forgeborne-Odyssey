@@ -1,0 +1,76 @@
+{
+  "title": "石骨器与木作坊",
+  "baseline": "bronze1",
+  "temple": true,
+  "boxes": [
+    [
+      -54,
+      0,
+      119,
+      -8,
+      14,
+      152
+    ]
+  ],
+  "crop": [
+    -60,
+    114,
+    0,
+    158
+  ],
+  "views": "xia_stone1_views.json",
+  "labels": [
+    "两棚及南场",
+    "东口",
+    "石棚",
+    "原石",
+    "研磨案",
+    "转角",
+    "骨木棚",
+    "骨坯盘",
+    "木作区",
+    "工席",
+    "横巷",
+    "木垛",
+    "磨石与石坯",
+    "树下席"
+  ],
+  "blocks": [
+    "bone_blank_tray"
+  ],
+  "expected": {
+    "roofs": 85,
+    "doors": 308,
+    "matBeds": 355,
+    "cores": 12
+  },
+  "protected": [
+    "AudienceHall",
+    "AudienceCourt",
+    "PalacePerimeter",
+    "RearResidence",
+    "XiaCapitalPopulation",
+    "AncestralTemple",
+    "BanquetCourt",
+    "PalaceBuilder",
+    "OuterCityBuilder",
+    "XiaOuterKit",
+    "NobleHouse",
+    "OfficialCourt",
+    "WestMarket",
+    "EastGarden",
+    "XiaOuterCivic",
+    "XiaOuterHomes",
+    "PotteryCourt",
+    "BronzeCourt",
+    "CraftFrame"
+  ],
+  "banquet": true,
+  "noble": true,
+  "official": true,
+  "market": true,
+  "garden": true,
+  "pottery": true,
+  "bronze": true,
+  "stone": true
+}

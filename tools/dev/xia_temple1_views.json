@@ -1,0 +1,14 @@
+{"width":960,"height":540,"views":[
+{"name":"approach","eye":[22.5,2.65,-111],"target":[22.5,10,-160],"fov":62},
+{"name":"gate","eye":[22.5,2.65,-93],"target":[22.5,4,-80],"fov":63},
+{"name":"inside","eye":[22.5,7.65,-151],"target":[22.5,8,-167],"fov":72},
+{"name":"gallery","eye":[43,2.65,-96],"target":[50,4,-117],"fov":64},
+{"name":"west","eye":[10,3.4,-128],"target":[6,-1,-134],"fov":65},
+{"name":"east","eye":[33,3.6,-115],"target":[38,-1,-120],"fov":65},
+{"name":"plan","eye":[22,66,-53],"target":[22,0,-134],"fov":60},
+{"name":"steps","eye":[15,2.65,-135],"target":[20,6,-146],"fov":68},
+{"name":"porch","eye":[6.5,7.65,-147.5],"target":[20,9,-147],"fov":70},
+{"name":"altar","eye":[18,9.6,-158],"target":[23,9,-166],"fov":76},
+{"name":"corner","eye":[-7,10,-142.5],"target":[3,9,-149],"fov":70},
+{"name":"outer","eye":[28,2.65,-71],"target":[22,4,-80],"fov":72},
+{"name":"offerings","eye":[8,6,-130],"target":[6,-1,-134],"fov":66}]}

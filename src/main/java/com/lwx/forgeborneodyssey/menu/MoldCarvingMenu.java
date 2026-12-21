@@ -102,6 +102,12 @@ public class MoldCarvingMenu extends AbstractContainerMenu {
                     "container.forgeborneodyssey.mold_carving.pottery.blowpipe", 6, 1),
             Row.pottery(ModItems.GREENWARE_INGOT_MOLD::get,
                     "container.forgeborneodyssey.mold_carving.pottery.ingot_mold", 3, 1),
+            Row.pottery(ModItems.GREENWARE_LI::get,
+                    "container.forgeborneodyssey.mold_carving.pottery.li", 5, 1),
+            Row.pottery(ModItems.GREENWARE_DOU::get,
+                    "container.forgeborneodyssey.mold_carving.pottery.dou", 4, 1),
+            Row.pottery(ModItems.GREENWARE_BASIN::get,
+                    "container.forgeborneodyssey.mold_carving.pottery.basin", 5, 1),
     };
 
     /** 五种铜器型式，顺序与左栏一致；JEI 与创造栏照这个遍历。 */

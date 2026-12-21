@@ -1,0 +1,67 @@
+{
+  "textures": {
+    "hall_cedar": "forgeborneodyssey:block/hall_cedar",
+    "particle": "forgeborneodyssey:block/hall_cedar"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        16,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hall_cedar",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#hall_cedar",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#hall_cedar",
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#hall_cedar",
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#hall_cedar",
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#hall_cedar",
+          "uv": [
+            2,
+            0,
+            14,
+            16
+          ]
+        }
+      }
+    }
+  ],
+  "ambientocclusion": true
+}

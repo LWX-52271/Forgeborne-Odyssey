@@ -1,0 +1,11 @@
+{
+  "title": "王寝后殿院",
+  "baseline": "gate1",
+  "boxes": [[-110,0,-184,-26,16,-136],[-76,4,-135,-60,9,-131]],
+  "crop": [-116,-191,-20,-126],
+  "views": "xia_rear1_views.json",
+  "labels": ["寝殿正面","前廊与踏道","前堂","后室卧榻","东西卧间","侍从厢房","厢房内景","山墙与侧廊","庭院与井架","王寝全院","侧园","榻头与漆木枕"],
+  "blocks": ["palace_coffer","palace_headrest"],
+  "expected": {"roofs":85,"doors":308,"matBeds":355,"cores":12},
+  "protected": ["AudienceHall","AudienceCourt","PalacePerimeter","XiaCapitalPopulation"]
+}

@@ -1,0 +1,87 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "axis": "y"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/dark_timber_beam"
+      }
+    },
+    {
+      "when": {
+        "axis": "x"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/dark_timber_beam",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/dark_timber_beam",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/beam_tenon",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/beam_tenon",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/beam_tenon",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/beam_tenon",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/beam_tenon_up"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "forgeborneodyssey:block/beam_tenon_down"
+      }
+    }
+  ]
+}

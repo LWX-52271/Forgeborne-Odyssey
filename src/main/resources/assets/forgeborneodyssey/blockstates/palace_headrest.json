@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "forgeborneodyssey:block/palace_headrest",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "forgeborneodyssey:block/palace_headrest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "forgeborneodyssey:block/palace_headrest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "forgeborneodyssey:block/palace_headrest",
+      "y": 270
+    }
+  }
+}
